@@ -118,6 +118,60 @@ body::before {
   display: contents;
 }
 
+/* Hovering a nav link (desktop, mouse only): the word turns turquoise
+   and springs a few px to the right, and a small dot, like the cursor,
+   grows in where it was. The current page's link stays put. This replaces
+   each page's old hover (a dimmer 0.7 with the blurred top edge). */
+.nav .nav-link {
+  transition: opacity 0.2s ease, color 0.2s ease;
+}
+
+.nav .nav-link .txt {
+  transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), text-shadow 0.25s ease;
+}
+
+.nav .nav-link::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 5px;
+  height: 5px;
+  margin-top: -2px;
+  border-radius: 50%;
+  background: currentColor;
+  transform: scale(0);
+  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s ease;
+  pointer-events: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  /* Turquoise, a little deeper than the trail's #40E0D0 so it still reads
+     on the pale page. The dot is currentColor, so it turns with the word.
+     The glow variables are unset (no glow) but kept for easy tweaking. */
+  .nav .nav-link:not(.active):hover {
+    opacity: 1;
+    color: var(--nav-hover, #1fc9b6);
+  }
+  .nav .nav-link:not(.active):hover::before {
+    opacity: 0;
+  }
+  .nav .nav-link:not(.active):hover .txt {
+    transform: translateX(10px);
+    text-shadow: var(--nav-hover-glow, none);
+  }
+  .nav .nav-link:not(.active):hover::after {
+    transform: scale(1);
+    box-shadow: var(--nav-hover-dot-glow, none);
+  }
+}
+
+@media (max-width: 780px) {
+  .nav .nav-link::after {
+    display: none;
+  }
+}
+
 @media (max-width: 780px) {
   .nav {
     position: fixed;
