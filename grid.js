@@ -137,28 +137,35 @@
     grid.scrollTop += e.deltaY;
   }, { passive: true });
 
-  // ---- the switch ----------------------------------------------------------
-  // A "Grid" switch, the same as the "Trail" one (transition.js) and just
-  // after it in the top-right corner; knob left and turquoise when on.
+  // ---- the button ----------------------------------------------------------
+  // An icon button (styles.css, .view-toggle): four filled squares to switch to
+  // the grid, and, in grid view, three stacked bars to go back to the
+  // carousel.
   var btn = document.createElement('button');
   btn.type = 'button';
-  btn.className = 'trail-toggle view-toggle';
-  btn.setAttribute('role', 'switch');
-  btn.innerHTML = '<span class="trail-toggle-track"><span class="trail-toggle-knob"></span></span>' +
-    '<span class="trail-toggle-label">Grid</span>';
-  // Trail and Grid stack in the top-right corner, Trail first
-  // (styles.css, .home-toggles). Trail is made by transition.js, which has
-  // run by now.
+  btn.className = 'view-toggle';
+  btn.innerHTML =
+    '<svg class="view-icon-grid" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">' +
+    '<rect x="1" y="1" width="6" height="6" rx="1.5" fill="currentColor"/>' +
+    '<rect x="9" y="1" width="6" height="6" rx="1.5" fill="currentColor"/>' +
+    '<rect x="1" y="9" width="6" height="6" rx="1.5" fill="currentColor"/>' +
+    '<rect x="9" y="9" width="6" height="6" rx="1.5" fill="currentColor"/></svg>' +
+    '<svg class="view-icon-carousel" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">' +
+    '<rect x="4" y="1" width="8" height="2" rx="1" fill="currentColor"/>' +
+    '<rect x="1" y="4" width="14" height="8" rx="1.5" fill="currentColor"/>' +
+    '<rect x="4" y="13" width="8" height="2" rx="1" fill="currentColor"/></svg>';
+  // In the top-right corner (styles.css, .home-toggles).
   var row = document.createElement('div');
   row.className = 'home-toggles';
-  var trail = document.querySelector('.trail-toggle:not(.view-toggle)');
-  if (trail) row.appendChild(trail);
   row.appendChild(btn);
   document.body.appendChild(row);
 
   var isGrid = false, busy = 0;
   function label() {
-    btn.setAttribute('aria-checked', isGrid ? 'true' : 'false');
+    btn.setAttribute('aria-pressed', isGrid ? 'true' : 'false');
+    var text = isGrid ? 'Show as carousel' : 'Show as grid';
+    btn.setAttribute('aria-label', text);
+    btn.title = text;
   }
   label();
 

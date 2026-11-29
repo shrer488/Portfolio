@@ -193,24 +193,7 @@
     return panel && !panel.classList.contains('is-active') ? null : el;
   }
 
-  // The "Turn off trail" toggle (transition.js) switches this on and off.
-  var trailOff = false;
-  try { trailOff = localStorage.getItem('trailOff') === '1'; } catch (e) {}
-  window.addEventListener('trailchange', function (e) {
-    trailOff = !!(e.detail && e.detail.off);
-    if (!trailOff) return;
-    // Settle everything at once rather than letting it fade out.
-    active.forEach(function (st, el) {
-      el.style.filter = '';
-      el.style.color = '';
-      st.block.wet = 0;
-      st.block.el.style.filter = '';
-    });
-    active.clear();
-  });
-
   document.addEventListener('mousemove', function (e) {
-    if (trailOff) return;
     var x = e.clientX, y = e.clientY;
     var any = false;
     // Sample the whole segment travelled since the last event.
@@ -454,7 +437,7 @@
       lx = ly = null;
     });
     host.addEventListener('mousemove', function (e) {
-      if (trailOff || !ready) return;
+      if (!ready) return;
       var r = host.getBoundingClientRect(), s = pw / (r.width || 1);
       var x = ox + (e.clientX - r.left) * s, y = H - (oy + (e.clientY - r.top) * s);   // GL is y-up
       if (lx !== null && Math.hypot(x - lx, y - ly) < pw * 0.04) return;
@@ -471,8 +454,5 @@
     // A new picture swapped in (the About page's snap photos) is re-captured
     // on the next hover.
     img.addEventListener('load', function () { ready = false; });
-    window.addEventListener('trailchange', function (e) {
-      if (e.detail && e.detail.off) waves = [];
-    });
   });
 })();

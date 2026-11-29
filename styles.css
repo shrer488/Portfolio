@@ -754,7 +754,7 @@ html.photo-wait .profile-time {
 
   .project-headline {
     display: block;
-    font-size: 30px;
+    font-size: 26px;
     line-height: 1.2;
     text-wrap: balance;
   }
@@ -1490,6 +1490,11 @@ html.text-melt .cursor-label {
   cursor: pointer;
 }
 
+/* Hidden for now (the markup stays in index.html to bring it back). */
+.cursor-hint {
+  display: none !important;
+}
+
 /* "Click" marbles (marbles.js): drawn over the page, never in the way. */
 .marbles {
   position: fixed;
@@ -1501,13 +1506,11 @@ html.text-melt .cursor-label {
 }
 
 
-/* Grid view (grid.js): the "Grid" switch turns the carousel into a
-   two-column grid of the projects. It's styled as the "Trail" switch
-   (.trail-toggle, transition.js) and sits under it, top right. The nav moves up beside the profile, making a
-   header row, with the projects in a row below; the carousel, its details
-   and the "Click" hint soften away. */
-/* On the homepage both switches stack in the top-right corner, Trail
-   above Grid (grid.js puts them in .home-toggles). */
+/* Grid view (grid.js): the grid button (.view-toggle) turns the carousel
+   into a two-column grid of the projects. The nav moves up beside the profile, making a header row,
+   with the projects in a row below; the carousel, its details and the
+   "Click" hint soften away. The button sits in the top-right corner
+   (grid.js puts it in .home-toggles). */
 .home-toggles {
   position: fixed;
   top: 20px;
@@ -1519,20 +1522,60 @@ html.text-melt .cursor-label {
   gap: 10px;
 }
 
-html .home-toggles .trail-toggle {
-  position: static;
+/* A round icon button: a faint grey disc that turns black with a white
+   icon on hover, the icon growing a touch.
+   It shows the grid icon in the carousel and the carousel icon in grid
+   view. */
+.view-toggle {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.05);
+  color: var(--ink);
+  cursor: pointer;
+  transition: background-color 0.5s ease, color 0.5s ease, transform 0.3s ease;
+}
+
+.view-toggle svg {
+  grid-area: 1 / 1;
+  transition: opacity 0.4s ease, transform 0.6s cubic-bezier(0.3, 0.7, 0.3, 1);
+}
+
+.view-toggle .view-icon-carousel,
+.view-toggle[aria-pressed="true"] .view-icon-grid {
+  opacity: 0;
+  transform: scale(0.6) rotate(-90deg);
+}
+
+.view-toggle[aria-pressed="true"] .view-icon-carousel {
+  opacity: 1;
+  transform: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .view-toggle:hover {
+    background: var(--ink);
+    color: #fff;
+  }
+
+  .view-toggle:not([aria-pressed="true"]):hover .view-icon-grid,
+  .view-toggle[aria-pressed="true"]:hover .view-icon-carousel {
+    transform: scale(1.12);
+  }
+}
+
+.view-toggle:active {
+  transform: scale(0.94);
 }
 
 @media (max-width: 780px) {
   .home-toggles {
     display: none;
   }
-}
-
-/* On, its inner sparkle stays plain black (the turquoise jelly is Trail's). */
-.trail-toggle.view-toggle[aria-checked="true"] .trail-toggle-knob {
-  background: #000;
-  box-shadow: none;
 }
 
 html.grid-anim .carousel-wrap,
