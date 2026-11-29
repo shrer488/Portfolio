@@ -146,11 +146,15 @@
   btn.setAttribute('role', 'switch');
   btn.innerHTML = '<span class="trail-toggle-track"><span class="trail-toggle-knob"></span></span>' +
     '<span class="trail-toggle-label">Grid</span>';
-  document.body.appendChild(btn);
-  // The Trail switch sits 24px to its left, wherever this one's width ends.
-  function placeTrail() { root.style.setProperty('--grid-toggle-w', btn.offsetWidth + 'px'); root.classList.add('has-grid-toggle'); }
-  placeTrail();
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(placeTrail);
+  // Trail and Grid stack in the top-right corner, Trail first
+  // (styles.css, .home-toggles). Trail is made by transition.js, which has
+  // run by now.
+  var row = document.createElement('div');
+  row.className = 'home-toggles';
+  var trail = document.querySelector('.trail-toggle:not(.view-toggle)');
+  if (trail) row.appendChild(trail);
+  row.appendChild(btn);
+  document.body.appendChild(row);
 
   var isGrid = false, busy = 0;
   function label() {

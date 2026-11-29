@@ -435,6 +435,12 @@ html.photo-wait .profile-time {
   margin-top: 48px;
 }
 
+/* Only the project in the middle responds to the mouse: the neighbours
+   peeking above and below get no "View" pill, video or click. */
+.carousel .slide:not(.is-active) .slide-inner {
+  pointer-events: none;
+}
+
 .slide-inner {
   position: absolute;
   left: 50%;
@@ -597,6 +603,50 @@ html.photo-wait .profile-time {
    meant for the visible one. */
 .project-panel:not(.is-active) * {
   pointer-events: none;
+}
+
+/* Under the details: a pill to open the project, styled like the "View"
+   pill that follows the pointer over the image. "Read case study" for the
+   ones on this site; "View deck / site" with the outgoing arrow for the
+   ones elsewhere; a quiet, unclickable one for those still to come. */
+.project-cta {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  /* Lunchtype22 leaves more room under its letters than above them, so
+     the padding is 1px heavier on top to centre the words in the pill. */
+  padding: 11px 16px 9px;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--bg);
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: 13px;
+  line-height: 1;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: transform 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+}
+
+/* The arrow, nudged up to sit level with the words. */
+.project-cta svg {
+  transform: translateY(-1px);
+}
+
+/* Hovered, it turns white with black text. */
+@media (hover: hover) and (pointer: fine) {
+  .project-cta:not(.is-soon):hover {
+    transform: scale(1.05);
+    background: #fff;
+    color: var(--ink);
+  }
+}
+
+.project-cta.is-soon {
+  background: rgba(0, 0, 0, 0.06);
+  color: rgba(0, 0, 0, 0.45);
+  cursor: default;
 }
 
 .project-summary {
@@ -1453,22 +1503,36 @@ html.text-melt .cursor-label {
 
 /* Grid view (grid.js): the "Grid" switch turns the carousel into a
    two-column grid of the projects. It's styled as the "Trail" switch
-   (.trail-toggle, transition.js) and sits in the top-right corner with
-   Trail 24px to its left. The nav moves up beside the profile, making a
+   (.trail-toggle, transition.js) and sits under it, top right. The nav moves up beside the profile, making a
    header row, with the projects in a row below; the carousel, its details
    and the "Click" hint soften away. */
-.trail-toggle.view-toggle {
+/* On the homepage both switches stack in the top-right corner, Trail
+   above Grid (grid.js puts them in .home-toggles). */
+.home-toggles {
+  position: fixed;
+  top: 20px;
   right: 24px;
+  z-index: 900;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+html .home-toggles .trail-toggle {
+  position: static;
+}
+
+@media (max-width: 780px) {
+  .home-toggles {
+    display: none;
+  }
 }
 
 /* On, its inner sparkle stays plain black (the turquoise jelly is Trail's). */
 .trail-toggle.view-toggle[aria-checked="true"] .trail-toggle-knob {
   background: #000;
   box-shadow: none;
-}
-
-html.has-grid-toggle .trail-toggle:not(.view-toggle) {
-  right: calc(24px + var(--grid-toggle-w, 0px) + 24px);
 }
 
 html.grid-anim .carousel-wrap,

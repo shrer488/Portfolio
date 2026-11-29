@@ -396,18 +396,17 @@
   style.textContent +=
     '.trail-toggle { position: fixed; top: 20px; right: 24px; z-index: 900;' +
     ' display: flex; align-items: center; gap: 8px; padding: 0; border: 0; background: none;' +
-    " font-family: 'Lunchtype22', 'Helvetica Neue', Arial, sans-serif; font-size: 12px; line-height: 1;" +
+    " font-family: 'Lunchtype22', 'Helvetica Neue', Arial, sans-serif; font-size: 14px; line-height: 1;" +
     ' color: rgba(0, 0, 0, 0.7); }' +
     // Phones have no cursor trail, and the nav needs that corner there.
     '@media (max-width: 780px) { .trail-toggle { display: none; } }' +
-    // A checkbox shaped like Diamond Grotesk's sparkle (its bullet glyph,
-    // turned 45deg so its points reach the corners like a square box): an
-    // outlined sparkle, with a smaller filled one inside when on, like a
-    // radio button. On, Trail's is turquoise with the aqua jelly ball's
-    // shading inside; Grid's is black (styles.css).
-    '.trail-toggle-track { position: relative; box-sizing: border-box; width: 14px; height: 14px;' +
-    ' border: 0; background: ' + sparkleUrl('none', '#000') + ' center / contain no-repeat; }' +
-    '.trail-toggle-knob { position: absolute; top: 3px; left: 3px; width: 8px; height: 8px;' +
+    // A square checkbox with Diamond Grotesk's sparkle (its bullet glyph,
+    // turned 45deg so its points reach the corners) inside when on. On,
+    // Trail's box is turquoise with the aqua jelly ball's shading in the
+    // sparkle; Grid's is black (styles.css).
+    '.trail-toggle-track { position: relative; box-sizing: border-box; width: 18px; height: 18px;' +
+    ' border: 1px solid #000; border-radius: 2px; background: none; }' +
+    '.trail-toggle-knob { position: absolute; top: 3px; left: 3px; width: 10px; height: 10px;' +
     ' background: #000; -webkit-mask: ' + sparkleUrl('#000', 'none') + ' center / contain no-repeat;' +
     ' mask: ' + sparkleUrl('#000', 'none') + ' center / contain no-repeat;' +
     ' transform: scale(0); transition: transform 0.2s ease; }' +
@@ -418,8 +417,7 @@
     ' background:' +
     ' radial-gradient(ellipse 55% 32% at 45% 26%, rgba(255, 255, 255, 0.75), rgba(255, 255, 255, 0) 100%),' +
     ' radial-gradient(circle at 48% 66%, #c8fff0 0%, #6ee6dc 45%, #24aab4 86%, #a0ebf0 100%); }' +
-    '.trail-toggle:not(.view-toggle)[aria-checked="true"] .trail-toggle-track {' +
-    ' background-image: ' + sparkleUrl('none', '#1fc9b6') + '; }';
+    '.trail-toggle:not(.view-toggle)[aria-checked="true"] .trail-toggle-track { border-color: #1fc9b6; }';
   var toggle = document.createElement('button');
   toggle.type = 'button';
   toggle.className = 'trail-toggle';

@@ -146,6 +146,16 @@ window.addEventListener('load', function () {
   });
 })();
 
+/* The project details' "Read case study" pill: on-site case studies open
+   through the droplet page transition, like clicking the image does. */
+Array.prototype.forEach.call(document.querySelectorAll('a.project-cta:not([target])'), function (a) {
+  a.addEventListener('click', function (e) {
+    if (!window.pageTransition || e.metaKey || e.ctrlKey || e.shiftKey) return;
+    e.preventDefault();
+    window.pageTransition.navigate(a.getAttribute('href'), e.clientX, e.clientY);
+  });
+});
+
 /* verticalLoop: GreenSock's public "seamless loop" helper function
    (MIT-licensed, from https://gsap.com/docs/v3/HelperFunctions/helpers/seamlessLoop/),
    adapted for the y-axis. Pasted in verbatim (not loaded from a second CDN
@@ -459,7 +469,8 @@ function verticalLoop(items, config) {
     while (walker.nextNode()) texts.push(walker.currentNode);
     texts.forEach(function (tn) {
       var parent = tn.parentNode;
-      if (!tn.nodeValue.trim() || parent.classList.contains('smear-ch')) return;
+      // The "Read case study" pill moves as one piece (swapPanels).
+      if (!tn.nodeValue.trim() || parent.classList.contains('smear-ch') || parent.closest('.project-cta')) return;
       var frag = document.createDocumentFragment();
       tn.nodeValue.split(/(\s+)/).forEach(function (part) {
         if (!part) return;
@@ -522,6 +533,23 @@ function verticalLoop(items, config) {
       ], { duration: 760, delay: 440 + Math.min(i * STEP, MAXD), easing: 'cubic-bezier(0.33, 0.1, 0.25, 1)', fill: 'both' });
       swapAnims.push(last);
     });
+    // The pill under the details moves as one piece, after the last word on
+    // the way out and after the last word on the way in, with the same
+    // slide, blur and fade.
+    var outCta = from.querySelector('.project-cta'), inCta = to.querySelector('.project-cta');
+    if (outCta) swapAnims.push(outCta.animate([
+      { transform: 'translateY(0)', filter: 'blur(0)', opacity: 1 },
+      { transform: 'translateY(' + (-shift * 0.5) + 'em)', filter: 'blur(1px)', opacity: 0.2, offset: 0.5 },
+      { transform: 'translateY(' + (-shift) + 'em)', filter: 'blur(3px)', opacity: 0 }
+    ], { duration: 520, delay: Math.min(outW.length * STEP, MAXD), easing: 'cubic-bezier(0.37, 0, 0.63, 1)', fill: 'both' }));
+    if (inCta) {
+      last = inCta.animate([
+        { transform: 'translateY(' + shift + 'em)', filter: 'blur(3px)', opacity: 0 },
+        { transform: 'translateY(' + (shift * 0.3) + 'em)', filter: 'blur(0.5px)', opacity: 0.9, offset: 0.5 },
+        { transform: 'translateY(0)', filter: 'blur(0)', opacity: 1 }
+      ], { duration: 760, delay: 440 + Math.min(inW.length * STEP, MAXD), easing: 'cubic-bezier(0.33, 0.1, 0.25, 1)', fill: 'both' });
+      swapAnims.push(last);
+    }
     // The table's hairlines go with the words: the old ones retract to the
     // right as their row leaves, the new ones draw in from the left as
     // theirs arrive. (Older browsers without pseudo-element animations
