@@ -118,9 +118,8 @@ body::before {
   display: contents;
 }
 
-/* Hovering a nav link (desktop, mouse only): the word turns turquoise
-   and springs a few px to the right, and a small dot, like the cursor,
-   grows in where it was. The current page's link stays put. This replaces
+/* Hovering a nav link (desktop, mouse only) gives it the current page's
+   look: full strength and size, with the sparkle in front (below). This replaces
    each page's old hover (a dimmer 0.7 with the blurred top edge). */
 .nav .nav-link {
   transition: opacity 0.2s ease, color 0.2s ease;
@@ -146,23 +145,13 @@ body::before {
 }
 
 @media (hover: hover) and (pointer: fine) {
-  /* Turquoise, a little deeper than the trail's #40E0D0 so it still reads
-     on the pale page. The dot is currentColor, so it turns with the word.
-     The glow variables are unset (no glow) but kept for easy tweaking. */
+  /* Hovering a link makes it look like the current page's link: full
+     strength, with the sparkle in front (set up with the .active rules
+     further down), at the same 20px size every page gives it. */
   .nav .nav-link:not(.active):hover {
     opacity: 1;
-    color: var(--nav-hover, #1fc9b6);
-  }
-  .nav .nav-link:not(.active):hover::before {
-    opacity: 0;
-  }
-  .nav .nav-link:not(.active):hover .txt {
-    transform: translateX(10px);
-    text-shadow: var(--nav-hover-glow, none);
-  }
-  .nav .nav-link:not(.active):hover::after {
-    transform: scale(1);
-    box-shadow: var(--nav-hover-dot-glow, none);
+    font-size: 20px;
+    line-height: 0.9;
   }
 }
 
@@ -213,6 +202,59 @@ body::before {
      showed as a grey line over the active link at this size: off here. */
   .nav .nav-link::before,
   .nav .nav-link.active::before {
+    display: none;
+  }
+}
+
+/* The current page's nav link gets a sparkle in front: Diamond Grotesk's
+   bullet, the same four-point star the font uses for its dots and colons.
+   It takes the hover dot's place (::after). On desktop it hangs in the
+   margin to the left, so the word stays lined up with the links below;
+   in the phone header bar the word steps right to make room. */
+.nav .nav-link.active::after,
+.nav .nav-link:hover::after {
+  content: '\2022';
+  display: block;
+  width: auto;
+  height: auto;
+  margin-top: 0;
+  top: 50%;
+  left: auto;
+  right: calc(100% + 0.15em);
+  font-family: 'Diamond Grotesk', sans-serif;
+  font-weight: 400;
+  font-size: 1.4em;
+  line-height: 1;
+  background: none;
+  border-radius: 0;
+  box-shadow: none;
+  transform: translateY(-50%);
+  transition: none;
+}
+
+/* Desktop: the nav moves right by the sparkle's width, so the sparkle,
+   not the words, lines up with the profile photo and name above it
+   (both 24px in on the homepage). The words still line up with each
+   other. */
+@media (min-width: 781px) {
+  .nav {
+    margin-left: 15px;
+  }
+}
+
+@media (max-width: 780px) {
+  .nav .nav-link.active {
+    padding-left: 0.8em;
+  }
+
+  .nav .nav-link.active::after,
+  .nav .nav-link.active:hover::after {
+    left: 0;
+    right: auto;
+  }
+
+  /* No hover sparkle in the phone header bar, only the current page's. */
+  .nav .nav-link:not(.active):hover::after {
     display: none;
   }
 }

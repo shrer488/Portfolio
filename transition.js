@@ -383,6 +383,14 @@
   /* "Trail" switch, top right (knob on the left and turquoise when on): switches the hover text
      blob (smear.js) off and on. The choice is remembered in this browser and
      announced to smear.js with a 'trailchange' event. */
+  // Diamond Grotesk's sparkle (the bullet glyph's outline), turned 45deg,
+  // as an SVG image: fill and stroke given.
+  function sparkleUrl(fill, stroke) {
+    var svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="-136 -136 272 272">' +
+      '<path transform="rotate(45) scale(1 -1) translate(-247.5 -356)" fill="' + fill + '" stroke="' + stroke + '"' +
+      ' stroke-width="20" stroke-linejoin="round" d="M425 361Q388 376 362 391Q336 406 317 425.5Q298 445 283 471Q268 497 254 533H246Q230 497 214 471Q198 445 178.5 425Q159 405 133 389.5Q107 374 70 358V351Q107 335 133 320Q159 305 178.5 286Q198 267 214 241Q230 215 246 179H254Q269 215 284 240.5Q299 266 318 285Q337 304 362.5 319Q388 334 425 351Z"/></svg>';
+    return 'url("data:image/svg+xml,' + encodeURIComponent(svg) + '")';
+  }
   var trailOff = false;
   try { trailOff = localStorage.getItem('trailOff') === '1'; } catch (e) {}
   style.textContent +=
@@ -392,25 +400,26 @@
     ' color: rgba(0, 0, 0, 0.7); }' +
     // Phones have no cursor trail, and the nav needs that corner there.
     '@media (max-width: 780px) { .trail-toggle { display: none; } }' +
-    // An outlined track. On: knob on the left, knob and outline turquoise.
-    // Off: knob slides right, knob and outline black.
-    '.trail-toggle-track { position: relative; box-sizing: border-box; width: 28px; height: 14px;' +
-    ' border-radius: 999px; border: 1px solid #000; background: transparent;' +
-    ' transition: background-color 0.25s ease, border-color 0.25s ease; }' +
-    '.trail-toggle-knob { position: absolute; top: 1px; left: 1px; width: 10px; height: 10px;' +
-    ' border-radius: 50%; background: #000;' +
-    ' transition: transform 0.25s cubic-bezier(0.3, 0.7, 0.3, 1), background-color 0.25s ease; }' +
-    '.trail-toggle[aria-checked="false"] .trail-toggle-knob { transform: translateX(14px); }' +
-    // On, the knob is the glowy aqua jelly ball from the homepage (marbles.js):
-    // a bright core, deeper turquoise edge, a glossy shine and highlight,
-    // and a soft glow.
+    // A checkbox shaped like Diamond Grotesk's sparkle (its bullet glyph,
+    // turned 45deg so its points reach the corners like a square box): an
+    // outlined sparkle, with a smaller filled one inside when on, like a
+    // radio button. On, Trail's is turquoise with the aqua jelly ball's
+    // shading inside; Grid's is black (styles.css).
+    '.trail-toggle-track { position: relative; box-sizing: border-box; width: 14px; height: 14px;' +
+    ' border: 0; background: ' + sparkleUrl('none', '#000') + ' center / contain no-repeat; }' +
+    '.trail-toggle-knob { position: absolute; top: 3px; left: 3px; width: 8px; height: 8px;' +
+    ' background: #000; -webkit-mask: ' + sparkleUrl('#000', 'none') + ' center / contain no-repeat;' +
+    ' mask: ' + sparkleUrl('#000', 'none') + ' center / contain no-repeat;' +
+    ' transform: scale(0); transition: transform 0.2s ease; }' +
+    '.trail-toggle[aria-checked="true"] .trail-toggle-knob { transform: scale(1); }' +
+    // On, the knob has the glowy aqua jelly ball's shading (marbles.js):
+    // a bright core, deeper turquoise edge and a glossy highlight.
     '.trail-toggle[aria-checked="true"] .trail-toggle-knob {' +
     ' background:' +
-    ' radial-gradient(circle at 66% 30%, #fff 0, #fff 0.8px, rgba(255, 255, 255, 0) 1.4px),' +
     ' radial-gradient(ellipse 55% 32% at 45% 26%, rgba(255, 255, 255, 0.75), rgba(255, 255, 255, 0) 100%),' +
-    ' radial-gradient(circle at 48% 66%, #c8fff0 0%, #6ee6dc 45%, #24aab4 86%, #a0ebf0 100%);' +
-    ' box-shadow: 0 0 4px rgba(64, 224, 208, 0.55); }' +
-    '.trail-toggle[aria-checked="true"] .trail-toggle-track { border-color: rgb(64, 224, 208); }';
+    ' radial-gradient(circle at 48% 66%, #c8fff0 0%, #6ee6dc 45%, #24aab4 86%, #a0ebf0 100%); }' +
+    '.trail-toggle:not(.view-toggle)[aria-checked="true"] .trail-toggle-track {' +
+    ' background-image: ' + sparkleUrl('none', '#1fc9b6') + '; }';
   var toggle = document.createElement('button');
   toggle.type = 'button';
   toggle.className = 'trail-toggle';

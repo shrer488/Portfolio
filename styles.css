@@ -1461,14 +1461,10 @@ html.text-melt .cursor-label {
   right: 24px;
 }
 
-/* On, its knob stays plain black (the turquoise jelly ball is Trail's). */
+/* On, its inner sparkle stays plain black (the turquoise jelly is Trail's). */
 .trail-toggle.view-toggle[aria-checked="true"] .trail-toggle-knob {
   background: #000;
   box-shadow: none;
-}
-
-.trail-toggle.view-toggle[aria-checked="true"] .trail-toggle-track {
-  border-color: #000;
 }
 
 html.has-grid-toggle .trail-toggle:not(.view-toggle) {
@@ -1832,4 +1828,23 @@ html.has-goo .carousel-wrap {
 html.has-goo .home-top-blur,
 html.has-goo .home-bottom-blur {
   display: none;
+}
+
+/* The background glow takes the active project's colour (--tint, set by
+   tint.js from its image), easing from one to the next. Same shape as the
+   site's turquoise glow (transition.css). @property makes --tint a real
+   colour so the change can animate. */
+@property --tint {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: rgb(64, 224, 208);
+}
+
+html.has-tint:root {
+  background:
+    radial-gradient(ellipse 75% 50% at 50% 100%, color-mix(in srgb, var(--tint) 14%, transparent), transparent 75%),
+    linear-gradient(to top, color-mix(in srgb, var(--tint) 16%, transparent), transparent 50%),
+    #fafafa;
+  background-attachment: fixed;
+  transition: --tint 1.2s ease;
 }
