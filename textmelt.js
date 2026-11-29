@@ -22,7 +22,7 @@
 (function () {
   var root = document.documentElement;
   var SEL = '.nav-link, .profile-name, .profile-role, .profile-bio, .project-title, ' +
-    '.project-desc, .meta-label, .meta-list, .meta-stat, .meta-caption, .cursor-label';
+    '.project-desc, .meta-label, .meta-list, .meta-value, .meta-stat, .meta-caption, .cursor-label';
   var DUR = 1.0;          // each block's melt, seconds
   var NS = 'http://www.w3.org/2000/svg';
 

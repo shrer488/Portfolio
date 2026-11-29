@@ -522,6 +522,24 @@ function verticalLoop(items, config) {
       ], { duration: 760, delay: 440 + Math.min(i * STEP, MAXD), easing: 'cubic-bezier(0.33, 0.1, 0.25, 1)', fill: 'both' });
       swapAnims.push(last);
     });
+    // The table's hairlines go with the words: the old ones retract to the
+    // right as their row leaves, the new ones draw in from the left as
+    // theirs arrive. (Older browsers without pseudo-element animations
+    // just swap them, as before.)
+    try {
+      Array.prototype.forEach.call(from.querySelectorAll('.meta-block + .meta-block'), function (row, i) {
+        swapAnims.push(row.animate([
+          { transform: 'scaleX(1)', transformOrigin: 'right center', opacity: 1 },
+          { transform: 'scaleX(0)', transformOrigin: 'right center', opacity: 0 }
+        ], { pseudoElement: '::before', duration: 420, delay: 120 + i * 60, easing: 'cubic-bezier(0.37, 0, 0.63, 1)', fill: 'both' }));
+      });
+      Array.prototype.forEach.call(to.querySelectorAll('.meta-block + .meta-block'), function (row, i) {
+        swapAnims.push(row.animate([
+          { transform: 'scaleX(0)', transformOrigin: 'left center', opacity: 0 },
+          { transform: 'scaleX(1)', transformOrigin: 'left center', opacity: 1 }
+        ], { pseudoElement: '::before', duration: 640, delay: 480 + i * 80, easing: 'cubic-bezier(0.33, 0.1, 0.25, 1)', fill: 'both' }));
+      });
+    } catch (e) {}
     function done() {
       from.style.opacity = '';
       swapAnims.forEach(function (a) { a.cancel(); });

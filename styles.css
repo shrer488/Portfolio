@@ -1,4 +1,7 @@
 :root {
+  /* The carousel sits this far left of centre, leaving the project
+     title beside it a wider column. */
+  --carousel-shift: 40px;
   --ink: #000;
   --ink-70: rgba(0, 0, 0, 0.7);
   --ink-40: rgba(0, 0, 0, 0.4);
@@ -296,7 +299,7 @@ html.photo-wait .profile-time {
    gone entirely. */
 .carousel-wrap {
   position: absolute;
-  left: 50%;
+  left: calc(50% - var(--carousel-shift, 0px));
   top: 0;
   width: 700px;
   height: 100%;
@@ -328,7 +331,7 @@ html.photo-wait .profile-time {
    the bottom-left of the hero. */
 .home-bottom-blur {
   position: absolute;
-  left: 50%;
+  left: calc(50% - var(--carousel-shift, 0px));
   bottom: 0;
   width: 700px;
   height: 72px;
@@ -364,7 +367,7 @@ html.photo-wait .profile-time {
    middle of the carousel. */
 .home-top-blur {
   position: absolute;
-  left: 50%;
+  left: calc(50% - var(--carousel-shift, 0px));
   top: 0;
   width: 700px;
   height: 40px;
@@ -558,9 +561,9 @@ html.photo-wait .profile-time {
 
 .project-details {
   position: absolute;
-  left: 1098px;
+  left: 1058px;
   top: calc(50% - 223px);
-  width: 265px;
+  width: 358px;
   height: 446px;
   z-index: 4;
 }
@@ -574,7 +577,10 @@ html.photo-wait .profile-time {
   inset: 0;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
+  /* The title and FEATURES sit together at the bottom, level with the
+     bottom of the image beside them. */
+  justify-content: flex-end;
+  gap: 28px;
   opacity: 0;
   pointer-events: none;
 }
@@ -600,27 +606,12 @@ html.photo-wait .profile-time {
 }
 
 /* What kind of project it is (AI, B2B SaaS, ...): the first feature in
-   FEATURES (.meta-type), set in full ink with a small colored dot so it
-   reads first. Grid view's cards highlight the same tag (grid.js gives it
+   FEATURES (.meta-type), set in full ink so it reads first. Grid view's cards highlight the same tag (grid.js gives it
    .work-card-type). Each type has its own dot color; add a new one here
    with its data-type. */
 .meta-list .meta-type,
 .work-card-tags .work-card-type {
   color: var(--ink);
-}
-
-/* The dot is inline (not a flex gap), so the words after it keep their
-   normal spacing when script.js splits them into .swap-word spans. */
-.meta-list .meta-type::before,
-.work-card-tags .work-card-type::before {
-  content: '';
-  display: inline-block;
-  width: 6px;
-  height: 6px;
-  margin-right: 6px;
-  border-radius: 50%;
-  vertical-align: 0.1em;
-  background: var(--type-color, #8e8e93);
 }
 
 .work-card-tags .work-card-type {
@@ -639,8 +630,8 @@ html.photo-wait .profile-time {
   margin: 0;
   font-family: var(--font-heading);
   font-weight: 700;
-  font-size: 24px;
-  line-height: 1.1667;
+  font-size: 30px;
+  line-height: 1.13;
   color: var(--ink);
 }
 
@@ -657,6 +648,8 @@ html.photo-wait .profile-time {
   display: flex;
   flex-direction: column;
   gap: 35px;
+  /* The site's sans, like the rest of the page (it inherited a serif). */
+  font-family: var(--font-sans);
 }
 
 .meta-block p {
@@ -683,6 +676,89 @@ html.photo-wait .profile-time {
   line-height: normal;
   color: var(--ink-70);
   white-space: nowrap;
+}
+
+/* Timeline / Contribution: a single value beside its label. */
+.meta-value {
+  color: var(--ink);
+  font-size: 12px;
+  line-height: 1.3333;
+}
+
+/* Desktop: the title in two parts, both in the site's sans: the
+   project's name on its own small, lighter line, then the headline
+   below it, its lines evened out so no word is left alone. */
+@media (min-width: 781px) {
+  .project-title {
+    font-family: var(--font-sans);
+    font-weight: 400;
+  }
+
+  .project-name {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 14px;
+    line-height: 1.3;
+    color: rgba(17, 17, 17, 0.65);
+  }
+
+  .project-headline {
+    display: block;
+    font-size: 30px;
+    line-height: 1.2;
+    text-wrap: balance;
+  }
+}
+
+/* Desktop: the details read as a small spec table under the title, a
+   label column and a value column per row (Timeline, Features,
+   Contribution), with a faint hairline between rows (the same as the
+   profile card's, above Grid and Trail). */
+@media (min-width: 781px) {
+  .project-meta {
+    gap: 0;
+    max-width: 280px;
+  }
+
+  .meta-block {
+    display: grid;
+    grid-template-columns: 112px 1fr;
+    align-items: baseline;
+    padding: 12px 0;
+  }
+
+  /* The hairline is its own layer so script.js can draw it in and out
+     with the words when the project changes. */
+  .meta-block + .meta-block {
+    position: relative;
+  }
+
+  .meta-block + .meta-block::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    height: 1px;
+    background: rgba(0, 0, 0, 0.06);
+    transform-origin: left center;
+    pointer-events: none;
+  }
+
+  .meta-block:last-child {
+    padding-bottom: 0;
+  }
+
+  .meta-label {
+    margin-bottom: 0 !important;
+    font-size: 13px;
+  }
+
+  .meta-list,
+  .meta-value {
+    font-size: 13px;
+    line-height: 1.45;
+  }
 }
 
 .meta-caption {
@@ -868,7 +944,7 @@ html.photo-wait .profile-time {
   }
 
   .project-details {
-    left: calc(50% + 378px + 0.17343 * (100vw - 1440px));
+    left: calc(50% + 338px + 0.17343 * (100vw - 1440px));
   }
 
   .cursor-hint {
@@ -1353,6 +1429,7 @@ html.text-melt .project-title,
 html.text-melt .project-desc,
 html.text-melt .meta-label,
 html.text-melt .meta-list p,
+html.text-melt .meta-value,
 html.text-melt .meta-stat,
 html.text-melt .meta-caption,
 html.text-melt .cursor-label {

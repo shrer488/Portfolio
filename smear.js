@@ -23,7 +23,7 @@
   var me = document.currentScript;
   var SEL = (me && me.dataset.smear) ||
     '.nav-link, .profile-name, .profile-role, .profile-bio, .project-title, ' +
-    '.project-desc, .meta-label, .meta-list p, .meta-stat, .meta-caption, .cursor-label';
+    '.project-desc, .meta-label, .meta-list p, .meta-value, .meta-stat, .meta-caption, .cursor-label';
   // The nav links never take the trail; they have their own hover state
   // (transition.css). Dropped here so pages that still list them in
   // data-smear don't need changing.

@@ -28,9 +28,10 @@
     var img = slide.querySelector('.slide-img');
     var vid = slide.querySelector('.slide-video');
     var title = panel ? panel.querySelector('.project-title').textContent : '';
-    // Each tag keeps its data-type, so the project's type (the first
+    // The tags are the Scope items (not the Stack). Each tag keeps its
+    // data-type, so the project's type (the first
     // feature, .meta-type) is highlighted on the card too.
-    var tags = panel ? Array.prototype.map.call(panel.querySelectorAll('.meta-list p'), function (p) { return { text: p.textContent, type: p.getAttribute('data-type') }; }) : [];
+    var tags = panel ? Array.prototype.map.call(panel.querySelectorAll('.meta-list:not(.meta-stack) p'), function (p) { return { text: p.textContent, type: p.getAttribute('data-type') }; }) : [];
 
     var a = document.createElement('a');
     a.className = 'work-card';
