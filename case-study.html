@@ -9,27 +9,25 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=1" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda+SC:wght@400&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="case-study.css?v=61" />
-<link rel="stylesheet" href="transition.css?v=35" />
+<link rel="stylesheet" href="case-study.css?v=114" />
+<link rel="stylesheet" href="transition.css?v=77" />
 </head>
 <body>
 <div class="page-transition" id="pageTransition" aria-hidden="true"></div>
 
-  <nav class="nav">
+  <nav class="nav nav-bar">
     <a href="index.html" class="nav-logo" aria-label="Riya Shrestha, home"></a>
     <div class="nav-tabs">
       <a href="index.html#work" class="nav-link active" data-text="work"><span class="txt">work</span></a>
       <a href="ai.html" class="nav-link" data-text="ai"><span class="txt">ai</span></a>
       <a href="play.html" class="nav-link" data-text="play"><span class="txt">play</span></a>
-      <a href="https://shrer488.github.io/" class="nav-link" data-text="code" target="_blank" rel="noopener"><span class="txt">code</span></a>
       <a href="about.html" class="nav-link" data-text="about"><span class="txt">about</span></a>
       <a href="https://drive.google.com/file/d/1MjZRS-VFL3iZb-hdfJ6qo4EGznF8m0Jv/view?usp=sharing" class="nav-link" data-text="resume" target="_blank" rel="noopener"><span class="txt">resume</span></a>
     </div>
   </nav>
 
   <nav class="cs-toc" id="csToc">
-    <a href="index.html#work" class="cs-back" aria-label="Back"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M16 10H4M9 5l-5 5 5 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    <a href="index.html#work" class="cs-back" aria-label="Back"><svg width="36" height="20" viewBox="0 0 36 20" fill="none" aria-hidden="true"><path d="M32 10H4M9 5l-5 5 5 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
     <a href="#overview" class="cs-toc-link" data-target="overview">Overview</a>
     <a href="#problem" class="cs-toc-link" data-target="problem">Problem</a>
     <a href="#approach" class="cs-toc-link" data-target="approach">Approach</a>
@@ -155,11 +153,13 @@
         },
         { rootMargin: '-20% 0px -70% 0px' }
       );
+      // Until a section scrolls into the band, the first one counts as in view.
+      links[0].classList.add('active');
       sections.forEach(function (section) { observer.observe(section); });
     })();
   </script>
 
-<script src="transition.js?v=74"></script>
-<script src="smear.js?v=51" data-smear=".nav-link" defer></script>
+<script src="transition.js?v=78"></script>
+<script src="smear.js?v=55" data-smear=".nav-link" defer></script>
 </body>
 </html>

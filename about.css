@@ -4,7 +4,7 @@
   --ink-40: rgba(0, 0, 0, 0.4);
   --bg: #fafafa;
   --font-sans: 'Lunchtype22', 'Helvetica Neue', Arial, sans-serif;
-  --font-display: 'Bodoni Moda SC', 'Times New Roman', serif;
+  --font-display: 'Lunchtype22', 'Helvetica Neue', Arial, sans-serif;   /* was Bodoni Moda SC; the site uses its own sans everywhere now */
 }
 
 * {
@@ -154,7 +154,7 @@ img {
    close; a much longer line at the same size just looks different. */
 .about-bio {
   margin: 0 0 12px;
-  max-width: 286px;
+  max-width: 440px;
   font-size: 14px;
   line-height: 1.5;
   color: var(--ink-70);
@@ -171,7 +171,7 @@ img {
    row's own height constant, so growing a photo on hover never pushes
    the timeline below it up or down. */
 .about-snap {
-  margin-top: 128px;
+  margin-top: 104px;
   height: 68px;
   display: flex;
   align-items: center;
@@ -254,7 +254,7 @@ img {
 }
 
 .about-timeline {
-  margin-top: 104px;
+  margin-top: 88px;
   /* Matches the Figma frame's narrower row width — full content-column
      width let the description text run on one long line instead of the
      two short ones the design wraps to. */
@@ -451,8 +451,8 @@ img {
   .about-social {
     left: auto;
     right: 24px;
-    /* Below the "Trail" switch in the corner. */
-    top: 64px;
+    /* Below the nav in the corner. */
+    top: 164px;
     flex-direction: row;
     gap: 16px;
   }
@@ -482,5 +482,31 @@ img {
 
   .about-snap-caption {
     max-width: none;
+  }
+}
+
+/* Desktop: clear of the nav bar along the top (transition.css). */
+@media (min-width: 901px) {
+  .about-content {
+    padding-top: 116px;
+  }
+
+  .about-social {
+    top: 84px;
+  }
+}
+
+@media (min-width: 781px) and (max-width: 900px) {
+  .about-social {
+    top: 84px;
+  }
+}
+
+/* Desktop: the nav's links sit over the big photo on the right, so they
+   are white here (the name at the top left stays black, on the page). */
+@media (min-width: 781px) {
+  html body .nav.nav-bar .nav-link,
+  html body .nav.nav-bar .nav-link.active {
+    color: #fff;
   }
 }

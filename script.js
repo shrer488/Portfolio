@@ -363,8 +363,8 @@ function verticalLoop(items, config) {
   // completed instantly at the crossing point no matter what — visibly
   // "snapping" well before the image, still 0.9s into its own transition,
   // caught up.
-  var TRANSITION_DURATION = 0.9;
-  var TRANSITION_EASE = 'sine.out';
+  var TRANSITION_DURATION = 0.55;
+  var TRANSITION_EASE = 'power3.out';   // quicker and crisper than the old 0.9s sine glide
 
   // The tens digit is never touched by JS at all: for 01-05 it's always
   // "0", so it's left exactly as the static markup has it. Only the ones
@@ -638,6 +638,63 @@ function verticalLoop(items, config) {
   loop.time(loop.times[0], true);
   loop.closestIndex(true);
   initializing = false;
+
+  // Words in the introduction that point at projects ("product
+  // designer" at the design projects: Widget Builder, PRO Data Dashboard,
+  // PRO Challenges; "builder" at the AI ones: Kurti Video Agent, FOUND.):
+  // clicking one turns the wheel to one of them (easing gently over 1.1s). If the
+  // project it lands on is already in the middle, its picture floats
+  // gently up and down instead.
+  function spinTo(index) {
+    // The project showing now, from the page (the loop's own time can sit
+    // a whole turn past its range after a spin, which confuses its count).
+    var activeEl = carousel.querySelector('.slide.is-active');
+    var now = activeEl ? parseInt(activeEl.getAttribute('data-index'), 10) : loop.closestIndex();
+    if (now === index) {
+      var inner = slides[index] && slides[index].querySelector('.slide-inner');
+      if (!inner) return;
+      inner.classList.remove('is-floating');
+      void inner.offsetWidth;   // restart the float if clicked again
+      inner.classList.add('is-floating');
+      return;
+    }
+    // Turn the short way round from where it is now.
+    var full = loop.duration();
+    var diff = ((loop.times[index] - loop.time() + full / 2) % full + full) % full - full / 2;
+    var time = loop.time() + diff;
+    // A gentle start and a gentle landing (a soft sine curve rather than
+    // a steep one).
+    var vars = { duration: 1.1, ease: 'sine.inOut', overwrite: true };
+    if (time < 0 || time > full) vars.modifiers = { time: gsap.utils.wrap(0, full) };
+    loop.tweenTo(time, vars);
+  }
+  // Hovering a word marks every word that goes to the same projects
+  // (so "product" and "designer" underline together).
+  var gotoWords = Array.prototype.slice.call(document.querySelectorAll('[data-goto]'));
+  gotoWords.forEach(function (el) {
+    var key = el.getAttribute('data-goto');
+    function mark(on) {
+      gotoWords.forEach(function (o) { if (o.getAttribute('data-goto') === key) o.classList.toggle('is-hover', on); });
+    }
+    el.addEventListener('mouseenter', function () { mark(true); });
+    el.addEventListener('mouseleave', function () { mark(false); });
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('[data-goto]'), function (el) {
+    // Each word names a few projects (data-goto): it turns to one of them
+    // at random, never the one already showing.
+    el.addEventListener('click', function () {
+      var pool = el.getAttribute('data-goto').split(',').map(function (x) { return parseInt(x, 10); });
+      var activeEl = carousel.querySelector('.slide.is-active');
+      var now = activeEl ? parseInt(activeEl.getAttribute('data-index'), 10) : -1;
+      var others = pool.filter(function (i) { return i !== now; });
+      var pick = others.length ? others : pool;
+      spinTo(pick[Math.floor(Math.random() * pick.length)]);
+    });
+  });
+  Array.prototype.forEach.call(slides, function (slide) {
+    var inner = slide.querySelector('.slide-inner');
+    if (inner) inner.addEventListener('animationend', function () { inner.classList.remove('is-floating'); });
+  });
   prevIndex = 0;
 
   // Drives the carousel directly off the raw scroll/drag delta instead of
@@ -804,4 +861,26 @@ function verticalLoop(items, config) {
     setTimeout(tick, 60000 - (Date.now() % 60000) + 50);
   }
   tick();
+})();
+
+/* The homepage introduction's last line: "shipping" AI tools, design
+   systems, code prototypes, one phrase at a time (styles.css,
+   .statement-rotator). Stays on the first for reduced motion. */
+(function () {
+  var box = document.querySelector('.statement-rotator');
+  if (!box) return;
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var items = Array.prototype.slice.call(box.children);
+  var i = 0;
+  setInterval(function () {
+    var old = items[i];
+    i = (i + 1) % items.length;
+    old.classList.remove('is-on');
+    old.classList.add('is-off');
+    items[i].classList.remove('is-off');
+    // Start the new one from below, then let it rise in.
+    void items[i].offsetWidth;
+    items[i].classList.add('is-on');
+    setTimeout(function () { old.classList.remove('is-off'); }, 700);
+  }, 2400);
 })();

@@ -27,7 +27,12 @@
     var panel = document.querySelector('.project-panel[data-index="' + i + '"]');
     var img = slide.querySelector('.slide-img');
     var vid = slide.querySelector('.slide-video');
-    var title = panel ? panel.querySelector('.project-title').textContent : '';
+    // The card reads like the details panel: the project's name small,
+    // then its headline larger (the name without its trailing colon).
+    var nameEl = panel && panel.querySelector('.project-name');
+    var headEl = panel && panel.querySelector('.project-headline');
+    var name = nameEl ? nameEl.textContent.trim().replace(/:$/, '') : '';
+    var headline = headEl ? headEl.textContent.trim() : (panel ? panel.querySelector('.project-title').textContent : '');
     // The tags are the Scope items (not the Stack). Each tag keeps its
     // data-type, so the project's type (the first
     // feature, .meta-type) is highlighted on the card too.
@@ -70,9 +75,17 @@
       });
     }
     a.appendChild(media);
+    // The name, then the headline, then the feature tags.
+    var head = document.createElement('span');
+    head.className = 'work-card-head';
+    var nm = document.createElement('span');
+    nm.className = 'work-card-name';
+    nm.textContent = name;
+    head.appendChild(nm);
+    a.appendChild(head);
     var h = document.createElement('span');
     h.className = 'work-card-title';
-    h.textContent = title;
+    h.textContent = headline;
     a.appendChild(h);
     // The description shows only in the phone layout's single column.
     var descEl = panel && panel.querySelector('.project-desc');
@@ -158,7 +171,9 @@
   var row = document.createElement('div');
   row.className = 'home-toggles';
   row.appendChild(btn);
-  document.body.appendChild(row);
+  // Inside the page, so it scales with it (the page is shrunk to fit
+  // narrower windows) and stays level with the introduction.
+  (document.querySelector('.page') || document.body).appendChild(row);
 
   var isGrid = false, busy = 0;
   function label() {

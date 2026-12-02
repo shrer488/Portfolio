@@ -415,3 +415,33 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
   else init();
 })();
+
+
+// Other pages (.nav-bar): the progressive blur under the nav along the
+// top edge (styles in transition.css). Six layers, the blur doubling from
+// one to the next (0.25px up to 8px), each masked to an overlapping band,
+// strongest at the very top.
+(function () {
+  // (every page with the bar, and on phones the homepage too)
+  var bar = document.querySelector('.nav.nav-bar');
+  if ((!bar && !(window.matchMedia && window.matchMedia('(max-width: 780px)').matches)) || document.querySelector('.nav-fade')) return;
+  var wrap = document.createElement('div');
+  wrap.className = 'nav-fade';
+  wrap.setAttribute('aria-hidden', 'true');
+  var n = 6;
+  for (var i = 0; i < n; i++) {
+    var l = document.createElement('span');
+    var b = 0.25 * Math.pow(2, i);
+    var a = (i / (n + 2)) * 100, m1 = ((i + 1) / (n + 2)) * 100, m2 = ((i + 2) / (n + 2)) * 100, z = ((i + 3) / (n + 2)) * 100;
+    // (the strongest layer stays on right up to the top edge)
+    var mask = 'linear-gradient(to top, rgba(0,0,0,0) ' + a + '%, #000 ' + m1 + '%, #000 ' + m2 + '%, ' + (i === n - 1 ? '#000' : 'rgba(0,0,0,0)') + ' ' + z + '%)';
+    l.style.backdropFilter = l.style.webkitBackdropFilter = 'blur(' + b + 'px)';
+    l.style.maskImage = l.style.webkitMaskImage = mask;
+    wrap.appendChild(l);
+  }
+  // Just before the nav, in the same layer as it, so the nav stays on top
+  // of its blur (on the homepage the nav sits inside the page canvas).
+  var nav = document.querySelector('.nav');
+  if (nav && nav.parentNode) nav.parentNode.insertBefore(wrap, nav);
+  else document.body.appendChild(wrap);
+})();

@@ -4,7 +4,7 @@
   --ink-40: rgba(0, 0, 0, 0.4);
   --bg: #fafafa;
   --font-sans: 'Lunchtype22', 'Helvetica Neue', Arial, sans-serif;
-  --font-display: 'Bodoni Moda SC', 'Times New Roman', serif;
+  --font-display: 'Lunchtype22', 'Helvetica Neue', Arial, sans-serif;   /* was Bodoni Moda SC; the site uses its own sans everywhere now */
 }
 
 * {
@@ -157,14 +157,20 @@ img {
   }
 }
 
+/* The section list, in the same Lunchtype22 Regular as the case study's
+   body text, a size up from before; the section in view is underlined. */
 .cs-toc-link {
+  align-self: flex-start;
   font-family: var(--font-sans);
-  font-weight: 600;
-  font-size: 16px;
-  line-height: 1.3;
+  font-weight: 400;
+  font-size: 18px;
+  line-height: 1.35;
   color: var(--ink-40);
-  text-decoration: none;
-  transition: color 0.2s ease;
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 4px;
+  transition: color 0.2s ease, text-decoration-color 0.2s ease;
 }
 
 @media (hover: hover) and (pointer: fine) {
@@ -175,6 +181,7 @@ img {
 
 .cs-toc-link.active {
   color: var(--ink);
+  text-decoration-color: currentColor;
 }
 
 /* The case study column starts 40px past the wider of .nav and .cs-toc's
@@ -183,7 +190,8 @@ img {
    nothing in this column centers itself, unlike a typical narrow-measure
    article layout, per the brief. */
 .cs-content {
-  margin-left: 232px;
+  /* Well clear of the nav and section list on the left. */
+  margin-left: 300px;
   padding-right: 56px;
 }
 
@@ -1539,8 +1547,10 @@ img {
 .cs-quote p {
   margin: 0;
   font-family: var(--font-display);
+  font-weight: 500;
   font-size: clamp(24px, 3.4vw, 32px);
-  line-height: 1.35;
+  line-height: 1.3;
+  letter-spacing: -0.02em;
   color: var(--ink);
 }
 
@@ -1783,7 +1793,7 @@ img {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  padding: 11px 18px;
+  padding: 13px 18px 9px;   /* capitals centred: Lunchtype22 sits ~0.11em high */
   border-radius: 999px;
   background: #1C1C1E;
   font-family: var(--font-sans);
@@ -1796,6 +1806,7 @@ img {
 }
 
 .cs-contact-button svg {
+  transform: translateY(-1px);
   fill: none;
   stroke: currentColor;
   stroke-width: 1.5;
@@ -1817,4 +1828,20 @@ img {
 .cs-contact-button:focus-visible {
   outline: 2px solid var(--ink);
   outline-offset: 3px;
+}
+
+/* Desktop: the contents list sits clear of the nav bar along the top
+   (transition.css). */
+@media (min-width: 781px) {
+  /* The back arrow and section list sit halfway down the window. */
+  .cs-toc {
+    top: 50%;
+    transform: translateY(-50%);
+  }
+}
+
+/* No soft blur along the bottom edge of the window on the case studies
+   (the one under the nav at the top stays). */
+.cs-bottom-blur {
+  display: none !important;
 }

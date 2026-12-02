@@ -1,13 +1,16 @@
 :root {
-  /* The carousel sits this far left of centre, leaving the project
-     title beside it a wider column. */
-  --carousel-shift: 40px;
+  /* The carousel sits this far left of centre (negative: right of
+     centre). The image is on the right, the project's text to its left. */
+  --carousel-shift: -372px;
+  /* How far the image and its text sit below the middle of the page,
+     leaving room for the introduction above. */
+  --stage-y: 120px;
   --ink: #000;
   --ink-70: rgba(0, 0, 0, 0.7);
   --ink-40: rgba(0, 0, 0, 0.4);
   --bg: #fafafa;
   --font-sans: 'Lunchtype22', 'Helvetica Neue', Arial, sans-serif;
-  --font-display: 'Bodoni Moda SC', 'Times New Roman', serif;
+  --font-display: 'Lunchtype22', 'Helvetica Neue', Arial, sans-serif;   /* was Bodoni Moda SC; the site uses its own sans everywhere now */
 }
 
 * {
@@ -201,13 +204,134 @@ html, body {
 .profile {
   position: absolute;
   left: 24px;
-  top: 24px;
+  top: 40px;
   width: 290px;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
   gap: 13.213px;
   z-index: 4;
+}
+
+/* The homepage's introduction, in place of the photo, name, role, time
+   and bio: big, tight, uppercase lines that step in and out, a script
+   italic "&" (Fraunces, loaded in index.html), and two small bracketed
+   labels. */
+.profile-statement {
+  width: max-content;
+  margin: 0;
+  /* Tight letters, but a little more room between words. */
+  font-family: var(--font-sans);
+  font-weight: 500;
+  font-size: 52px;
+  line-height: 0.9;
+  letter-spacing: -0.045em;
+  word-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+.statement-line {
+  display: block;
+}
+
+.statement-indent-1 {
+  margin-left: 3em;
+}
+
+.statement-indent-2 {
+  margin-left: 2em;
+}
+
+/* The last line cycles through what Riya ships (script.js), one phrase at
+   a time: the new one rises in, sharpening, as the old one drifts up and
+   fades. All three share one grid cell, so the line keeps the width of
+   the longest and nothing beside it moves. */
+.statement-rotator {
+  display: inline-grid;
+}
+
+.statement-rotator > span {
+  grid-area: 1 / 1;
+  white-space: nowrap;
+  opacity: 0;
+  filter: blur(4px);
+  transform: translateY(0.35em);
+  transition: opacity 0.6s ease, filter 0.6s ease, transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.statement-rotator > span.is-on {
+  opacity: 1;
+  filter: none;
+  transform: none;
+}
+
+.statement-rotator > span.is-off {
+  transform: translateY(-0.35em);
+}
+
+/* Read once in full by screen readers instead of the moving phrases. */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.statement-amp {
+  font-family: 'Fraunces', Georgia, serif;
+  font-style: italic;
+  font-weight: 300;
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+.statement-tag {
+  display: block;
+  margin-bottom: 10px;
+  font-family: var(--font-sans);
+  font-size: 10px;
+  font-weight: 400;
+  word-spacing: 0;
+  line-height: 1.3;
+  letter-spacing: 0.06em;
+  color: rgba(0, 0, 0, 0.6);
+}
+
+/* The second label sits beside the last line, level with its top. */
+.statement-tag-side {
+  display: inline-block;
+  vertical-align: top;
+  margin: 4px 0 0 10px;
+}
+
+.profile-statement .nowrap {
+  white-space: nowrap;
+}
+
+@media (max-width: 780px) {
+  :root {
+    --stage-y: 0px;
+  }
+
+  /* As big as the phone allows: the widest line ("shipping tools 0 to
+     1") just fills the width inside the 24px margins. */
+  .profile-statement {
+    width: auto;
+    font-size: calc(10vw - 7px);
+  }
+
+  .statement-indent-1,
+  .statement-indent-2 {
+    margin-left: 0;
+  }
+
+  /* "[ Based in New York ]" on one line. */
+  .statement-tag-side br {
+    display: none;
+  }
 }
 
 .profile-photo {
@@ -400,6 +524,7 @@ html.photo-wait .profile-time {
 .carousel {
   position: relative;
   height: 100%;
+  translate: 0 var(--stage-y, 0px);
   /* verticalLoop (script.js) measures the gap before the first slide to use
      as the seam spacing where the loop wraps from the last slide back to
      the first. Our slides space themselves with margin-bottom (a gap AFTER
@@ -422,6 +547,10 @@ html.photo-wait .profile-time {
    tall as the active state would leave far too much empty padding around
    every smaller, inactive image, ballooning the visible gap between peeking
    images well past the intended 48px. */
+/* The slot each image sits in. The loop (script.js) needs its five slots
+   to add up to well over the screen's height, so its wrap seam (where an
+   image jumps from one end to the other) stays off screen; spacing.js then
+   draws the images in close around the middle one, 24px apart. */
 .slide {
   position: relative;
   width: 100%;
@@ -433,6 +562,12 @@ html.photo-wait .profile-time {
    every other consecutive pair has — see the comment on .carousel above. */
 .slide[data-index="0"] {
   margin-top: 48px;
+}
+
+/* Only the project in the middle is in colour (the goo canvas does the
+   same when it paints them, carousel-goo.js). */
+.carousel .slide:not(.is-active) .slide-inner {
+  filter: grayscale(1);
 }
 
 /* Only the project in the middle responds to the mouse: the neighbours
@@ -501,13 +636,24 @@ html.photo-wait .profile-time {
    visible gaps as the loop scrolled. A single shared peek size makes every
    pairing produce the same gap. */
 .slide .slide-inner {
-  width: 340px;
-  height: 220px;
+  width: 240px;
+  height: 158px;
 }
 
 .slide.is-active .slide-inner {
-  width: 676px;
-  height: 446px;
+  width: 600px;
+  height: 396px;
+}
+
+/* Desktop: the images line up straight down the page, right-aligned with
+   the active image's right edge, the peeking ones too (rather than
+   centred), so they grow to the left as they become active. */
+@media (min-width: 781px) {
+  .slide-inner {
+    left: calc(50% + 300px);
+    transform: translate(-100%, -50%) perspective(520px) rotateX(var(--tilt, 0deg))
+      scale(var(--tilt-scale, 1)) scale(var(--liquid-sx, 1), var(--liquid-sy, 1));
+  }
 }
 
 /* Progressive blur: a single blurred duplicate image (regular `filter:
@@ -567,10 +713,11 @@ html.photo-wait .profile-time {
 
 .project-details {
   position: absolute;
-  left: 1058px;
-  top: calc(50% - 223px);
+  /* Left of the image (left edge 792px), its box 48px from it. */
+  left: 386px;
+  top: calc(50% - 198px + var(--stage-y, 0px));
   width: 358px;
-  height: 446px;
+  height: 396px;
   z-index: 4;
 }
 
@@ -583,9 +730,9 @@ html.photo-wait .profile-time {
   inset: 0;
   display: flex;
   flex-direction: column;
-  /* The title and FEATURES sit together at the bottom, level with the
-     bottom of the image beside them. */
-  justify-content: flex-end;
+  /* The title, table and button sit together, centred on the image
+     beside them. */
+  justify-content: center;
   gap: 28px;
   opacity: 0;
   pointer-events: none;
@@ -609,28 +756,86 @@ html.photo-wait .profile-time {
    pill that follows the pointer over the image. "Read case study" for the
    ones on this site; "View deck / site" with the outgoing arrow for the
    ones elsewhere; a quiet, unclickable one for those still to come. */
+/* The Stack row: the tools as a row of small black logos (Simple Icons,
+   assets/logos), named in alt text and a tooltip. They move with the
+   details swap like words (.swap-word). */
+.meta-logos {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 20px;
+}
+
+.meta-logos img {
+  display: block;
+  width: 18px;
+  height: 18px;
+}
+
+/* Hovering a logo shows its name above it in a small black pill. */
+.meta-logo {
+  position: relative;
+  display: block;
+}
+
+.meta-logo::after {
+  content: attr(data-tip);
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 8px);
+  padding: 5px 8px 4px;
+  border-radius: 6px;
+  background: var(--ink);
+  color: #fff;
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transform: translate(-50%, 4px);
+  transition: opacity 0.15s ease, transform 0.15s ease;
+  z-index: 10;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .meta-logo:hover::after {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+}
+
+/* That row centres the label on the logos (the other rows line up on the
+   text baseline, which would sit the label at the logos' bottom edge). */
+.meta-block:has(.meta-logos) {
+  align-items: center;
+}
+
 .project-cta {
   align-self: flex-start;
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: 5px;
   /* Lunchtype22 leaves more room under its letters than above them, so
      the padding is 1px heavier on top to centre the words in the pill. */
-  padding: 11px 16px 9px;
+  padding: 9px 12px 6px;   /* capitals centred: Lunchtype22 sits ~0.11em high */
   border-radius: 999px;
   background: var(--ink);
   color: var(--bg);
   font-family: var(--font-sans);
   font-weight: 700;
-  font-size: 13px;
+  font-size: 12px;
   line-height: 1;
   text-decoration: none;
   white-space: nowrap;
-  transition: transform 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+  transition: transform 0.2s ease, background-color 0.2s ease, color 0.2s ease, opacity 0.7s ease;
 }
 
 /* The arrow, nudged up to sit level with the words. */
 .project-cta svg {
+  width: 10px;
+  height: 10px;
   transform: translateY(-1px);
 }
 
@@ -659,14 +864,10 @@ html.photo-wait .profile-time {
    FEATURES (.meta-type), set in full ink so it reads first. Grid view's cards highlight the same tag (grid.js gives it
    .work-card-type). Each type has its own dot color; add a new one here
    with its data-type. */
-.meta-list .meta-type,
-.work-card-tags .work-card-type {
+.meta-list .meta-type {
   color: var(--ink);
 }
 
-.work-card-tags .work-card-type {
-  border-color: rgba(0, 0, 0, 0.22);
-}
 
 [data-type="ai"]       { --type-color: #8b5cf6; }
 [data-type="b2b"]      { --type-color: #2f6fed; }
@@ -716,7 +917,8 @@ html.photo-wait .profile-time {
 .meta-list {
   display: flex;
   flex-direction: column;
-  color: var(--ink-70);
+  /* Every scope item in full ink, the same as the first. */
+  color: var(--ink);
   font-size: 12px;
   line-height: 1.3333;
 }
@@ -994,7 +1196,9 @@ html.photo-wait .profile-time {
   }
 
   .project-details {
-    left: calc(50% + 338px + 0.17343 * (100vw - 1440px));
+    /* The image keeps the same 48px margin from the right edge at any
+       width (--carousel-shift below), and the text stays 48px left of it. */
+    left: calc(100% - 1054px);
   }
 
   .cursor-hint {
@@ -1015,6 +1219,16 @@ html.photo-wait .profile-time {
   html, body {
     overflow: hidden;
     height: 100%;
+  }
+
+  /* The project image stays 48px from the right edge however wide the
+     window, instead of drifting with the centre. */
+  :root {
+    --carousel-shift: calc(-372px - (100vw - 1440px) / 2);
+    /* The drop below the middle eases off on taller windows (which have
+       room under the introduction anyway), so the image above still runs
+       past the top edge. */
+    --stage-y: clamp(0px, calc(120px - (100vh - 838px)), 120px);
   }
 
   .stage,
@@ -1432,10 +1646,11 @@ html.intro-cover .carousel-wrap {
   top: 50%;
   margin: 0;
   transform: translate(-50%, -50%);
-  font-family: var(--font-heading);
-  font-size: 40px;
-  font-weight: 800;
-  letter-spacing: -0.01em;
+  /* The same bold, tight sans as the homepage introduction. */
+  font-family: var(--font-sans);
+  font-size: 48px;
+  font-weight: 500;
+  letter-spacing: -0.045em;
   color: var(--ink);
   white-space: pre;
   pointer-events: none;
@@ -1471,10 +1686,23 @@ html.photo-wait .profile-photo {
   transform: translateY(12px);
 }
 
+/* The project button and stack logos aren't text, so the melt-in skips
+   them; they wait with the photo and fade up as the text finishes. */
+.meta-logos {
+  transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html.photo-wait .project-cta,
+html.photo-wait .meta-logos {
+  opacity: 0;
+  transform: translateY(8px);
+}
+
 html.text-melt .nav-link,
 html.text-melt .profile-name,
 html.text-melt .profile-role,
 html.text-melt .profile-bio,
+html.text-melt .profile-statement,
 html.text-melt .project-title,
 html.text-melt .project-desc,
 html.text-melt .meta-label,
@@ -1510,10 +1738,11 @@ html.text-melt .cursor-label {
    into a two-column grid of the projects. The nav moves up beside the profile, making a header row,
    with the projects in a row below; the carousel, its details and the
    "Click" hint soften away. The button sits in the top-right corner
-   (grid.js puts it in .home-toggles). */
+   (grid.js puts it in .home-toggles, inside the page so it scales with
+   it): 24px in from the top and right. */
 .home-toggles {
-  position: fixed;
-  top: 20px;
+  position: absolute;
+  top: 24px;
   right: 24px;
   z-index: 900;
   display: flex;
@@ -1534,7 +1763,10 @@ html.text-melt .cursor-label {
   padding: 0;
   border: 0;
   border-radius: 50%;
-  background: rgba(0, 0, 0, 0.05);
+  /* Solid white with a soft shadow, so it shows over any picture
+     passing behind it. */
+  background: #fff;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.12), 0 0 0 1px rgba(0, 0, 0, 0.04);
   color: var(--ink);
   cursor: pointer;
   transition: background-color 0.5s ease, color 0.5s ease, transform 0.3s ease;
@@ -1637,8 +1869,11 @@ html.is-grid-leaving .cursor-hint {
    keeps the phone's own fixed header bar) */
 @media (min-width: 781px) {
   html.is-grid .nav {
-    left: 370px;
-    top: 24px;
+    /* At the right, just before the grid button (24px gap), "work"
+       centred on the button's height. */
+    left: auto;
+    right: 84px;
+    top: 29px;
     bottom: auto;
   }
 
@@ -1662,7 +1897,7 @@ html.is-grid-leaving .cursor-hint {
   z-index: 6;
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 64px 32px;
+  gap: 112px 32px;
   align-content: start;
   padding: 300px 0 72px;
   overflow-y: auto;
@@ -1699,7 +1934,7 @@ html.is-grid-leaving .work-grid {
 .work-card-media {
   position: relative;
   display: block;
-  margin-bottom: 20px;
+  margin-bottom: 28px;
   aspect-ratio: 676 / 446;
   overflow: hidden;
   border-radius: 2px;
@@ -1741,29 +1976,56 @@ html.is-grid-leaving .work-grid {
   opacity: 1;
 }
 
-.work-card-title {
-  font-family: var(--font-heading);
-  font-weight: 700;
-  font-size: 15px;
-  line-height: 1.4;
+.work-card-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 6px;
+}
+
+.work-card-name {
+  flex: none;
+  font-family: var(--font-sans);
+  font-weight: 500;
+  font-size: 22px;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
   color: var(--ink);
+}
+
+.work-card-title {
+  font-family: var(--font-sans);
+  font-weight: 400;
+  font-size: 18px;
+  line-height: 1.4;
+  color: var(--ink-60, rgba(17, 17, 17, 0.6));
 }
 
 .work-card-tags {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
-  margin-top: 14px;
+  row-gap: 8px;
+  margin-top: 22px;
+  /* Every word has a line in front; the box starts 25px (that line's
+     space) to the left and clips it, so a line never opens a row, even
+     when the words wrap onto a second one. */
+  margin-left: -25px;
+  clip-path: inset(0 0 0 25px);
+}
+
+/* Plain words, split by thin upright grey lines. */
+.work-card-tags span {
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 1;
+  color: rgba(0, 0, 0, 0.55);
 }
 
 .work-card-tags span {
-  padding: 5px 9px;
-  border: 1px solid rgba(0, 0, 0, 0.12);
-  border-radius: 999px;
-  font-family: var(--font-sans);
-  font-size: 11px;
-  line-height: 1;
-  color: var(--ink-70);
+  margin-left: 12px;
+  padding-left: 12px;
+  border-left: 1px solid rgba(0, 0, 0, 0.4);
 }
 
 /* Phones: no carousel, just the grid as one column under the profile,
@@ -1833,10 +2095,24 @@ html.is-grid-leaving .work-grid {
     margin-bottom: 20px;
   }
 
-  .work-card-title {
+  /* Smaller, calmer type for the phone's narrow cards. */
+  .work-card-name {
     font-size: 19px;
-    line-height: 1.3;
   }
+
+  .work-card-title {
+    font-size: 15px;
+    line-height: 1.45;
+  }
+
+  .work-card-tags {
+    margin-top: 14px;
+  }
+
+  .work-card-tags span {
+    font-size: 13px;
+  }
+
 
   .work-card-desc {
     display: block;
@@ -1847,14 +2123,6 @@ html.is-grid-leaving .work-grid {
     color: var(--ink-70);
   }
 
-  .work-card-tags {
-    margin-top: 16px;
-    gap: 8px;
-  }
-
-  .work-card-tags span {
-    padding: 6px 11px;
-  }
 }
 
 
@@ -1954,4 +2222,208 @@ html.has-tint:root {
     #fafafa;
   background-attachment: fixed;
   transition: --tint 1.2s ease;
+}
+
+/* ------------------------------------------------------------------
+   Homepage layout (desktop): the image wheel down the left edge, its big
+   image low on the page; the introduction to the right of the small
+   images above it; the project's details to the right of the big image;
+   the nav as a row of words at the top right.
+   ------------------------------------------------------------------ */
+@media (min-width: 781px) {
+  :root {
+    --stage-y: 238px;   /* the big image's middle, below the page's (its foot 24px off the bottom) */
+  }
+
+  /* The small images, a little bigger than before (spacing.js sizes
+     them as they turn; this is their resting size). */
+  .slide .slide-inner {
+    width: 288px;
+    height: 190px;
+  }
+
+  /* The big image, a little smaller than before. */
+  .slide.is-active .slide-inner {
+    width: 490px;
+    height: 323px;
+  }
+
+  /* The wheel: every image's left edge 47px from the page's left. */
+  .carousel-wrap,
+  .home-top-blur,
+  .home-bottom-blur {
+    left: 0;
+    transform: none;
+  }
+
+  .slide-inner {
+    left: 47px;
+    transform: translate(0, -50%) perspective(520px) rotateX(var(--tilt, 0deg))
+      scale(var(--tilt-scale, 1)) scale(var(--liquid-sx, 1), var(--liquid-sy, 1));
+  }
+
+  /* The introduction: five lines, medium weight, beside the small
+     images. "& builder" sits apart from "designer"; "shipping tools"
+     ends under "builder"; the note ends there too, level with the
+     last line's foot. */
+  .profile {
+    left: 390px;
+    top: 34px;
+    width: auto;
+  }
+
+  .profile-statement {
+    font-weight: 500;
+    font-size: 60px;
+    line-height: 0.95;
+    letter-spacing: -0.035em;
+    word-spacing: 0.02em;
+  }
+
+  .statement-gap {
+    display: inline-block;
+    width: 1.3em;
+  }
+
+  .statement-right {
+    text-align: right;
+  }
+
+  /* The note's last line sits on the same baseline as "FINISH". */
+  .statement-last {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    align-items: last baseline;
+    gap: 24px;
+  }
+
+  .statement-note {
+    display: block;
+    margin: 0;
+    font-size: 15px;
+    line-height: 1.35;
+    letter-spacing: 0;
+    text-transform: none;
+    text-align: right;
+    color: var(--ink);
+  }
+
+  /* The details: right of the big image (40px off) out to 48px from the
+     page's right edge, set as before (the small grey name,
+     the headline, the spec table), the scope on one line with commas. */
+  .project-details {
+    left: 677px;
+    top: calc(50% - 161.5px + var(--stage-y, 0px));
+    height: 323px;
+    width: calc(100% - 677px - 48px);
+  }
+
+  .project-headline {
+    max-width: 560px;
+    font-size: 22px;
+  }
+
+  .project-meta {
+    max-width: 560px;
+  }
+
+  .meta-list {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+
+  .meta-list p:not(:last-child)::after {
+    content: ',\00a0';
+  }
+
+  /* The details sit down near the big image's foot, ending 40px above
+     the bottom of the page (the image ends 24px above it). */
+  .project-panel {
+    justify-content: flex-end;
+    padding-bottom: 16px;
+  }
+
+  .project-cta {
+    padding: 14px 20px 10px;   /* capitals centred */
+    font-size: 15px;
+  }
+
+  .project-cta svg {
+    width: 12px;
+    height: 12px;
+  }
+
+  /* The nav: a row of words at the top right, beside the grid button,
+     in both views (its look: transition.css). */
+  html:not(.is-grid) body .nav,
+  html.is-grid body .nav {
+    left: auto;
+    right: 84px;
+    top: 33px;
+    bottom: auto;
+    margin: 0;
+    flex-direction: row;
+    gap: 22px;
+    translate: none;
+  }
+
+  /* Grid view: the projects start below the taller introduction. */
+  .work-grid {
+    padding-top: 420px;
+  }
+}
+
+/* Large screens: the big image and its details always end 24px above
+   the bottom of the window, whatever its height. On a short window the
+   introduction gets smaller instead, so it still clears the image (by
+   40px or more, down to 40px type). */
+@media (min-width: 1440px) {
+  :root {
+    --stage-y: calc(50vh - 186px);
+  }
+
+  .profile-statement {
+    font-size: clamp(40px, calc((100vh - 421px) / 4.75), 60px);
+  }
+
+  .project-details {
+    left: 677px;
+  }
+}
+
+/* Introduction words that turn the wheel to a project (script.js). */
+.statement-link {
+  position: relative;
+  cursor: pointer;
+}
+
+/* The project in the middle floats gently up and down for a moment when
+   its word is clicked while it's already showing. */
+.slide-inner.is-floating {
+  animation: slide-float 2.4s ease-in-out 1;
+}
+
+@keyframes slide-float {
+  0%   { margin-top: 0; }
+  25%  { margin-top: -12px; }
+  50%  { margin-top: 0; }
+  75%  { margin-top: -6px; }
+  100% { margin-top: 0; }
+}
+
+/* Phones: the introduction a little more open, more space between its
+   lines, and more room above it under the nav. */
+@media (max-width: 780px) {
+  .profile {
+    padding-top: 72px;
+  }
+
+  .profile-statement {
+    line-height: 1.05;
+  }
+
+  .statement-note {
+    margin-top: 10px;
+  }
 }

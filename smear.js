@@ -22,13 +22,17 @@
   // list via the script tag's data-smear attribute.
   var me = document.currentScript;
   var SEL = (me && me.dataset.smear) ||
-    '.nav-link, .profile-name, .profile-role, .profile-bio, .project-title, ' +
+    '.nav-link, .profile-name, .profile-role, .profile-bio, .profile-statement, .project-title, ' +
     '.project-desc, .meta-label, .meta-list p, .meta-value, .meta-stat, .meta-caption, .cursor-label';
   // The nav links never take the trail; they have their own hover state
   // (transition.css). Dropped here so pages that still list them in
   // data-smear don't need changing.
   SEL = SEL.split(',').map(function (s) { return s.trim(); })
     .filter(function (s) { return s && s !== '.nav-link'; }).join(', ') || ':not(*)';
+  // Paused for now: no text takes the trail (set to false to bring it
+  // back). The picture ripple below is unaffected.
+  var TRAIL_PAUSED = false;
+  if (TRAIL_PAUSED) SEL = ':not(*)';
   var RISE = 0.3;        // how fast a letter soaks up wetness (per frame)
   var HALF_LIFE = 380;   // ms for a letter's wetness to halve once left alone
   var SPILL = 0.6;       // wetness passed to the letters either side

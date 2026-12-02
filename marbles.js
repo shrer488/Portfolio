@@ -32,7 +32,7 @@
 
   // The surfaces they land on (re-measured every frame, so a moving
   // carousel carries them along).
-  var SHELVES = '.slide.is-active .slide-inner, .profile-photo, .profile-name, .profile-role, .profile-bio, ' +
+  var SHELVES = '.slide.is-active .slide-inner, .profile-photo, .profile-name, .profile-role, .profile-bio, .profile-statement, ' +
     '.project-panel.is-active .project-title, .project-panel.is-active .project-desc, ' +
     '.project-panel.is-active .meta-label, .project-panel.is-active .meta-list, ' +
     '.project-panel.is-active .meta-stat, .project-panel.is-active .meta-caption, .nav-link, .cursor-label';
@@ -118,7 +118,7 @@
   // where it ends, rather than on the empty end of its box.
   var BOXES = '.slide.is-active .slide-inner, .profile-photo, .cursor-icon';
   // In the grid view (grid.js) they land on the project cards instead.
-  var GRID_SHELVES = '.work-card-media, .work-card-title, .profile-photo, .profile-name, .profile-role, .profile-bio, .nav-link';
+  var GRID_SHELVES = '.work-card-media, .work-card-title, .profile-photo, .profile-name, .profile-role, .profile-bio, .profile-statement, .nav-link';
   var GRID_BOXES = '.work-card-media, .profile-photo';
   var range = document.createRange();
   function textLines(el) {

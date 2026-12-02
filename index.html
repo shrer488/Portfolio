@@ -9,9 +9,9 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=1" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda+SC:wght@400&family=Fraunces:opsz,wght@9..144,400&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="transition.css?v=35" />
-<link rel="stylesheet" href="styles.css?v=334" />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;1,9..144,300&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="transition.css?v=77" />
+<link rel="stylesheet" href="styles.css?v=448" />
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/Observer.min.js" defer></script>
@@ -43,7 +43,6 @@
       <a href="#work" class="nav-link active" data-text="work"><span class="txt">work</span></a>
       <a href="ai.html" class="nav-link" data-text="ai"><span class="txt">ai</span></a>
       <a href="play.html" class="nav-link" data-text="play"><span class="txt">play</span></a>
-      <a href="https://shrer488.github.io/" class="nav-link" data-text="code" target="_blank" rel="noopener"><span class="txt">code</span></a>
       <a href="about.html" class="nav-link" data-text="about"><span class="txt">about</span></a>
       <a href="https://drive.google.com/file/d/1MjZRS-VFL3iZb-hdfJ6qo4EGznF8m0Jv/view?usp=sharing" class="nav-link" data-text="resume" target="_blank" rel="noopener"><span class="txt">resume</span></a>
     </div>
@@ -60,15 +59,13 @@
     </div>
 
     <div class="profile">
-      <div class="profile-photo" data-smear-img data-smear-strength="0.03" data-smear-wave="0.3" data-smear-fade="0.92">
-        <img src="assets/profile.webp" alt="Riya Shrestha" />
-      </div>
-      <div class="profile-info">
-        <h1 class="profile-name">Riya Shrestha</h1>
-        <p class="profile-role">Product Designer</p>
-        <p class="profile-time">New York · <time id="nyTime"></time></p>
-        <p class="profile-bio">Designer working across complex systems, AI-powered experiences, and workflows that need a little untangling.</p>
-      </div>
+      <h1 class="profile-statement">
+        <span class="statement-line">Riya is</span>
+        <span class="statement-line">a <span class="statement-link" data-goto="0,1,3">product</span></span>
+        <span class="statement-line statement-wide"><span class="statement-link" data-goto="0,1,3">designer</span> <span class="statement-gap" aria-hidden="true"></span>&amp; <span class="statement-link" data-goto="2,4">builder</span></span>
+        <span class="statement-line statement-right">shipping tools</span>
+        <span class="statement-line statement-last"><span>start to finish</span> <span class="statement-tag statement-note">[ Born in Kathmandu<br>Based in New York ]</span></span>
+      </h1>
     </div>
 
     <div class="carousel-wrap">
@@ -120,7 +117,7 @@
     <article class="project-details">
       <div class="project-panel is-active" data-index="0">
         <div class="project-summary">
-          <h2 class="project-title"><span class="project-name">Widget Builder:</span> <span class="project-headline">Cutting custom dashboard engineering requests through a no-code widget builder</span></h2>
+          <h2 class="project-title"><span class="project-name">Widget Builder<span class="project-colon">:</span></span> <span class="project-headline">Cutting custom dashboard engineering requests through a no-code widget builder</span></h2>
         </div>
         <div class="project-meta">
           <div class="meta-block">
@@ -130,14 +127,10 @@
           <div class="meta-block">
             <p class="meta-label">Scope</p>
             <div class="meta-list">
-              <p class="meta-type" data-type="b2b">0→1 Product Strategy</p>
+              <p class="meta-type" data-type="b2b">0 to 1 Product Strategy</p>
               <p>Design Systems</p>
               <p>Configuration UX</p>
             </div>
-          </div>
-          <div class="meta-block">
-            <p class="meta-label">Role</p>
-            <p class="meta-value">Sole Product Designer</p>
           </div>
         </div>
         <a class="project-cta" href="case-study-widget-builder.html">Read case study</a>
@@ -145,7 +138,7 @@
 
       <div class="project-panel" data-index="1">
         <div class="project-summary">
-          <h2 class="project-title"><span class="project-name">PRO Data Dashboard:</span> <span class="project-headline">Replacing ad-hoc data pulls with self-serve analytics across Programiz</span></h2>
+          <h2 class="project-title"><span class="project-name">PRO Data Dashboard<span class="project-colon">:</span></span> <span class="project-headline">Replacing ad-hoc data pulls with self-serve analytics across Programiz</span></h2>
         </div>
         <div class="project-meta">
           <div class="meta-block">
@@ -160,17 +153,13 @@
               <p>Data Viz</p>
             </div>
           </div>
-          <div class="meta-block">
-            <p class="meta-label">Role</p>
-            <p class="meta-value">Lead Designer &amp; Project Manager</p>
-          </div>
         </div>
         <a class="project-cta" href="case-study-pro-data-dashboard.html">Read case study</a>
       </div>
 
       <div class="project-panel" data-index="2">
         <div class="project-summary">
-          <h2 class="project-title"><span class="project-name">Kurti Video Agent:</span> <span class="project-headline">Turning raw footage into TikTok-ready videos in 7 minutes</span></h2>
+          <h2 class="project-title"><span class="project-name">Kurti Video Agent<span class="project-colon">:</span></span> <span class="project-headline">Turning raw footage into TikTok-ready videos in 7 minutes</span></h2>
         </div>
         <div class="project-meta">
           <div class="meta-block">
@@ -187,11 +176,7 @@
           </div>
           <div class="meta-block">
             <p class="meta-label">Stack</p>
-            <p class="meta-value meta-stack">Claude Code, n8n, WhatsApp API</p>
-          </div>
-          <div class="meta-block">
-            <p class="meta-label">Role</p>
-            <p class="meta-value">Product Designer &amp; Builder</p>
+            <div class="meta-logos"><span class="meta-logo swap-word" data-tip="Claude Code"><img src="assets/logos/claude.svg" alt="Claude Code" width="18" height="18" /></span><span class="meta-logo swap-word" data-tip="n8n"><img src="assets/logos/n8n.svg" alt="n8n" width="18" height="18" /></span><span class="meta-logo swap-word" data-tip="WhatsApp API"><img src="assets/logos/whatsapp.svg" alt="WhatsApp API" width="18" height="18" /></span></div>
           </div>
         </div>
         <a class="project-cta" href="https://www.figma.com/deck/8Rh7qRUJgig2DWL7YoGnmu" target="_blank" rel="noopener">View deck <svg width="12" height="12" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M3 11L11 3M11 3H4.5M11 3V9.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" /></svg></a>
@@ -199,7 +184,7 @@
 
       <div class="project-panel" data-index="3">
         <div class="project-summary">
-          <h2 class="project-title"><span class="project-name">Programiz PRO Challenges:</span> <span class="project-headline">Fighting a 3-month user lifetime with gamified coding challenges</span></h2>
+          <h2 class="project-title"><span class="project-name">Programiz PRO Challenges<span class="project-colon">:</span></span> <span class="project-headline">Fighting a 3-month user lifetime with gamified coding challenges</span></h2>
         </div>
         <div class="project-meta">
           <div class="meta-block">
@@ -209,14 +194,10 @@
           <div class="meta-block">
             <p class="meta-label">Scope</p>
             <div class="meta-list">
-              <p class="meta-type" data-type="edtech">EdTech</p>
+              <p class="meta-type" data-type="edtech">Retention</p>
               <p>Gamification</p>
               <p>Reward Systems</p>
             </div>
-          </div>
-          <div class="meta-block">
-            <p class="meta-label">Role</p>
-            <p class="meta-value">Lead Designer, end-to-end through launch</p>
           </div>
         </div>
         <span class="project-cta is-soon">Case study coming soon</span>
@@ -224,7 +205,7 @@
 
       <div class="project-panel" data-index="4">
         <div class="project-summary">
-          <h2 class="project-title"><span class="project-name">Found:</span> <span class="project-headline">Turning fleeting street-level inspiration into a geo-tagged visual archive</span></h2>
+          <h2 class="project-title"><span class="project-name">Found<span class="project-colon">:</span></span> <span class="project-headline">Turning fleeting street-level inspiration into a geo-tagged visual archive</span></h2>
         </div>
         <div class="project-meta">
           <div class="meta-block">
@@ -234,17 +215,13 @@
           <div class="meta-block">
             <p class="meta-label">Scope</p>
             <div class="meta-list">
-              <p class="meta-type" data-type="consumer">0→1 Product Design</p>
+              <p class="meta-type" data-type="consumer">0 to 1 Product Design</p>
               <p>Geo-Discovery UX</p>
             </div>
           </div>
           <div class="meta-block">
             <p class="meta-label">Stack</p>
-            <p class="meta-value meta-stack">Claude Code, Supabase, Vercel</p>
-          </div>
-          <div class="meta-block">
-            <p class="meta-label">Role</p>
-            <p class="meta-value">Sole Designer &amp; Builder</p>
+            <div class="meta-logos"><span class="meta-logo swap-word" data-tip="Claude Code"><img src="assets/logos/claude.svg" alt="Claude Code" width="18" height="18" /></span><span class="meta-logo swap-word" data-tip="Supabase"><img src="assets/logos/supabase.svg" alt="Supabase" width="18" height="18" /></span><span class="meta-logo swap-word" data-tip="Vercel"><img src="assets/logos/vercel.svg" alt="Vercel" width="18" height="18" /></span></div>
           </div>
         </div>
         <a class="project-cta" href="https://found-marketing.vercel.app/" target="_blank" rel="noopener">View site <svg width="12" height="12" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M3 11L11 3M11 3H4.5M11 3V9.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" /></svg></a>
@@ -266,14 +243,15 @@
 
 </div>
 </div>
-<script src="script.js?v=202" defer></script>
-<script src="grid.js?v=111" defer></script>
-<script src="carousel-goo.js?v=26" defer></script>
+<script src="script.js?v=210" defer></script>
+<script src="grid.js?v=114" defer></script>
+<script src="carousel-goo.js?v=36" defer></script>
+<script src="spacing.js?v=19" defer></script>
 <script src="intro.js?v=37" defer></script>
-<script src="transition.js?v=74"></script>
-<script src="marbles.js?v=15" defer></script>
-<script src="smear.js?v=51" defer></script>
-<script src="textmelt.js?v=30" defer></script>
+<script src="transition.js?v=78"></script>
+<script src="marbles.js?v=16" defer></script>
+<script src="smear.js?v=56" defer></script>
+<script src="textmelt.js?v=31" defer></script>
 <script src="tint.js?v=3" defer></script>
 </body>
 </html>

@@ -30,7 +30,10 @@
 
   var ZONE = 130;        // px at the top and bottom of the frame where images fold
   var FLARE = 0.16;      // how much wider an image gets right at the frame edge
-  var SQUASH = 0.7;      // how much of the image is pulled into the fold
+  // How much of the image is pulled into the fold. Off: the pull moved the
+  // peeking images' near edges towards the middle one, so the gaps above
+  // and below it looked uneven.
+  var SQUASH = 0;
   var BLUR = 16;         // px of haze right at the frame edge
   // Pictures are kept as power-of-two textures (so they can be mipmapped
   // for the haze), each side rounded up to the next power of two from the
@@ -98,7 +101,7 @@
     '  return c; }',
     'void main(){',
     '  vec2 p = gl_FragCoord.xy / uDpr; p.y = uRes.y - p.y;',
-    '  float field = 1e5, best = 1e5; bool hit = false; float shA = 0.0;',
+    '  float field = 1e5, best = 1e5; bool hit = false; float shA = 0.0; float hitFold = 1.0;',
     '  vec4 rect = uRect[0]; vec3 fit = uFit[0]; vec2 local = vec2(0.0); vec2 tsz = uTsz[0];',
     '  for (int i = 0; i < 6; i++){',
     '    vec4 r = uRect[i]; if (r.z <= 0.0) continue;',
@@ -108,7 +111,11 @@
     // tightly the nearer it gets to the edge. Shape and picture warp
     // together. The middle of the frame is untouched.
     '    float edge = min(p.y, uRes.y - p.y);',
-    '    float e = clamp(1.0 - edge / uZone, 0.0, 1.0);',
+    // The small images fold (and haze, below) towards the frame edges;
+    // the big one in the middle stays flat, easing between by size as it
+    // grows and shrinks (spacing.js), so nothing pops as the wheel turns.
+    '    float fold = 1.0 - smoothstep(100.0, 170.0, r.w);',
+    '    float e = clamp(1.0 - edge / uZone, 0.0, 1.0) * fold;',
     '    float side = p.y < uRes.y * 0.5 ? -1.0 : 1.0;',
     '    vec2 q = vec2((p.x - r.x) / (1.0 + uFlare * e * e), p.y + side * uSquash * uZone * e * e - r.y);',
     // Images sitting at the top and bottom of the frame bend outward: the
@@ -118,7 +125,9 @@
     // off; with the flare it reads as one curved shape, no straight line
     // left. The image in the middle stays a rectangle.
     '    float cd = min(r.y, uRes.y - r.y);',
-    '    float ce = 1.0 - smoothstep(uZone * 0.46, uZone * 2.3, cd);',
+    // (Only the small images: the big one now sits low on the page, near
+    // the bottom edge, and must stay a flat rectangle.)
+    '    float ce = (1.0 - smoothstep(uZone * 0.46, uZone * 2.3, cd)) * fold;',
     '    float u = clamp(q.x / r.z, -1.0, 1.0);',
     '    q.y -= (r.y < uRes.y * 0.5 ? -1.0 : 1.0) * 0.035 * r.w * (1.0 - u * u) * ce;',
     '    float d = sdBox(q, r.zw, mix(1.5, 0.08 * min(r.z, r.w), ce)) / (1.0 + 2.0 * uSquash * e);',
@@ -127,13 +136,15 @@
     // ones folding away at the top and bottom): soft, a little below it.
     '    float sd = sdBox(p - r.xy - vec2(0.0, 12.0), r.zw * vec2(0.96, 0.94), 8.0);',
     '    shA = max(shA, (1.0 - smoothstep(-14.0, 30.0, sd)) * 0.13 * (1.0 - ce) * (1.0 - ce));',
-    '    if (!hit && (d <= 0.0 || d < best)) { best = d; rect = r; fit = uFit[i]; local = q; tsz = uTsz[i]; hit = d <= 0.0; }',
+    // Where images overlap mid-turn the bigger (nearer, on a wheel) one is
+    // drawn in front.
+    '    if (d <= 0.0 ? (!hit || r.w > rect.w) : (!hit && d < best)) { best = d; rect = r; fit = uFit[i]; local = q; tsz = uTsz[i]; hit = d <= 0.0; hitFold = fold; }',
     '  }',
     // In the fold the picture dissolves into a soft haze: blur grows from
     // nothing where the fold starts to uBlur px at the frame edge, the
     // outline melts away with it so the colours bleed out into the
     // background. The colour stays full strength right up to the edge.
-    '  float ef = clamp(1.0 - min(p.y, uRes.y - p.y) / uZone, 0.0, 1.0);',
+    '  float ef = clamp(1.0 - min(p.y, uRes.y - p.y) / uZone, 0.0, 1.0) * hitFold;',
     '  float bl = uBlur * pow(ef, 1.6);',
     // Soft edge that eases in and out at both ends (a straight ramp left a
     // hard rim where the fully solid middle began, which showed the old
@@ -159,7 +170,11 @@
     '    }',
     '    col /= 13.0;',
     '  }',
-    '  gl_FragColor = vec4(col * a, a) + shadow * (1.0 - a);',
+    // Only the big image in the middle is in colour; the others are black
+  // and white, the colour easing in and out with the size as the wheel
+  // turns (spacing.js).
+  '  col = mix(vec3(dot(col, vec3(0.2126, 0.7152, 0.0722))), col, smoothstep(90.0, 190.0, rect.w));',
+  '  gl_FragColor = vec4(col * a, a) + shadow * (1.0 - a);',
     '}'
   ].join('\n');
 
@@ -279,6 +294,7 @@
     requestAnimationFrame(frame);
     // Hidden (grid view, or the window narrowed to the phone layout): nothing to draw.
     if (cv.style.display === 'none' || (root.classList.contains('is-grid') && !root.classList.contains('grid-anim'))) return;
+    if (window.__wheelLayout) window.__wheelLayout();   // place the images for this frame first (spacing.js)
     var wr = cv.getBoundingClientRect();
     var s = W / (wr.width || 1);
     var want = Math.min(3, (window.devicePixelRatio || 1) / s);

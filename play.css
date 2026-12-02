@@ -4,7 +4,7 @@
   --ink-40: rgba(0, 0, 0, 0.4);
   --bg: #fafafa;
   --font-sans: 'Lunchtype22', 'Helvetica Neue', Arial, sans-serif;
-  --font-display: 'Bodoni Moda SC', 'Times New Roman', serif;
+  --font-display: 'Lunchtype22', 'Helvetica Neue', Arial, sans-serif;   /* was Bodoni Moda SC; the site uses its own sans everywhere now */
 }
 
 * {
@@ -379,9 +379,6 @@ img {
   }
 }
 
-.play-item--large {
-  box-shadow: 0 4px 16px 0 rgba(0, 0, 0, 0.25);
-}
 
 /* The one composite tile: a sharp photo layered in front of a softly
    blurred duplicate of another shot, offset behind it — echoes the
@@ -588,5 +585,167 @@ img {
 
   .play-item--link:hover .play-link-badge svg {
     transform: translate(1.5px, -1.5px);
+  }
+}
+
+/* ------------------------------------------------------------------
+   Play as a gallery (like the homepage's grid view): a big "PLAY" where
+   the homepage has its introduction, the nav where every page has it, filters
+   for the four kinds of work under the heading, and the experiments in
+   an even three-column grid below (play.js gathers them). These
+   rules come last and replace the older side-rail layout above.
+   ------------------------------------------------------------------ */
+.play-head {
+  padding: 220px 24px 0;   /* well clear of the nav, with room to breathe */
+}
+
+/* Set like the homepage introduction (Lunchtype22 Medium, uppercase,
+   tight), a size up. */
+.play-title {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-weight: 500;
+  font-size: 120px;
+  line-height: 0.9;
+  letter-spacing: -0.045em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+/* Filters: plain words, the current one in black, split by thin upright
+   lines (the same as the features on the homepage's grid cards). */
+.play-filters {
+  display: flex;
+  flex-wrap: wrap;
+  row-gap: 8px;
+  margin-top: 32px;
+  margin-left: -25px;
+  clip-path: inset(-4px 0 -4px 25px);
+}
+
+.play-filter {
+  margin: 0 0 0 12px;
+  padding: 0 0 0 12px;
+  border: 0;
+  border-left: 1px solid rgba(0, 0, 0, 0.4);
+  background: none;
+  font-family: var(--font-sans);
+  font-size: 18px;
+  line-height: 1;
+  color: rgba(0, 0, 0, 0.45);
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.play-filter:hover,
+.play-filter.is-on {
+  color: var(--ink);
+}
+
+.play-filter:focus-visible {
+  outline: 1px solid var(--ink);
+  outline-offset: 3px;
+}
+
+/* Three even columns (play.js deals the pictures into them), every
+   picture at its own height, the same gap all round. */
+.play-grid.is-gallery {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+  align-items: start;
+  margin: 0;
+  padding: 64px 24px 160px;
+  transition: opacity 0.28s ease;
+}
+
+.play-grid.is-switching {
+  opacity: 0;
+}
+
+.is-gallery .play-item {
+  margin: 0;
+  overflow: visible;
+  border-radius: 0;
+  transform: none;
+  transition: none;
+}
+
+.play-col {
+  display: flex;
+  flex-direction: column;
+  gap: 56px;
+  min-width: 0;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .is-gallery .play-item:hover {
+    transform: none;
+  }
+}
+
+.play-media {
+  display: block;
+  overflow: hidden;
+  border-radius: 2px;
+}
+
+.play-media img,
+.play-media video {
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .play-item:hover .play-media img,
+  .play-item:hover .play-media video {
+    transform: scale(1.03);
+  }
+}
+
+/* No captions: the pictures stand on their own. */
+.play-cap {
+  display: none;
+}
+
+/* Small laptops: three columns. */
+@media (max-width: 1200px) {
+  .play-grid.is-gallery {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* Tablets: two columns. */
+@media (max-width: 1000px) {
+  .play-grid.is-gallery {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Phones: under the fixed header bar, the heading fills the width, the
+   filters wrap, and the pictures run in one column. */
+@media (max-width: 780px) {
+  .play-head {
+    padding: 96px 24px 0;
+  }
+
+  .play-title {
+    font-size: calc(11vw - 6px);   /* as the homepage introduction on phones */
+  }
+
+  .play-filters {
+    margin-top: 28px;
+  }
+
+  .play-filter {
+    font-size: 14px;
+  }
+
+  .play-grid.is-gallery {
+    grid-template-columns: 1fr;
+    padding: 48px 24px 96px;
+  }
+
+  .play-col {
+    gap: 48px;
   }
 }

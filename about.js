@@ -1,13 +1,5 @@
 (function () {
-  var photo = document.querySelector('.about-photo');
-  var tooltip = document.querySelector('.about-photo-tooltip');
-  if (!photo || !tooltip) return;
-
-  photo.addEventListener('mousemove', function (e) {
-    var rect = photo.getBoundingClientRect();
-    tooltip.style.left = e.clientX - rect.left + 'px';
-    tooltip.style.top = e.clientY - rect.top + 'px';
-  });
+  // (The big photo's hover note that followed the pointer was removed.)
 
   // Clicking a snap photo swaps it into the big photo on the right and
   // updates the caption to match; hovering previews the caption too

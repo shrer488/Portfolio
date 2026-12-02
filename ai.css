@@ -89,7 +89,8 @@ html, body {
 .ai-side {
   position: fixed;
   left: 24px;
-  top: 24px;
+  /* 40px down, like the homepage introduction. */
+  top: 40px;
   width: 207px;
   pointer-events: none;
   z-index: 10;
@@ -99,27 +100,33 @@ html, body {
   pointer-events: auto;
 }
 
+/* Set like the homepage introduction: Lunchtype22 Medium, 52px, in
+   capitals, tight letters, a little more room between words. */
 .ai-title {
-  margin: 0 0 16px;
+  margin: 0 0 10px;
   font-family: var(--font-heading);
-  font-weight: 400;
-  font-size: 39px;
-  line-height: 0.994;
-  letter-spacing: -0.01em;
+  font-weight: 500;
+  font-size: 52px;
+  line-height: 0.9;
+  letter-spacing: -0.045em;
+  word-spacing: 0.12em;
+  text-transform: uppercase;
 }
 
 .ai-intro {
   margin: 0;
-  width: 207px;
-  font-size: 12px;
-  line-height: 1.333;
+  /* As wide as "EXPERIMENTS" above it. */
+  width: 308px;
+  font-size: 15px;
+  line-height: 1.4;
   color: var(--ink-70);
 }
 
 /* Right column: one experiment per row, each labeled with its category
    under its number (.ai-kind). */
 .ai-list {
-  margin-left: 374px;
+  /* Clear of the big "AI BUILDS" title, with room to breathe. */
+  margin-left: 440px;
   padding: 45px 48px 160px 0;
   max-width: 1440px;
 }
@@ -218,7 +225,7 @@ html, body {
      (10px ascent over 3px descent), so 1px more padding on top than
      below centers the text in the pill, and the arrow is lifted 1px to
      line up with it. */
-  padding: 9px 14px 7px;
+  padding: 10px 14px 7px;   /* capitals centred: Lunchtype22 sits ~0.11em high */
   border-radius: 999px;
   background: #1C1C1E;
   color: #fff;
@@ -272,8 +279,7 @@ html, body {
   aspect-ratio: 16 / 10;
   overflow: hidden;
   border-radius: 4px;
-  background: #ececee;
-  box-shadow: inset 0 0 0 1px var(--line);
+  /* no grey placeholder box behind the pictures */
   isolation: isolate;
 }
 
@@ -428,5 +434,378 @@ html, body {
 @media (max-width: 780px) {
   .ai-side {
     padding-top: 88px;
+  }
+}
+
+/* Desktop: clear of the nav bar along the top (transition.css). */
+@media (min-width: 901px) {
+  .ai-side {
+    top: 100px;
+  }
+
+  .ai-list {
+    padding-top: 105px;
+  }
+
+  .ai-text {
+    top: 84px;
+  }
+}
+
+/* ------------------------------------------------------------------
+   Desktop (ai.js adds html.ai-reel), laid out like the homepage: "AI
+   BUILDS" big at the top, the build in focus big at the bottom with its
+   details to its right (their foot level with its foot), and the other
+   builds in a row to its left, smaller, black and white, rising and
+   blurring as they go off the edge. The page itself doesn't scroll.
+   ------------------------------------------------------------------ */
+html.ai-reel,
+html.ai-reel body {
+  height: 100%;
+  overflow: hidden;
+}
+
+html.ai-reel .ai-list,
+html.ai-reel .ai-intro {
+  display: none;
+}
+
+/* "AI BUILDS", set like the homepage introduction, placed like "PLAY". */
+html.ai-reel .ai-side {
+  position: fixed;
+  left: 24px;   /* where "PLAY" sits on the play page */
+  top: 220px;
+  bottom: auto;
+  width: auto;
+  z-index: 81;   /* above the soft blur along the top (transition.css) */
+}
+
+html.ai-reel .ai-title {
+  margin: 0;
+  font-weight: 500;
+  font-size: 60px;   /* the homepage introduction's size */
+  line-height: 0.95;
+  letter-spacing: -0.035em;
+  word-spacing: 0.02em;
+}
+
+.ai-stage {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.ai-stage .ai-preview {
+  position: absolute;
+  display: block;
+  overflow: hidden;
+  border-radius: 2px;
+  background: rgba(0, 0, 0, 0.06);
+  pointer-events: auto;
+  transition: left 0.9s cubic-bezier(0.45, 0, 0.15, 1), top 0.9s cubic-bezier(0.45, 0, 0.15, 1),
+    width 0.9s cubic-bezier(0.45, 0, 0.15, 1), height 0.9s cubic-bezier(0.45, 0, 0.15, 1),
+    opacity 0.6s ease, filter 0.7s ease;
+}
+
+.ai-stage .ai-preview video,
+.ai-stage .ai-preview img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* In focus: big, its foot 24px off the bottom of the window. */
+.ai-stage .ai-preview[data-pos="active"] {
+  left: 430px;
+  top: calc(100% - 24px - 323px);
+  width: 490px;
+  height: 323px;
+  z-index: 2;
+  box-shadow: 0 12px 28px -16px rgba(13, 31, 33, 0.35);
+}
+
+/* Waiting to the left: smaller, black and white, 24px apart, the further
+   one higher up and half off the edge, blurred. */
+.ai-stage .ai-preview[data-pos="near"],
+.ai-stage .ai-preview[data-pos="far"],
+.ai-stage .ai-preview[data-pos="gone-left"],
+.ai-stage .ai-preview[data-pos="next"],
+.ai-stage .ai-preview[data-pos="gone-right"] {
+  width: 288px;
+  height: 190px;
+  cursor: pointer;
+  filter: grayscale(1);
+}
+
+.ai-stage .ai-preview[data-pos="near"] {
+  left: 118px;
+  top: calc(100% - 24px - 190px - 40px);
+}
+
+.ai-stage .ai-preview[data-pos="far"] {
+  left: -200px;
+  top: calc(100% - 24px - 190px - 150px);
+  filter: grayscale(1) blur(4px);
+}
+
+.ai-stage .ai-preview[data-pos="gone-left"] {
+  left: -560px;
+  top: calc(100% - 24px - 190px - 320px);
+  filter: grayscale(1) blur(8px);
+  opacity: 0;
+}
+
+/* The next one waits just off the right edge, the one after further. */
+.ai-stage .ai-preview[data-pos="next"] {
+  left: calc(100% + 40px);
+  top: calc(100% - 24px - 190px);
+  opacity: 0;
+}
+
+.ai-stage .ai-preview[data-pos="gone-right"] {
+  left: calc(100% + 400px);
+  top: calc(100% - 24px - 190px);
+  opacity: 0;
+}
+
+/* A picture travelling between the middle and the right-hand edge passes
+   under the details, so it's hidden on the way: one leaving fades out
+   at once, one arriving fades in only as it lands. */
+.ai-stage .ai-preview[data-pos="next"],
+.ai-stage .ai-preview[data-pos="gone-right"] {
+  transition: left 0.9s cubic-bezier(0.45, 0, 0.15, 1), top 0.9s cubic-bezier(0.45, 0, 0.15, 1),
+    width 0.9s cubic-bezier(0.45, 0, 0.15, 1), height 0.9s cubic-bezier(0.45, 0, 0.15, 1),
+    opacity 0.15s ease, filter 0.7s ease;
+}
+
+.ai-stage .ai-preview[data-pos="active"] {
+  transition: left 0.9s cubic-bezier(0.45, 0, 0.15, 1), top 0.9s cubic-bezier(0.45, 0, 0.15, 1),
+    width 0.9s cubic-bezier(0.45, 0, 0.15, 1), height 0.9s cubic-bezier(0.45, 0, 0.15, 1),
+    opacity 0.35s ease 0.55s, filter 0.7s ease;
+}
+
+/* The details, beside the big picture (40px off), their foot level with
+   its foot, set like the homepage's project details. */
+.ai-card {
+  position: fixed;
+  left: 960px;
+  right: 48px;
+  bottom: 24px;
+  height: 323px;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+
+.ai-card .ai-text {
+  display: none;
+  position: static;
+  max-width: 520px;
+}
+
+.ai-card .ai-text.is-on {
+  display: block;
+  animation: ai-card-in 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes ai-card-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+
+.ai-card .ai-num,
+.ai-card .ai-kind {
+  display: none;
+}
+
+.ai-card .ai-name {
+  margin: 0 0 8px;
+  font-family: var(--font-sans);
+  font-weight: 400;
+  font-size: 14px;
+  line-height: 1.3;
+  color: rgba(17, 17, 17, 0.65);
+}
+
+.ai-card .ai-name::after {
+  content: ':';
+}
+
+.ai-card .ai-desc {
+  margin: 0 0 28px;
+  font-size: 20px;
+  line-height: 1.25;
+  color: var(--ink);
+  text-wrap: pretty;
+}
+
+.ai-card .ai-made {
+  display: grid;
+  grid-template-columns: 112px 1fr;
+  align-items: baseline;
+  margin: 0 0 28px;
+  padding: 12px 0;
+  border-top: 1px solid rgba(0, 0, 0, 0.06);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+  font-size: 13px;
+  color: var(--ink);
+}
+
+.ai-card .ai-made span {
+  margin: 0;
+  font-weight: 400;
+  font-size: 13px;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--ink-40);
+}
+
+.ai-card .ai-open {
+  padding: 12px 20px 10px;
+  font-size: 15px;
+}
+
+/* ------------------------------------------------------------------
+   Desktop list (the carousel above is off): "AI BUILDS" where "PLAY"
+   sits on the play page, then the builds stacked down the page, one
+   after another, each video across the full width with its details
+   under it, set like the homepage's project details. The page scrolls.
+   ------------------------------------------------------------------ */
+@media (min-width: 901px) {
+  .ai-side {
+    position: static;
+    width: auto;
+    padding: 220px 24px 0;
+  }
+
+  .ai-title {
+    margin: 0;
+    font-weight: 500;
+    font-size: 60px;
+    line-height: 0.95;
+    letter-spacing: -0.035em;
+    word-spacing: 0.02em;
+  }
+
+  .ai-intro {
+    display: none;
+  }
+
+  .ai-list {
+    max-width: none;
+    margin: 72px 0 0;
+    padding: 0 24px 160px;
+  }
+
+  .ai-cat + .ai-cat,
+  .ai-row + .ai-row {
+    margin-top: 96px;
+    padding-top: 0;
+    border-top: 0;
+  }
+
+  /* Each video across the full width, its details under it. */
+  /* One column as wide as the video shows (full width, or narrower when
+     a tall video is kept to 80% of the window's height, by its shape
+     --ar, which ai.js reads), centred, so the details below start at the
+     video's left edge. */
+  .ai-row {
+    grid-template-columns: min(100%, calc(80vh * var(--ar, 1.78)));
+    justify-content: center;
+    gap: 28px;
+    align-items: start;
+  }
+
+  .ai-row .ai-preview {
+    order: -1;
+    aspect-ratio: auto;   /* each video at its own shape, never cropped */
+    width: 100%;
+    border-radius: 2px;
+    background: none;
+    box-shadow: none;
+  }
+
+  .ai-row .ai-preview video,
+  .ai-row .ai-preview img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  /* The details across the video's width: name, description and "Made
+     with" on the left (up to 640px), the button in the right-hand corner,
+     level with the name. */
+  .ai-row .ai-text {
+    position: static;
+    display: grid;
+    grid-template-columns: minmax(0, 640px) auto;
+    justify-content: space-between;
+    column-gap: 32px;
+  }
+
+  .ai-row .ai-text > * {
+    grid-column: 1;
+  }
+
+  .ai-row .ai-text > .ai-open {
+    grid-column: 2;
+    grid-row: 1;
+    align-self: start;
+    justify-self: end;
+  }
+
+  .ai-row .ai-num,
+  .ai-row .ai-kind {
+    display: none;
+  }
+
+  .ai-row .ai-name {
+    margin: 0 0 8px;
+    font-family: var(--font-sans);
+    font-weight: 400;
+    font-size: 14px;
+    line-height: 1.3;
+    color: rgba(17, 17, 17, 0.65);
+  }
+
+  .ai-row .ai-name::after {
+    content: ':';
+  }
+
+  .ai-row .ai-desc {
+    margin: 0 0 28px;
+    font-size: 20px;
+    line-height: 1.25;
+    color: var(--ink);
+    text-wrap: pretty;
+  }
+
+  .ai-row .ai-made {
+    display: grid;
+    grid-template-columns: 112px 1fr;
+    align-items: baseline;
+    margin: 0 0 28px;
+    padding: 12px 0;
+    border-top: 1px solid rgba(0, 0, 0, 0.06);
+    border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+    font-size: 13px;
+    color: var(--ink);
+  }
+
+  .ai-row .ai-made span {
+    margin: 0;
+    font-weight: 400;
+    font-size: 13px;
+    letter-spacing: 0;
+    text-transform: none;
+    color: var(--ink-40);
+  }
+
+  .ai-row .ai-open {
+    padding: 14px 20px 10px;   /* capitals centred */
+    font-size: 15px;
   }
 }

@@ -1,6 +1,5 @@
-/* Diamond Grotesk (CC0, assets/fonts) for the display headings: the
-   intro's name, the homepage name and project titles, "Hi I'm Riya", the
-   Play numbers and the case study titles. It comes in one weight (its
+/* Diamond Grotesk (CC0, assets/fonts), now used only for the nav's
+   sparkle (its bullet glyph); it was the display headings' font. It comes in one weight (its
    only variable axis is italic); declaring the full weight range keeps
    the browser from faking a bold where the headings ask for 700/800. */
 @font-face {
@@ -33,7 +32,9 @@
 }
 
 :root {
-  --font-heading: 'Diamond Grotesk', 'Lunchtype22', 'Helvetica Neue', Arial, sans-serif;
+  /* Headings use the site's sans, Lunchtype22, like the homepage
+     introduction (Diamond Grotesk is now only the nav's sparkle). */
+  --font-heading: 'Lunchtype22', 'Helvetica Neue', Arial, sans-serif;
 }
 
 /* Viscous droplet page transition (drawn by transition.js on a canvas).
@@ -147,12 +148,13 @@ body::before {
 @media (hover: hover) and (pointer: fine) {
   /* Hovering a link makes it look like the current page's link: full
      strength, with the sparkle in front (set up with the .active rules
-     further down), at the same 20px size every page gives it. */
+     further down). */
   .nav .nav-link:not(.active):hover {
     opacity: 1;
-    font-size: 20px;
-    line-height: 0.9;
   }
+
+  /* Hovering only darkens the word and shows the sparkle: the word
+     keeps its size, so nothing in the nav moves. */
 }
 
 @media (max-width: 780px) {
@@ -206,40 +208,71 @@ body::before {
   }
 }
 
-/* The current page's nav link gets a sparkle in front: Diamond Grotesk's
-   bullet, the same four-point star the font uses for its dots and colons.
-   It takes the hover dot's place (::after). On desktop it hangs in the
-   margin to the left, so the word stays lined up with the links below;
-   in the phone header bar the word steps right to make room. */
-.nav .nav-link.active::after,
-.nav .nav-link:hover::after {
-  content: '\2022';
-  display: block;
-  width: auto;
-  height: auto;
-  margin-top: 0;
-  top: 50%;
-  left: auto;
-  right: calc(100% + 0.15em);
-  font-family: 'Diamond Grotesk', sans-serif;
-  font-weight: 400;
-  font-size: 1.4em;
-  line-height: 1;
-  background: none;
-  border-radius: 0;
-  box-shadow: none;
-  transform: translateY(-50%);
-  transition: none;
+@media (max-width: 780px) {
+  /* The current page's nav link gets a sparkle in front: Diamond Grotesk's
+     bullet, the same four-point star the font uses for its dots and colons.
+     It takes the hover dot's place (::after). On desktop it hangs in the
+     margin to the left, so the word stays lined up with the links below;
+     in the phone header bar the word steps right to make room. */
+  .nav .nav-link.active::after,
+  .nav .nav-link:hover::after {
+    content: '\2022';
+    display: block;
+    width: auto;
+    height: auto;
+    margin-top: 0;
+    top: 50%;
+    left: auto;
+    right: calc(100% + 0.15em);
+    font-family: 'Diamond Grotesk', sans-serif;
+    font-weight: 400;
+    font-size: 1.4em;
+    line-height: 1;
+    background: none;
+    border-radius: 0;
+    box-shadow: none;
+    transform: translateY(-50%);
+    transition: none;
+  }
+
+  /* "resume" opens the résumé elsewhere, so hovering it shows an outgoing
+     arrow (the same one as the project buttons) in the sparkle's place. */
+  .nav .nav-link[data-text="resume"]:not(.active):hover::after {
+    content: '';
+    width: 0.62em;
+    height: 0.62em;
+    font-size: 1em;
+    right: calc(100% + 0.3em);
+    background: currentColor;
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath d='M3 11L11 3M11 3H4.5M11 3V9.5' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath d='M3 11L11 3M11 3H4.5M11 3V9.5' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
+  }
 }
 
-/* Desktop: the nav moves right by the sparkle's width, so the sparkle,
-   not the words, lines up with the profile photo and name above it
-   (both 24px in on the homepage). The words still line up with each
-   other. */
-@media (min-width: 781px) {
-  .nav {
-    margin-left: 15px;
+/* The nav set like the homepage introduction: the same Lunchtype22 Medium
+   with the same tight letter-spacing (kept lowercase). */
+.nav .nav-link {
+  font-weight: 500;
+  letter-spacing: -0.045em;
+}
+
+/* The current page's link (and a hovered one, which takes its look) in
+   full black, not the 70% grey the links share. */
+.nav .nav-link.active {
+  color: #000;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .nav .nav-link:hover {
+    color: #000;
   }
+}
+
+/* No blurred copy behind the words (each page's old soft top edge on the
+   current link): it showed as a smudge over the letters. */
+.nav .nav-link::before,
+.nav .nav-link.active::before {
+  display: none;
 }
 
 @media (max-width: 780px) {
@@ -256,5 +289,249 @@ body::before {
   /* No hover sparkle in the phone header bar, only the current page's. */
   .nav .nav-link:not(.active):hover::after {
     display: none;
+  }
+}
+
+/* Desktop, every page: the nav is a row of words at the top right
+   ("Work  AI  Play  About  Resume"), 84px in from the right edge (on the
+   homepage the grid button sits in the corner beside it). On the other
+   pages (.nav-bar) it stays put while the page scrolls.
+
+   Hovering a link, and the current page's link, puts it in brackets
+   ("[ Work ]") and thickens its letters. The brackets hang outside the
+   word and the letters thicken with an outline rather than a heavier
+   font, so the word keeps its width and nothing in the row moves. */
+@media (min-width: 781px) {
+  .nav.nav-bar {
+    position: fixed;
+    top: 33px;
+    right: 84px;
+    left: auto;
+    bottom: auto;
+    width: auto;
+    margin: 0;
+    padding: 0;
+    flex-direction: row;
+    align-items: center;
+    gap: 22px;
+    background: none;
+    z-index: 80;
+  }
+
+  .nav.nav-bar .nav-logo {
+    position: fixed;
+    left: 24px;
+    top: 33px;
+  }
+}
+
+/* The look of the nav, the same on phones as on desktop. */
+/* At the other end of the nav: "RIYA SHRESTHA" at the top left, linking home
+   (the phone header's black dot, as words). */
+.nav.nav-bar .nav-logo {
+  display: block;
+  width: auto;
+  height: auto;
+  border-radius: 0;
+  background: none;
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: 0;
+  text-transform: uppercase;
+  text-decoration: none;
+  -webkit-text-stroke: 0;
+}
+
+.nav.nav-bar .nav-logo::before {
+  content: 'Riya Shrestha';
+}
+
+.nav.nav-bar .nav-tabs {
+  display: contents;
+}
+
+html body .nav .nav-link,
+html body .nav .nav-link.active {
+  padding: 0;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.2;
+  letter-spacing: 0;
+  text-transform: capitalize;
+  color: var(--ink);
+  opacity: 1;
+  -webkit-text-stroke: 0 transparent;
+  transition: -webkit-text-stroke-width 0.15s ease;
+}
+
+html body .nav .nav-link[data-text="ai"] {
+  text-transform: uppercase;
+}
+
+html body .nav .nav-link::before,
+html body .nav .nav-link::after,
+html body .nav .nav-link.active::before,
+html body .nav .nav-link.active::after {
+  position: absolute;
+  inset: auto;
+  top: 0;
+  display: block;
+  width: auto;
+  height: auto;
+  margin: 0;
+  padding: 0;
+  background: none;
+  border-radius: 0;
+  box-shadow: none;
+  filter: none;
+  -webkit-mask: none;
+  mask: none;
+  font: inherit;
+  color: inherit;
+  transform: none;
+  opacity: 0;
+  transition: opacity 0.15s ease;
+  pointer-events: none;
+}
+
+html body .nav .nav-link::before,
+html body .nav .nav-link.active::before {
+  content: '[';
+  right: calc(100% + 0.25em);
+}
+
+html body .nav .nav-link::after,
+html body .nav .nav-link.active::after {
+  content: ']';
+  left: calc(100% + 0.25em);
+}
+
+html body .nav .nav-link.active,
+html body .nav .nav-link:hover {
+  -webkit-text-stroke: 1.2px currentColor;
+}
+
+/* The brackets a little lighter than the word inside them. */
+html body .nav .nav-link.active::before,
+html body .nav .nav-link.active::after,
+html body .nav .nav-link:hover::before,
+html body .nav .nav-link:hover::after {
+  -webkit-text-stroke: 0.9px currentColor;
+}
+
+html body .nav .nav-link.active::before,
+html body .nav .nav-link.active::after,
+html body .nav .nav-link:hover::before,
+html body .nav .nav-link:hover::after {
+  opacity: 1;
+}
+
+/* Phones: the same row of words across the top (the name at the left on
+   the other pages), a size down so it all fits, with no bar behind it;
+   the soft blur along the top (transition.js) keeps it readable over
+   anything scrolling under it. */
+@media (max-width: 780px) {
+  .nav {
+    padding: 22px 24px;
+    background: none;
+    border-bottom: 0;
+    justify-content: space-between;
+  }
+
+  html body .nav {
+    z-index: 80;   /* above the soft blur */
+  }
+
+  /* The name on two lines, so the row of links has room. */
+  .nav.nav-bar .nav-logo::before {
+    content: 'Riya\A Shrestha';
+    white-space: pre;
+  }
+
+  .nav.nav-bar .nav-logo {
+    line-height: 1.1;
+  }
+
+  /* the homepage has no name at the left, just the row at the right */
+  .nav:not(.nav-bar) {
+    justify-content: flex-end;
+  }
+
+  .nav:not(.nav-bar) .nav-logo {
+    display: none;
+  }
+
+  .nav .nav-tabs,
+  .nav.nav-bar .nav-tabs {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  html body .nav .nav-link,
+  html body .nav .nav-link.active,
+  .nav.nav-bar .nav-logo {
+    font-size: 13px;
+  }
+}
+
+/* Other pages (.nav-bar): a soft blur along the top edge, under the nav,
+   so things scrolling up behind it soften away instead of clashing with
+   the words. Several layers of backdrop blur, each stronger than the
+   last, each masked to its own band, so the blur builds up gently towards
+   the top with no visible edge (transition.js adds the layers). */
+.nav-fade {
+  position: fixed;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 88px;
+  z-index: 79;
+  pointer-events: none;
+}
+
+.nav-fade span {
+  position: absolute;
+  inset: 0;
+}
+
+@media (max-width: 780px) {
+  .nav-fade {
+    height: 72px;
+  }
+}
+
+/* Every black pill button on the site (the homepage's project buttons,
+   the AI page's links, the case studies' "get in touch") shares one
+   hover: it turns white with black text, grows a touch, and its arrow
+   nudges out towards the corner. Mouse only. */
+html body .project-cta,
+html body .ai-open,
+html body .cs-contact-button {
+  transition: transform 0.2s ease, background-color 0.2s ease, color 0.2s ease, opacity 0.7s ease;
+}
+
+html body .project-cta svg,
+html body .ai-open svg,
+html body .cs-contact-button svg {
+  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  html body .project-cta:not(.is-soon):hover,
+  html body .ai-open:hover,
+  html body .cs-contact-button:hover {
+    transform: scale(1.05);
+    background: #fff;
+    color: #000;
+  }
+
+  html body .project-cta:not(.is-soon):hover svg,
+  html body .ai-open:hover svg,
+  html body .cs-contact-button:hover svg {
+    transform: translate(1.5px, -2.5px);
   }
 }

@@ -9,34 +9,33 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=1" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda+SC:wght@400&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="play.css?v=79" />
-<link rel="stylesheet" href="transition.css?v=35" />
+<link rel="stylesheet" href="play.css?v=99" />
+<link rel="stylesheet" href="transition.css?v=77" />
 </head>
 <body>
 <div class="page-transition" id="pageTransition" aria-hidden="true"></div>
 
-  <nav class="nav">
+  <nav class="nav nav-bar">
     <a href="index.html" class="nav-logo" aria-label="Riya Shrestha, home"></a>
     <div class="nav-tabs">
       <a href="index.html#work" class="nav-link" data-text="work"><span class="txt">work</span></a>
       <a href="ai.html" class="nav-link" data-text="ai"><span class="txt">ai</span></a>
       <a href="play.html" class="nav-link active" data-text="play"><span class="txt">play</span></a>
-      <a href="https://shrer488.github.io/" class="nav-link" data-text="code" target="_blank" rel="noopener"><span class="txt">code</span></a>
       <a href="about.html" class="nav-link" data-text="about"><span class="txt">about</span></a>
       <a href="https://drive.google.com/file/d/1MjZRS-VFL3iZb-hdfJ6qo4EGznF8m0Jv/view?usp=sharing" class="nav-link" data-text="resume" target="_blank" rel="noopener"><span class="txt">resume</span></a>
     </div>
   </nav>
 
-  <aside class="play-side">
-    <p class="play-index" id="playIndex">01</p>
-    <p class="play-bio" id="playBio" data-default="I&rsquo;m a Product Designer with 5+ years of experience working on complex products ranging from learning platforms to AI-native and B2B tools.">I&rsquo;m a Product Designer with 5+ years of experience working on complex products ranging from learning platforms to AI-native and B2B tools.</p>
-  </aside>
-
-  <div class="play-meter" role="slider" tabindex="0" aria-label="Columns" aria-valuemin="1" aria-valuemax="3" aria-valuenow="2" aria-valuetext="2 columns" style="--p: 0.5;">
-    <span class="play-meter-ticks" aria-hidden="true"><i class="major"></i><i></i><i></i><i></i><i></i><i></i><i class="major"></i><i></i><i></i><i></i><i></i><i></i><i class="major"></i></span>
-    <span class="play-meter-mark" aria-hidden="true"></span>
-  </div>
+  <header class="play-head">
+    <h1 class="play-title">Play</h1>
+    <div class="play-filters" role="group" aria-label="Filter experiments">
+      <button type="button" class="play-filter is-on" data-filter="all" aria-pressed="true">All</button>
+      <button type="button" class="play-filter" data-filter="products" aria-pressed="false">Products &amp; Experiments</button>
+      <button type="button" class="play-filter" data-filter="ai" aria-pressed="false">AI Builds</button>
+      <button type="button" class="play-filter" data-filter="art" aria-pressed="false">Art &amp; Illustration</button>
+      <button type="button" class="play-filter" data-filter="motion" aria-pressed="false">Motion &amp; Projection</button>
+    </div>
+  </header>
 
   <main class="play-grid">
     <section class="play-cat" id="products" aria-labelledby="cat-products">
@@ -87,6 +86,48 @@
         <figure class="play-item play-item--link" data-num="10" data-cta="Read Case Study" data-caption="Pinterest Basket — a speculative feature for dropping pins into a basket before choosing a board.">
           <a href="case-study-pinterest-basket.html" aria-label="Pinterest Basket — read the case study">
             <video src="assets/pin-hero-video.mp4" poster="assets/pin-hero.png" muted loop playsinline preload="none" data-autoplay></video>
+          </a>
+          <span class="play-link-badge" aria-hidden="true"><svg viewBox="0 0 14 14" width="11" height="11"><path d="M3.5 10.5L10.5 3.5M10.5 3.5H5M10.5 3.5V9" /></svg></span>
+        </figure>
+        <figure class="play-item play-item--link" data-num="28" data-cta="View site" data-caption="Surface — a design journal from 1992–1995, rebuilt as a site you read issue by issue.">
+          <a href="https://shrer488.github.io/Binding/index.html" target="_blank" rel="noopener" aria-label="Surface — view the site (opens in a new tab)">
+            <video src="assets/play-surface.mp4" poster="assets/play-surface-poster.jpg" muted loop playsinline preload="none" data-autoplay></video>
+          </a>
+          <span class="play-link-badge" aria-hidden="true"><svg viewBox="0 0 14 14" width="11" height="11"><path d="M3.5 10.5L10.5 3.5M10.5 3.5H5M10.5 3.5V9" /></svg></span>
+        </figure>
+        <figure class="play-item play-item--link" data-num="29" data-cta="View site" data-caption="Butterfly — a soft, drifting archive of saved images, texts and links.">
+          <a href="https://shrer488.github.io/link/" target="_blank" rel="noopener" aria-label="Butterfly — view the site (opens in a new tab)">
+            <video src="assets/play-butterfly.mp4" poster="assets/play-butterfly-poster.jpg" muted loop playsinline preload="none" data-autoplay></video>
+          </a>
+          <span class="play-link-badge" aria-hidden="true"><svg viewBox="0 0 14 14" width="11" height="11"><path d="M3.5 10.5L10.5 3.5M10.5 3.5H5M10.5 3.5V9" /></svg></span>
+        </figure>
+      </div>
+    </section>
+
+    <section class="play-cat" id="ai" aria-labelledby="cat-ai">
+      <h2 class="play-cat-title" id="cat-ai">AI Builds</h2>
+      <div class="play-cat-items">
+        <figure class="play-item play-item--link" data-num="24" data-cta="Walk the gallery" data-caption="Ink &amp; Water — a walkable 3D exhibition of my artwork, built with Three.js.">
+          <a href="https://shrer488.github.io/Art-Gallery/" target="_blank" rel="noopener" aria-label="Ink &amp; Water — walk the gallery (opens in a new tab)">
+            <video src="assets/ai-ink-water.mp4" poster="assets/ai-ink-water-poster.jpg" muted loop playsinline preload="none" data-autoplay></video>
+          </a>
+          <span class="play-link-badge" aria-hidden="true"><svg viewBox="0 0 14 14" width="11" height="11"><path d="M3.5 10.5L10.5 3.5M10.5 3.5H5M10.5 3.5V9" /></svg></span>
+        </figure>
+        <figure class="play-item play-item--link" data-num="25" data-cta="Try it" data-caption="Smile Bloom — smile at your webcam and flowers bloom behind you.">
+          <a href="https://shrer488.github.io/Smile-Bloom/" target="_blank" rel="noopener" aria-label="Smile Bloom — try it (opens in a new tab)">
+            <video src="assets/ai-smile-bloom.mp4" poster="assets/ai-smile-bloom-poster.jpg" muted loop playsinline preload="none" data-autoplay></video>
+          </a>
+          <span class="play-link-badge" aria-hidden="true"><svg viewBox="0 0 14 14" width="11" height="11"><path d="M3.5 10.5L10.5 3.5M10.5 3.5H5M10.5 3.5V9" /></svg></span>
+        </figure>
+        <figure class="play-item play-item--link" data-num="26" data-cta="Read Case Study" data-caption="Kurti Video Agent — raw footage over WhatsApp in, a TikTok-ready video out in 7 minutes.">
+          <a href="case-study-kurti-video-agent.html" aria-label="Kurti Video Agent — read the case study">
+            <video src="assets/kurti-agent-demo.mp4" poster="assets/kurti-agent-thumb.jpg?v=4" muted loop playsinline preload="none" data-autoplay></video>
+          </a>
+          <span class="play-link-badge" aria-hidden="true"><svg viewBox="0 0 14 14" width="11" height="11"><path d="M3.5 10.5L10.5 3.5M10.5 3.5H5M10.5 3.5V9" /></svg></span>
+        </figure>
+        <figure class="play-item play-item--link" data-num="27" data-cta="Try it" data-caption="Glim — light at your fingertips, and curious moths that find their way to your glow.">
+          <a href="https://shrer488.github.io/Glim/" target="_blank" rel="noopener" aria-label="Glim — try it (opens in a new tab)">
+            <video src="assets/play-glim.mp4?v=2" poster="assets/play-glim-poster.jpg" muted loop playsinline preload="none" data-autoplay></video>
           </a>
           <span class="play-link-badge" aria-hidden="true"><svg viewBox="0 0 14 14" width="11" height="11"><path d="M3.5 10.5L10.5 3.5M10.5 3.5H5M10.5 3.5V9" /></svg></span>
         </figure>
@@ -151,10 +192,10 @@
     </section>
   </main>
 
-  <script src="play.js?v=39"></script>
+  <script src="play.js?v=50"></script>
   <script src="play-edit.js?v=2"></script>
 
-<script src="transition.js?v=74"></script>
-<script src="smear.js?v=51" data-smear=".nav-link, .play-index, .play-bio" defer></script>
+<script src="transition.js?v=78"></script>
+<script src="smear.js?v=55" data-smear=".nav-link" defer></script>
 </body>
 </html>
