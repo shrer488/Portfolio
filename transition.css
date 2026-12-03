@@ -535,3 +535,12 @@ html body .cs-contact-button svg {
     transform: translate(1.5px, -2.5px);
   }
 }
+
+/* Big page titles (AI Builds, Play) in the homepage heading's heavy,
+   tightly set grotesque (styles.css): Helvetica Neue Bold where it's
+   installed, Inter Tight Bold (loaded on each page) everywhere else. */
+html body .ai-title,
+html body .play-title {
+  font-family: "Helvetica Neue", Helvetica, "Inter Tight", Arial, sans-serif;
+  font-weight: 700;
+}
