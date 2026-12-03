@@ -92,7 +92,8 @@
     'uniform float uK;',        // how gooey the whole field is, in px
     'uniform float uRadius;',
     'uniform vec4 uFrame;',     // carousel frame top, bottom, fold zone, blur at its edge (px)
-    'uniform float uSoft;',     // 0 .. 1: how much of the carousel's edge fold and blur is on
+    'uniform float uSoft;',
+    'uniform float uScale;',    // page scale (screen px per stage px), for the colour fade     // 0 .. 1: how much of the carousel's edge fold and blur is on
     'uniform vec2 uFold;',      // the carousel's fold: extra width at the edge, squash
     'uniform sampler2D uT0; uniform sampler2D uT1; uniform sampler2D uT2;',
     'uniform sampler2D uT3; uniform sampler2D uT4; uniform sampler2D uT5;',
@@ -133,7 +134,7 @@
     // Cards are listed front to back: inside a card, the frontmost one wins
     // (so the others stay hidden inside the seed until they peel out);
     // outside every card, the goo takes the colour of the nearest one.
-    '  float field = 1e5; float best = 1e5; bool hit = false; float shA = 0.0;',
+    '  float field = 1e5; float best = 1e5; bool hit = false; float shA = 0.0; float hitFold = 1.0;',
     '  float spx = uFrame.z / 130.0;',   // screen px per carousel px
     '  vec4 rect = uRect[0]; vec3 fit = uFit[0]; vec2 local = vec2(0.0); vec2 tsz = uTsz[0];',
     // Towards the end, the carousel's fold (carousel-goo.js): near the top
@@ -145,29 +146,33 @@
     '  for (int i = 0; i < 10; i++){',
     '    vec4 r = uRect[i];',
     '    if (r.z <= 0.0) continue;',
-    '    vec2 pw = vec2(r.x + (p.x - r.x) / (1.0 + uFold.x * fe), p.y + side * uFold.y * uFrame.z * fe);',
+    // As there, only the small images fold; the big one stays flat, easing
+    // between by size (in the carousel's own px).
+    '    float fold = 1.0 - smoothstep(100.0, 170.0, r.w / uScale);',
+    '    float fc = fe * fold;',
+    '    vec2 pw = vec2(r.x + (p.x - r.x) / (1.0 + uFold.x * fc), p.y + side * uFold.y * uFrame.z * fc);',
     '    vec2 q = rot(pw - r.xy, uRot[i]);',
     // ...and, as there, cards near the top and bottom of the frame bend
     // outward, their inner edge arcing back towards the frame edge.
     '    float cd = min(r.y - uFrame.x, uFrame.y - r.y);',
-    '    float ce = uSoft * (1.0 - smoothstep(uFrame.z * 0.46, uFrame.z * 2.3, cd));',
+    '    float ce = uSoft * (1.0 - smoothstep(uFrame.z * 0.46, uFrame.z * 2.3, cd)) * fold;',
     '    float u = clamp(q.x / r.z, -1.0, 1.0);',
     '    q.y -= (r.y < (uFrame.x + uFrame.y) * 0.5 ? -1.0 : 1.0) * 0.035 * r.w * (1.0 - u * u) * ce;',
-    '    float d = sdBox(q, r.zw, mix(min(uRadius, min(r.z, r.w)), 0.08 * min(r.z, r.w), ce)) / (1.0 + 2.0 * uFold.y * uSoft * ef);',
+    '    float d = sdBox(q, r.zw, mix(min(uRadius, min(r.z, r.w)), 0.08 * min(r.z, r.w), ce)) / (1.0 + 2.0 * uFold.y * uSoft * ef * fold);',
     '    field = smin(field, d, uK);',
     // ...and the same hint of drop shadow carousel-goo.js gives the image in
     // the middle, fading in with the rest of the carousel look.
-    '    float mid = 1.0 - smoothstep(uFrame.z * 0.46, uFrame.z * 2.3, cd);',
+    '    float mid = (1.0 - smoothstep(uFrame.z * 0.46, uFrame.z * 2.3, cd)) * fold;',
     '    float sd = sdBox(rot(p - r.xy - vec2(0.0, 12.0 * spx), uRot[i]), r.zw * vec2(0.96, 0.94), 8.0 * spx);',
     '    shA = max(shA, (1.0 - smoothstep(-14.0 * spx, 30.0 * spx, sd)) * 0.13 * (1.0 - mid) * (1.0 - mid) * uSoft);',
-    '    if (!hit && (d <= 0.0 || d < best - 2.0)) { best = d; rect = r; fit = uFit[i]; local = q; tsz = uTsz[i]; hit = d <= 0.0; }',
+    '    if (!hit && (d <= 0.0 || d < best - 2.0)) { best = d; rect = r; fit = uFit[i]; local = q; tsz = uTsz[i]; hit = d <= 0.0; hitFold = fold; }',
     '  }',
     '  for (int j = 0; j < 9; j++){',
     '    if (uThW[j] <= 0.0) continue;',
     '    field = smin(field, sdThread(p, uThA[j].xy, uThA[j].zw, uThW[j]), uK * 0.6 + 6.0);',
     '  }',
     // ...the carousel's soft blur in the fold...
-    '  float bl = uSoft * uFrame.w * pow(ef, 1.6);',
+    '  float bl = uSoft * uFrame.w * pow(ef * hitFold, 1.6);',
     // Soft edge that eases in and out at both ends (a straight ramp left a
     // hard rim where the fully solid middle began, which showed the old
     // rectangle inside the blur).
@@ -195,6 +200,11 @@
     '    }',
     '    col /= 13.0;',
     '  }',
+    // As the wheel lands, every card but the big one fades to black and
+    // white, sized the same way carousel-goo.js does it, so the hand-over
+    // has nothing left to change.
+    '  float colour = mix(1.0, smoothstep(90.0, 190.0, rect.w / uScale), uSoft);',
+    '  col = mix(vec3(dot(col, vec3(0.2126, 0.7152, 0.0722))), col, colour);',
     '  gl_FragColor = vec4(col * a, a) + shadow * (1.0 - a);',
     '}'
   ].join('\n');
@@ -223,8 +233,8 @@
   var uTsz = U('uTsz');
   var uRes = U('uRes'), uDpr = U('uDpr'), uRect = U('uRect'), uRot = U('uRot'), uFit = U('uFit');
   var uThA = U('uThA'), uThW = U('uThW'), uK = U('uK'), uRadius = U('uRadius');
-  var uFrame = U('uFrame'), uSoft = U('uSoft'), uFold = U('uFold');
-  gl.uniform2f(uFold, 0.16, 0.7);   // carousel-goo.js's FLARE and SQUASH
+  var uFrame = U('uFrame'), uSoft = U('uSoft'), uScale = U('uScale'), uFold = U('uFold');
+  gl.uniform2f(uFold, 0.16, 0);     // carousel-goo.js's FLARE and SQUASH
   for (var t = 0; t < TEX; t++) gl.uniform1i(U('uT' + t), t);
   gl.uniform1f(uRadius, 2);
 
@@ -307,31 +317,36 @@
     c.parent = cards.find(function (o) { return o.k === inner; });
   });
 
-  // Where the column of real slides sits: the active slide and its two
-  // visible neighbours, measured from the page. Further out, the carousel's
-  // loop may have wrapped a slide round to the other end, so those slots
-  // are extrapolated up and down the same line instead (all off screen).
+  // Where the real slides sit, measured from the page after spacing.js has
+  // laid out the wheel: the active slide, one below and the rest above, on
+  // the wheel's curve, so the cards land exactly where the images rest.
+  // Further out the loop wraps a slide round to the other end, so those
+  // slots carry on from the outermost ones instead (all off screen).
   var col = null;
+  var LO = -(n - 2), HI = 1;
   function measure() {
+    if (window.__wheelLayout) window.__wheelLayout();
     var rects = {};
-    for (var off = -1; off <= 1; off++) {
+    for (var off = LO; off <= HI; off++) {
       var sl = slides[((activeIdx + off) % n + n) % n];
       var r = sl.querySelector('.slide-inner').getBoundingClientRect();
       rects[off] = [r.left + r.width / 2, r.top + r.height / 2, r.width / 2, r.height / 2];
     }
-    col = { rects: rects, pitch: rects[1][1] - rects[0][1], peek: [rects[1][2], rects[1][3]] };
+    col = { rects: rects, pitch: rects[1][1] - rects[0][1] };
     // The carousel's frame, and its fold zone and edge blur (carousel-goo.js
     // works in unscaled stage px: 130 and 16) in screen px.
     var wrap = document.querySelector('.carousel-wrap');
     if (wrap) {
       var wr = wrap.getBoundingClientRect(), sc = wr.height / (wrap.offsetHeight || 1);
       gl.uniform4f(uFrame, wr.top, wr.bottom, 130 * sc, 16 * sc);
-    } else gl.uniform4f(uFrame, -1e4, 1e4, 1, 0);
+      gl.uniform1f(uScale, sc || 1);
+    } else { gl.uniform4f(uFrame, -1e4, 1e4, 1, 0); gl.uniform1f(uScale, 1); }
   }
   function slot(k) {
     if (col.rects[k]) return col.rects[k];
-    var edge = col.rects[k > 0 ? 1 : -1];
-    return [edge[0], edge[1] + (k - Math.sign(k)) * col.pitch, col.peek[0], col.peek[1]];
+    var e = k > 0 ? HI : LO, d = k > 0 ? -1 : 1;
+    var edge = col.rects[e], prev = col.rects[e + d] || edge, m = Math.abs(k - e);
+    return [edge[0] + (edge[0] - prev[0]) * m, edge[1] + (edge[1] - prev[1]) * m, edge[2], edge[3]];
   }
 
   // ---- timeline -----------------------------------------------------------
@@ -401,6 +416,11 @@
       counter.style.opacity = '0';
     }
     var launched = launchAt === null ? 0 : t - launchAt;
+    // While the wheel lands, read the real images' places afresh every
+    // frame: the page can still shift under the intro (late fonts or
+    // images, the stage rescaling to the window), and landing on stale
+    // places would leave a jump at the hand-over.
+    if (launchAt !== null && t - launchAt > MOVE + SPIN_AT) measure();
     // Seed slides right first; everything after is timed from when it lands.
     var move = easeInOut(clamp01(launched / MOVE));
     var L = launchAt === null ? 0 : launched - MOVE;
@@ -431,9 +451,19 @@
     var Rd = lerp(R, col.pitch / Math.sin(TAU / N), grow);
     var ax = lerp(cx, col.rects[0][0], stage), ay = lerp(cy, col.rects[0][1], stage);
     // The extra turn shares the same soft landing.
-    var spin2 = TAU * stage;
+    // It finishes a little before the rest, so the cards that land above
+    // the big one have come back round the front of the drum in good time
+    // and the last stretch is only them settling onto the wheel's curve.
+    var s2 = clamp01(stage / 0.85);
+    var spin2 = TAU * (1 - (1 - s2) * (1 - s2));
     var snap = clamp01((stage - 0.6) / 0.4);
     snap = snap * snap * (3 - 2 * snap);
+    // Cards that land in view ride the drum all the way round and are eased
+    // from where the drum leaves them onto their place on the wheel's curve
+    // over a longer stretch, instead of being pulled across the screen.
+    var ride = clamp01((stage - 0.35) / 0.65);
+    ride = ride * ride * (3 - 2 * ride);
+    var RdEnd = col.pitch / Math.sin(TAU / N);
 
     cards.forEach(function (c, i) {
       // Peel: sweep round the circle from the seed's angle to its own.
@@ -461,16 +491,34 @@
         // Cards curving away are squashed (their faces tilt away), and the
         // ones round the back of the drum shrink away to nothing.
         flat = lerp(1, Math.abs(ca), sinP);
-        show = clamp01(lerp(1, ca * 4 + 0.6, sinP));
+        // (gradually, so a card coming back round the drum grows in rather
+        // than popping out).
+        show = clamp01(lerp(1, ca * 2.2 + 0.55, sinP));
+        show = show * show * (3 - 2 * show);
       }
       // Width points out from the centre, like spokes; upright once side-on.
       var r0 = -ang;
       r0 = Math.atan2(Math.sin(r0), Math.cos(r0)) * (1 - easeInOut(stage));
-      c.x = lerp(x, to[0], snap);
-      c.y = lerp(y, to[1], snap);
-      c.hw = lerp(lerp(cw * sz, to[2], grow) * depth * show, to[2], snap);
-      c.hh = lerp(lerp(ch * sz, to[3], grow) * depth * show * flat, to[3], snap);
-      c.rot = lerp(r0, 0, snap);
+      var hw = lerp(cw * sz, to[2], grow) * depth * show;
+      var hh = lerp(ch * sz, to[3], grow) * depth * show * flat;
+      // Where and how big the drum itself leaves this card at the very end.
+      var ea = -(c.k / N) * TAU, eca = Math.cos(ea);
+      var ed = FOCAL / (FOCAL + RdEnd - RdEnd * eca);
+      var eShow = clamp01(eca * 2.2 + 0.55); eShow = eShow * eShow * (3 - 2 * eShow);
+      var eHw = to[2] * ed * eShow, eHh = to[3] * ed * eShow * Math.abs(eca);
+      if (stage > 0 && eHw > to[2] * 0.2 && eHh > to[3] * 0.1) {
+        c.x = x + (to[0] - col.rects[0][0]) * ride;
+        c.y = y + (to[1] - (col.rects[0][1] - RdEnd * Math.sin(ea) * ed)) * ride;
+        c.hw = hw * lerp(1, to[2] / eHw, ride);
+        c.hh = hh * lerp(1, to[3] / eHh, ride);
+        c.rot = lerp(r0, 0, ride);
+      } else {
+        c.x = lerp(x, to[0], snap);
+        c.y = lerp(y, to[1], snap);
+        c.hw = lerp(hw, to[2], snap);
+        c.hh = lerp(hh, to[3], snap);
+        c.rot = lerp(r0, 0, snap);
+      }
       // Not peeled yet: still inside the seed, so leave it out of the field
       // (stacked copies would otherwise each add their own bulge).
       if (i > 0 && p === 0) c.hw = c.hh = 0;
