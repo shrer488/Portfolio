@@ -31,6 +31,7 @@
     <a href="#overview" class="cs-toc-link" data-target="overview">Overview</a>
     <a href="#problem" class="cs-toc-link" data-target="problem">Problem</a>
     <a href="#solution" class="cs-toc-link" data-target="solution">Solution</a>
+    <a href="#design-system" class="cs-toc-link" data-target="design-system">Design System</a>
     <a href="#impact" class="cs-toc-link" data-target="impact">Impact</a>
     <a href="#challenges" class="cs-toc-link" data-target="challenges">Challenges</a>
     <a href="#reflection" class="cs-toc-link" data-target="reflection">Reflection</a>
@@ -140,6 +141,23 @@
     <video src="assets/clevero-line-chart-builder.mp4?v=3" autoplay muted loop playsinline preload="metadata" aria-label="Building a line chart widget from the client's own Clevero records"></video>
   </figure>
 
+  <section class="cs-section" id="design-system">
+    <p class="cs-label">Design System</p>
+    <h2 class="cs-section-head">Designing the widgets and the system at the same time</h2>
+    <p>While I was designing the widget builder, I was also building Porcelain, Clevero’s design system, in Figma. So the two kept shaping each other. When a widget needed something the system didn’t have yet, it became a reusable component the rest of Clevero could use too.</p>
+    <p>I kept Porcelain:</p>
+    <ul class="cs-list cs-list--bullets">
+      <li><strong>Minimal</strong>, so dashboards stayed calm even with 16+ widget types.</li>
+      <li><strong>Modular</strong>, so new widgets could be pieced together from what already existed.</li>
+      <li><strong>User centric</strong>, so accessibility was checked at the component level, not patched in later.</li>
+    </ul>
+    <p>A system only helps if people use it, so I kept it up to date and documented it for other designers and developers.</p>
+  </section>
+
+  <figure class="cs-media cs-media--video">
+    <img src="assets/clevero-porcelain-components.jpg?v=2" alt="Porcelain in Figma: Inter type scale, the color palette of text, brand and accent colors, and the component library of widget options, layout controls, upload fields, steppers, buttons, checkboxes and pills" loading="lazy" />
+  </figure>
+
   <section class="cs-section" id="impact">
     <p class="cs-label">Impact</p>
     <h2 class="cs-section-head">Two birds, one stone: happier clients and lower development cost</h2>
@@ -221,6 +239,7 @@
   <figure class="cs-media cs-media--video">
     <img src="assets/clevero-configuration.jpg" alt="The widget system documented for other designers: each widget type's settings and calculations on the left, the widgets and their edit panel on the right" />
   </figure>
+
 
   <section class="cs-section" id="reflection">
     <p class="cs-label">Reflection</p>
