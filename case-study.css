@@ -1845,3 +1845,55 @@ img {
 .cs-bottom-blur {
   display: none !important;
 }
+
+/* Impact stat (Widget Builder): one big number with a down arrow,
+   between two hairlines. The arrow is sized to the numerals' cap height
+   and sits on their baseline. */
+.cs-stat {
+  max-width: 640px;
+  margin: 8px 0 40px;
+  padding: 36px 0 30px;
+  border-top: 1px solid rgba(0, 0, 0, 0.12);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.12);
+}
+
+.cs-section .cs-stat-num {
+  margin: 0;
+  font-family: "Helvetica Neue", Helvetica, "Inter Tight", Arial, sans-serif;
+  font-size: 128px;
+  font-weight: 700;
+  line-height: 0.74;
+  letter-spacing: -0.05em;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+.cs-stat-arrow {
+  width: 0.4em;
+  height: 0.72em;
+  margin-right: 0.1em;
+  vertical-align: baseline;
+  color: var(--ink);
+}
+
+.cs-stat figcaption {
+  margin-top: 24px;
+  font-size: 15px;
+  line-height: 1.45;
+  color: rgba(0, 0, 0, 0.5);
+}
+
+@media (max-width: 780px) {
+  .cs-stat {
+    padding: 28px 0 24px;
+  }
+
+  .cs-section .cs-stat-num {
+    font-size: 96px;
+  }
+
+  .cs-stat figcaption {
+    margin-top: 18px;
+    font-size: 14px;
+  }
+}
