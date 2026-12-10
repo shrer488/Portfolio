@@ -292,7 +292,7 @@
    anything clickable or over plain text it becomes a lens that shows what's
    inside it in turquoise. Mouse/trackpad only — touch devices keep
    their native behavior. Steps aside for the homepage's "View" pill (which
-   draws its own) and the About photo's tooltip. */
+   draws its own). */
 (function () {
   if (!window.matchMedia || !window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
 
@@ -362,8 +362,7 @@
     var viewCursor = document.querySelector('.view-cursor.visible');
     // The About photo's tooltip follows the pointer and stands in for it,
     // so the icon tucks away behind it there.
-    var underTooltip = e.target && e.target.closest && e.target.closest('.about-photo');
-    dot.classList.toggle('is-hidden', !!viewCursor || !!underTooltip);
+    dot.classList.toggle('is-hidden', !!viewCursor);
 
     var target = e.target && e.target.closest ? e.target.closest(CLICKABLE) : null;
     dot.classList.toggle('is-hover', !!target);

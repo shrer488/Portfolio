@@ -102,7 +102,11 @@ img {
    internally when its content overflows, so the photo never moves. */
 .about {
   display: grid;
-  grid-template-columns: minmax(0, min(57%, 820px)) 1fr;
+  /* The photo is 43% of the screen (620px at 1440px), growing on bigger
+     screens up to 800px and staying there; the text column takes the
+     rest. */
+  --photo-w: min(800px, 43.06vw);
+  grid-template-columns: minmax(0, 1fr) var(--photo-w);
   height: 100vh;
   overflow: hidden;
 }
@@ -117,6 +121,9 @@ img {
   scrollbar-width: none;
   -ms-overflow-style: none;
   padding: 56px 96px 56px 244px;
+  /* On bigger screens the 480px of text sits in the middle of its column
+     (it keeps the 244px inset until the column is wide enough). */
+  padding-left: max(244px, calc((100vw - var(--photo-w) - 480px) / 2));
 }
 
 .about-content::-webkit-scrollbar {
@@ -138,12 +145,14 @@ img {
 }
 
 .about-heading {
-  margin: 0 0 12px;
-  max-width: 286px;
+  margin: 0 0 20px;
+  /* The same size as the homepage's big headline (60px, set tight). */
   font-family: var(--font-heading);
   font-weight: 500;
-  font-size: 24px;
-  line-height: 1.2;
+  font-size: 60px;
+  line-height: 0.95;
+  letter-spacing: -0.045em;
+  text-transform: uppercase;
   color: var(--ink);
 }
 
@@ -366,7 +375,6 @@ img {
 
 .about-photo {
   position: relative;
-  cursor: none;
 }
 
 .about-photo img {
@@ -377,7 +385,7 @@ img {
   object-fit: cover;
 }
 
-/* Replaces the system cursor entirely (see cursor:none above) — tracks
+/* Tracks
    the mouse position (about.js) and is centered on it via transform,
    so it reads as "the cursor became this tooltip" rather than a card
    sitting in a fixed corner. */
