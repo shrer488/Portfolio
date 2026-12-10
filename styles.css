@@ -1912,6 +1912,7 @@ html.is-grid-leaving .work-grid {
   flex: none;
   font-family: var(--font-sans);
   font-size: 15px;
+  font-weight: 600;
   line-height: 1;
   color: rgba(0, 0, 0, 0.55);
   font-variant-numeric: tabular-nums;
