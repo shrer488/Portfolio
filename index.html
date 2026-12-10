@@ -44,6 +44,13 @@
         !(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) {
       document.documentElement.classList.add('intro-pending');
     }
+    /* The grid is the homepage's first view on larger screens (phones only
+       ever show their one-column list). Set before first paint so the
+       carousel never flashes up first; when the intro plays, grid.js
+       switches over once it has landed instead. */
+    if (window.innerWidth > 780 && !document.documentElement.classList.contains('intro-pending')) {
+      document.documentElement.classList.add('is-grid');
+    }
   } catch (e) {}
 </script>
 </head>
@@ -259,7 +266,7 @@
 </div>
 </div>
 <script src="script.js?v=210" defer></script>
-<script src="grid.js?v=114" defer></script>
+<script src="grid.js?v=115" defer></script>
 <script src="carousel-goo.js?v=36" defer></script>
 <script src="spacing.js?v=19" defer></script>
 <script src="intro.js?v=43" defer></script>

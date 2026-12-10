@@ -175,7 +175,9 @@
   // narrower windows) and stays level with the introduction.
   (document.querySelector('.page') || document.body).appendChild(row);
 
-  var isGrid = false, busy = 0;
+  // The grid is the first view: index.html has already switched it on
+  // before first paint, unless the intro is playing.
+  var isGrid = root.classList.contains('is-grid'), busy = 0;
   function label() {
     btn.setAttribute('aria-pressed', isGrid ? 'true' : 'false');
     var text = isGrid ? 'Show as carousel' : 'Show as grid';
@@ -572,4 +574,11 @@
     slideInners.forEach(function (el) { el.style.cursor = ''; });
     if (isGrid) toCarousel(); else toGrid();
   });
+
+  // After the intro's wheel lands as the carousel, it flows on into the grid.
+  if (!isGrid && (root.classList.contains('intro-pending') || root.classList.contains('intro-cover'))) {
+    window.addEventListener('intro:done', function () {
+      setTimeout(function () { if (!isGrid && !morphing && window.innerWidth > 780) btn.click(); }, 700);
+    }, { once: true });
+  }
 })();
