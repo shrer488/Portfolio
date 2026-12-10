@@ -26,7 +26,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;1,9..144,300&family=Inter+Tight:wght@700&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="transition.css?v=77" />
-<link rel="stylesheet" href="styles.css?v=449" />
+<link rel="stylesheet" href="styles.css?v=453" />
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/Observer.min.js" defer></script>
@@ -46,9 +46,9 @@
     }
     /* The grid is the homepage's first view on larger screens (phones only
        ever show their one-column list). Set before first paint so the
-       carousel never flashes up first; when the intro plays, grid.js
-       switches over once it has landed instead. */
-    if (window.innerWidth > 780 && !document.documentElement.classList.contains('intro-pending')) {
+       carousel never flashes up first. The intro lands its cards straight
+       onto the grid. */
+    if (window.innerWidth > 780) {
       document.documentElement.classList.add('is-grid');
     }
   } catch (e) {}
@@ -266,10 +266,10 @@
 </div>
 </div>
 <script src="script.js?v=210" defer></script>
-<script src="grid.js?v=115" defer></script>
+<script src="grid.js?v=119" defer></script>
 <script src="carousel-goo.js?v=36" defer></script>
 <script src="spacing.js?v=19" defer></script>
-<script src="intro.js?v=43" defer></script>
+<script src="intro.js?v=44" defer></script>
 <script src="transition.js?v=78"></script>
 <script src="marbles.js?v=16" defer></script>
 <script src="smear.js?v=56" defer></script>

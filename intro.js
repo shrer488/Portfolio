@@ -324,7 +324,26 @@
   // slots carry on from the outermost ones instead (all off screen).
   var col = null;
   var LO = -(n - 2), HI = 1;
+  // On larger screens the homepage opens on the grid (index.html's head
+  // script), so the cards land on the grid's images instead: each project's
+  // first card on its own image, its twin shrinking into it on the way.
+  var gridMode = root.classList.contains('is-grid');
+  var gridRects = null;
   function measure() {
+    if (gridMode) {
+      var media = document.querySelectorAll('.work-grid .work-card-media');
+      if (media.length === n) {
+        gridRects = [];
+        for (var g = 0; g < n; g++) {
+          var gr = media[g].getBoundingClientRect();
+          gridRects.push([gr.left + gr.width / 2, gr.top + gr.height / 2, gr.width / 2, gr.height / 2]);
+        }
+        col = { rects: { 0: gridRects[activeIdx] }, pitch: 1 };
+        gl.uniform4f(uFrame, -1e4, 1e4, 1, 0); gl.uniform1f(uScale, 1);
+        return;
+      }
+      gridMode = false;   // no grid built: land on the carousel as before
+    }
     if (window.__wheelLayout) window.__wheelLayout();
     var rects = {};
     for (var off = LO; off <= HI; off++) {
@@ -343,6 +362,7 @@
     } else { gl.uniform4f(uFrame, -1e4, 1e4, 1, 0); gl.uniform1f(uScale, 1); }
   }
   function slot(k) {
+    if (gridMode) return gridRects[((activeIdx + k) % n + n) % n];
     if (col.rects[k]) return col.rects[k];
     var e = k > 0 ? HI : LO, d = k > 0 ? -1 : 1;
     var edge = col.rects[e], prev = col.rects[e + d] || edge, m = Math.abs(k - e);
@@ -362,7 +382,7 @@
   var TEXT_IN = SPIN_AT + 0.4, TEXT_OUT = SPIN_AT + 1.4;
   // The turn towards the screen starts while the ring is still finishing
   // its spin, so the two run into each other instead of stopping between.
-  var STAGE_AT = SPIN_AT + 1.3, STAGE = 4.3;   // ring turns to face the screen and becomes the column
+  var STAGE_AT = SPIN_AT + 1.3, STAGE = gridMode ? 3.2 : 4.3;   // ring turns to face the screen and becomes the column
   var PAGE_IN = 0.45;                // how far through that the page starts showing behind it
   var TEXT_AT = 0.7;                 // ...and its text starts melting in, a beat later
   var FOCAL = 1400;                  // perspective distance for the turn, px
@@ -474,6 +494,26 @@
       var to = slot(c.k);
       var sz = i === 0 ? born : lerp(0.75, 1, easeInOut(p));
       var ang, x, y, depth = 1, show = 1, flat = 1;
+      if (gridMode && stage > 0) {
+        // Grid: the ring stays flat and opens out, each card leaving it for
+        // its place on the grid in turn (by grid order), turning upright.
+        ang = -(c.k / N) * TAU - spin - spin2;
+        var Rg = R * (1 + 0.6 * grow);
+        var gx = cx + Rg * Math.cos(ang), gy = cy - Rg * Math.sin(ang);
+        var gi = ((activeIdx + c.k) % n + n) % n;
+        var e = easeInOut(clamp01((stage - 0.08 - gi * 0.07) / 0.6));
+        var twin = Math.abs(c.k) >= n - Math.abs(c.k) && !(Math.abs(c.k) === n - Math.abs(c.k) && c.k > 0);
+        var gsz = twin ? 1 - e : 1;
+        var gr0 = Math.atan2(Math.sin(-ang), Math.cos(-ang));
+        c.x = lerp(gx, to[0], e);
+        c.y = lerp(gy, to[1], e);
+        c.hw = lerp(cw, to[2], e) * gsz;
+        c.hh = lerp(ch, to[3], e) * gsz;
+        c.rot = lerp(gr0, 0, e);
+        c.z = twin ? -1 : e;
+        if (i > 0 && p === 0) c.hw = c.hh = 0;
+        return;
+      }
       if (stage === 0) {
         ang = -(c.k / N) * TAU * easeInOut(p) - spin;
         x = cx + shift + R * Math.cos(ang); y = cy - R * Math.sin(ang);
@@ -557,7 +597,7 @@
     gl.uniform4fv(uThA, thA);
     gl.uniform1fv(uThW, thW);
     gl.uniform1f(uK, k);
-    gl.uniform1f(uSoft, easeInOut(clamp01((stage - 0.5) / 0.5)));
+    gl.uniform1f(uSoft, gridMode ? 0 : easeInOut(clamp01((stage - 0.5) / 0.5)));
     gl.clearColor(0, 0, 0, 0);
     gl.clear(gl.COLOR_BUFFER_BIT);
     gl.drawArrays(gl.TRIANGLES, 0, 3);

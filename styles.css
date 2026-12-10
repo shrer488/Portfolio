@@ -1624,6 +1624,11 @@ html.intro-cover .carousel-wrap {
   opacity: 0;
 }
 
+/* Landing on the grid, its images wait under the intro's cards. */
+html.intro-cover .work-card-media {
+  visibility: hidden;
+}
+
 .intro-counter {
   position: absolute;
   left: 50%;
@@ -1734,82 +1739,9 @@ html.text-melt .cursor-label {
 }
 
 
-/* Grid view (grid.js): the grid button (.view-toggle) turns the carousel
-   into a two-column grid of the projects. The nav moves up beside the profile, making a header row,
-   with the projects in a row below; the carousel, its details and the
-   "Click" hint soften away. The button sits in the top-right corner
-   (grid.js puts it in .home-toggles, inside the page so it scales with
-   it): 24px in from the top and right. */
-.home-toggles {
-  position: absolute;
-  top: 24px;
-  right: 24px;
-  z-index: 900;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 10px;
-}
-
-/* A round icon button: a faint grey disc that turns black with a white
-   icon on hover, the icon growing a touch.
-   It shows the grid icon in the carousel and the carousel icon in grid
-   view. */
-.view-toggle {
-  display: grid;
-  place-items: center;
-  width: 36px;
-  height: 36px;
-  padding: 0;
-  border: 0;
-  border-radius: 50%;
-  /* Solid white with a soft shadow, so it shows over any picture
-     passing behind it. */
-  background: #fff;
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.12), 0 0 0 1px rgba(0, 0, 0, 0.04);
-  color: var(--ink);
-  cursor: pointer;
-  transition: background-color 0.5s ease, color 0.5s ease, transform 0.3s ease;
-}
-
-.view-toggle svg {
-  grid-area: 1 / 1;
-  transition: opacity 0.4s ease, transform 0.6s cubic-bezier(0.3, 0.7, 0.3, 1);
-}
-
-.view-toggle .view-icon-carousel,
-.view-toggle[aria-pressed="true"] .view-icon-grid {
-  opacity: 0;
-  transform: scale(0.6) rotate(-90deg);
-}
-
-.view-toggle[aria-pressed="true"] .view-icon-carousel {
-  opacity: 1;
-  transform: none;
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .view-toggle:hover {
-    background: var(--ink);
-    color: #fff;
-  }
-
-  .view-toggle:not([aria-pressed="true"]):hover .view-icon-grid,
-  .view-toggle[aria-pressed="true"]:hover .view-icon-carousel {
-    transform: scale(1.12);
-  }
-}
-
-.view-toggle:active {
-  transform: scale(0.94);
-}
-
-@media (max-width: 780px) {
-  .home-toggles {
-    display: none;
-  }
-}
-
+/* Grid view (grid.js): the homepage's only view, a two-column grid of
+   the projects. The nav sits beside the profile, making a header row, with
+   the projects in a row below; the carousel stays hidden. */
 html.grid-anim .carousel-wrap,
 html.grid-anim .project-details,
 html.grid-anim .cursor-hint {
@@ -1869,10 +1801,9 @@ html.is-grid-leaving .cursor-hint {
    keeps the phone's own fixed header bar) */
 @media (min-width: 781px) {
   html.is-grid .nav {
-    /* At the right, just before the grid button (24px gap), "work"
-       centred on the button's height. */
+    /* At the top right, 24px in. */
     left: auto;
-    right: 84px;
+    right: 24px;
     top: 29px;
     bottom: auto;
   }
@@ -1976,6 +1907,16 @@ html.is-grid-leaving .work-grid {
   opacity: 1;
 }
 
+/* The year sits at the right, level with the project's name. */
+.work-card-date {
+  flex: none;
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 1;
+  color: rgba(0, 0, 0, 0.55);
+  font-variant-numeric: tabular-nums;
+}
+
 .work-card-head {
   display: flex;
   justify-content: space-between;
@@ -2037,7 +1978,6 @@ html.is-grid-leaving .work-grid {
 @media (max-width: 780px) {
   /* (the carousel's 700px blur strips included: left in, they make the
      page wider than the phone, which then zooms the whole page out) */
-  .view-toggle,
   .carousel-wrap,
   .hero-number-wrap,
   .project-details,
@@ -2098,6 +2038,10 @@ html.is-grid-leaving .work-grid {
   /* Smaller, calmer type for the phone's narrow cards. */
   .work-card-name {
     font-size: 19px;
+  }
+
+  .work-card-date {
+    font-size: 13px;
   }
 
   .work-card-title {
@@ -2354,12 +2298,11 @@ html.has-tint:root {
     height: 12px;
   }
 
-  /* The nav: a row of words at the top right, beside the grid button,
-     in both views (its look: transition.css). */
+  /* The nav: a row of words at the top right (its look: transition.css). */
   html:not(.is-grid) body .nav,
   html.is-grid body .nav {
     left: auto;
-    right: 84px;
+    right: 24px;
     top: 33px;
     bottom: auto;
     margin: 0;
