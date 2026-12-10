@@ -1808,12 +1808,12 @@ html.is-grid-leaving .cursor-hint {
     bottom: auto;
   }
 
-  /* The header scrolls away with the projects (grid.js sets --grid-scroll),
+  /* The header scrolls away with the projects (grid.js moves it),
      sitting above the grid's scroll area so it stays clickable. */
   html.is-grid .profile,
   html.is-grid .nav {
     z-index: 7;
-    translate: 0 calc(var(--grid-scroll, 0) * -1px);
+    will-change: translate;   /* moved as the grid scrolls (grid.js) */
   }
 }
 
@@ -1844,6 +1844,50 @@ html.is-grid-leaving .cursor-hint {
 html.is-grid .work-grid {
   visibility: visible;
   pointer-events: auto;
+}
+
+/* First view: the projects wait until the page's text is most of the way
+   melted in (html.cards-wait), then come in one after another
+   (html.cards-in; grid.js sets each card's --i and draws each image's
+   organic opening and its turquoise lens edge): the picture settles from
+   a slight zoom, and its name, headline and tags fade up just after.
+   Only clip-path, transform and opacity, so it stays smooth. */
+html.cards-wait .work-card-media {
+  opacity: 0;
+}
+
+html.cards-wait .work-card-media img {
+  transform: scale(1.12);
+}
+
+html.cards-wait .work-card > :not(.work-card-media):not(.work-card-lens) {
+  opacity: 0;
+  transform: translateY(10px);
+}
+
+html.cards-in .work-card {
+  --d: calc(var(--i, 0) * 0.3s);
+}
+
+html.cards-in .work-card-media img {
+  transition: transform 2.2s cubic-bezier(0.2, 0.7, 0.2, 1) var(--d);
+}
+
+html.cards-in .work-card > :not(.work-card-media):not(.work-card-lens) {
+  transition:
+    opacity 0.9s ease calc(var(--d) + 0.35s),
+    transform 1s cubic-bezier(0.2, 0.7, 0.2, 1) calc(var(--d) + 0.35s);
+}
+
+/* The blob's lens edge, over the image while it opens (grid.js). */
+.work-card-lens {
+  position: absolute;
+  left: 0;
+  top: 0;
+  overflow: hidden;
+  border-radius: 2px;
+  pointer-events: none;
+  z-index: 2;
 }
 
 html.is-grid-leaving .work-grid {

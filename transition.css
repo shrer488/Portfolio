@@ -52,6 +52,13 @@
   pointer-events: none;
 }
 
+/* Opened fresh, the homepage arrives without the cover (transition.js,
+   data-no-enter); it only shows once a link click starts closing it.
+   Arriving from another page (html.pt-enter) it covers as usual. */
+html:not(.pt-enter) .page-transition[data-no-enter]:not(.has-canvas) {
+  visibility: hidden;
+}
+
 .page-transition::before {
   /* Same as the site background below, so the cover never flashes flat. */
   content: '';

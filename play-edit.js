@@ -1,11 +1,11 @@
 // Drag-to-reorder for arranging the play grid — never loads for a normal
-// visitor. Only activates on play.html?edit, and even then only pulls in
+// visitor. Only activates on lab.html?edit, and even then only pulls in
 // Sortable.js on demand rather than shipping it in the default page weight.
 //
 // There's no backend here to persist an order, so this isn't meant to be
 // a permanent feature: drag tiles into the arrangement you want, hit
 // "Copy layout", and paste the result over the <main class="play-grid">
-// block in play.html to make it permanent.
+// block in lab.html to make it permanent.
 (function () {
   var params = new URLSearchParams(location.search);
   if (!params.has('edit')) return;

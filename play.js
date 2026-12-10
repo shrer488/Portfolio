@@ -1,7 +1,6 @@
 // Gallery: every experiment from the page's sections (each section is a
-// category: products, art, motion, moments) is gathered into four even
-// columns (three on small laptops, two on tablets, one on phones), each picture at its own
-// height. Under each
+// category) is gathered into three even columns (four on big screens, two on
+// tablets, one on phones), each picture at its own height. Under each
 // picture: its name, then a short line about it (split from data-caption
 // at the dash).
 // The filters above show one category at a time; the tiles fade out, are
@@ -18,6 +17,7 @@
       var media = item.querySelector(':scope > a') || item.querySelector('img, video');
       var frame = document.createElement('span');
       frame.className = 'play-media';
+      if (item.dataset.ratio) frame.style.aspectRatio = item.dataset.ratio;
       item.insertBefore(frame, media);
       frame.appendChild(media);
       var cap = item.dataset.caption || '';
@@ -57,14 +57,17 @@
     return (ia < 0 ? 99 : ia) - (ib < 0 ? 99 : ib);
   });
 
+  // A link can open the page on one category: lab.html#ai shows the AI
+  // builds and code (ai.html forwards there), #products and #art likewise.
   var filter = 'all', dealt = 0;
+  var start = (location.hash || '').slice(1);
+  if (start && document.querySelector('.play-filter[data-filter="' + start + '"]')) filter = start;
 
-  // Pictures keep their own heights, so they're dealt into columns in turn
-  // (1 to the first, 2 to the second, 3 to the third, 4 back to the
-  // first...), each column stacking its pictures with the same gap.
+  // Pictures keep their own heights; each column stacks its pictures with
+  // the same gap.
   function count() {
     var w = window.innerWidth;
-    return w <= 780 ? 1 : w <= 1000 ? 2 : w <= 1200 ? 3 : 4;
+    return w <= 780 ? 1 : w <= 1000 ? 2 : w < 1600 ? 3 : 4;
   }
   function deal(force) {
     var n = count();
@@ -76,8 +79,19 @@
       c.className = 'play-col';
       cols.push(c);
     }
+    // Each picture goes into whichever column is shortest so far, so the
+    // columns end at about the same height. Heights come from each
+    // picture's shape (data-ratio, width / height, in lab.html), known
+    // before anything loads, so nothing moves as the pictures arrive; the
+    // caption and gap under each add about the same to every one.
+    var colW = Math.max(1, (grid.clientWidth - 48 - 24 * (n - 1)) / n);
+    var heights = cols.map(function () { return 0; });
     items.filter(function (it) { return filter === 'all' || it.dataset.cat === filter; })
-      .forEach(function (it, i) { cols[i % n].appendChild(it); });
+      .forEach(function (it) {
+        var k = heights.indexOf(Math.min.apply(null, heights));
+        cols[k].appendChild(it);
+        heights[k] += colW / (parseFloat(it.dataset.ratio) || 1.5) + 120;
+      });
     grid.textContent = '';
     cols.forEach(function (c) { grid.appendChild(c); });
     window.dispatchEvent(new Event('playdealt'));   // the videos re-check (below)
@@ -87,6 +101,11 @@
   window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(function () { deal(false); }, 120); });
 
   var buttons = Array.prototype.slice.call(document.querySelectorAll('.play-filter'));
+  buttons.forEach(function (o) {
+    var on = o.dataset.filter === filter;
+    o.classList.toggle('is-on', on);
+    o.setAttribute('aria-pressed', on ? 'true' : 'false');
+  });
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var ft = 0;
   buttons.forEach(function (b) {

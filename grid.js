@@ -148,10 +148,153 @@
   });
   page.appendChild(grid);
 
+  // First view: the projects wait (html.cards-wait, set in index.html's
+  // head) until the page's text is most of the way melted in, then come in
+  // one after another (styles.css, .cards-in): each image swells out of a
+  // small organic blob into the card, sharp throughout, the picture
+  // settling from a slight zoom, and its text fades up just after.
+  Array.prototype.forEach.call(grid.children, function (c, i) { c.style.setProperty('--i', i); });
+
+  // The opening: each image is cut to a soft, irregular blob (a few slow
+  // waves round a circle, different for every card, drifting as it moves)
+  // that swells into a rounded rectangle whose corners slowly sharpen into
+  // the card's, slowing right down as it reaches the edges. The blob's edge wears the page transition's lens
+  // (transition.js): a soft turquoise glow just inside and a bright thin
+  // line, drawn on a small SVG over the card, fading as it settles. Driven
+  // from one loop; only the cards in view play it (the rest simply show).
+  if (root.classList.contains('cards-wait')) {
+    var DUR = 2.0, STAGGER = 0.3;   // seconds; keep in step with the text's --d in styles.css
+    var NS = 'http://www.w3.org/2000/svg';
+    // cubic-bezier(0.3, 0.3, 0.05, 1): gets going at once, then a long,
+    // slow final stretch as it reaches the card's edges
+    var ease = (function (x1, y1, x2, y2) {
+      function at(a, b, t) { return ((1 - 3 * b + 3 * a) * t + (3 * b - 6 * a)) * t * t + 3 * a * t; }
+      return function (x) {
+        if (x <= 0) return 0; if (x >= 1) return 1;
+        var lo = 0, hi = 1, t = x;
+        for (var k = 0; k < 22; k++) { t = (lo + hi) / 2; if (at(x1, x2, t) < x) lo = t; else hi = t; }
+        return at(y1, y2, t);
+      };
+    })(0.3, 0.3, 0.05, 1);
+
+    var cardsIn = function () {
+      if (!root.classList.contains('cards-wait')) return;
+      var vh = window.innerHeight, plays = [];
+      Array.prototype.forEach.call(grid.querySelectorAll('.work-card-media'), function (m, i) {
+        var r = m.getBoundingClientRect();
+        if (!(r.bottom > 0 && r.top < vh) || document.hidden) return;
+        var w = m.offsetWidth, h = m.offsetHeight;
+        var card = m.parentNode;
+        card.style.position = 'relative';
+        var svg = document.createElementNS(NS, 'svg');
+        svg.setAttribute('class', 'work-card-lens');
+        svg.setAttribute('aria-hidden', 'true');
+        svg.setAttribute('width', w); svg.setAttribute('height', h);
+        var cid = 'card-lens-' + i;
+        svg.innerHTML =
+          '<defs><clipPath id="' + cid + '"><path/></clipPath></defs>' +
+          '<g clip-path="url(#' + cid + ')">' +
+          '<path fill="none" stroke="rgba(64, 224, 208, 0.32)" stroke-width="22"/>' +
+          '<path fill="none" stroke="rgba(255, 140, 210, 0.12)" stroke-width="8"/>' +
+          '</g>' +
+          '<path fill="none" stroke="rgba(255, 255, 255, 0.9)" stroke-width="1.5"/>';
+        card.insertBefore(svg, m.nextSibling);
+        m.style.opacity = '0';
+        plays.push({
+          m: m, svg: svg, paths: svg.querySelectorAll('path'), w: w, h: h, delay: i * STAGGER,
+          waves: [2, 3, 5].map(function (k, j) { return { k: k, a: [0.18, 0.1, 0.05][j], p: Math.random() * 6.283, sp: (Math.random() < 0.5 ? -1 : 1) * (0.6 + Math.random() * 0.6) }; }),
+          done: false
+        });
+      });
+      root.classList.add('cards-in');
+      void grid.offsetHeight;   // (the waiting state applies first, so the text moves from it)
+      root.classList.remove('cards-wait');
+      setTimeout(function () { root.classList.remove('cards-in'); }, 5200);
+      if (!plays.length) return;
+
+      var N = 72;
+      function shape(c, e, time) {
+        var cx = c.w / 2, cy = c.h / 2, R = Math.min(c.w, c.h) * 0.2;
+        var calm = 1 - e;   // the wobble dies down as it lands
+        var pts = [];
+        for (var j = 0; j < N; j++) {
+          var a = j / N * 6.283, co = Math.cos(a), sn = Math.sin(a);
+          var r = R;
+          c.waves.forEach(function (v) { r += R * v.a * Math.sin(v.k * a + v.p + v.sp * time) * (0.5 + 0.5 * calm); });
+          // Where this ray meets a rounded rectangle the card's size (a
+          // superellipse, |x/cx|^n + |y/cy|^n = 1) whose corners sharpen as
+          // it lands, n rising from 2 (an oval) to nearly square, so the
+          // sides arrive softly and together rather than snapping flat.
+          // It settles 14px past the card's sides, so the last of the
+          // corners' rounding lies outside the card and nothing snaps when
+          // the clip comes off.
+          var n = 2 + 38 * Math.pow(e, 3), grow = 14 * e * e;
+          var d = Math.pow(Math.pow(Math.abs(co) / (cx + grow), n) + Math.pow(Math.abs(sn) / (cy + grow), n), -1 / n);
+          var rr = r + (d - r) * e;
+          pts.push([cx + co * rr, cy + sn * rr]);
+        }
+        // Smooth closed curve through the points, as transition.js draws it.
+        function mid(p, q) { return ((p[0] + q[0]) / 2).toFixed(1) + ' ' + ((p[1] + q[1]) / 2).toFixed(1); }
+        var dd = 'M' + mid(pts[N - 1], pts[0]);
+        for (var k = 0; k < N; k++) dd += 'Q' + pts[k][0].toFixed(1) + ' ' + pts[k][1].toFixed(1) + ' ' + mid(pts[k], pts[(k + 1) % N]);
+        return dd + 'Z';
+      }
+
+      var t0 = 0;
+      var frame = function (now) {
+        if (!t0) t0 = now;
+        var t = (now - t0) / 1000, busy = false;
+        plays.forEach(function (c) {
+          if (c.done) return;
+          var q = (t - c.delay) / DUR;
+          if (q <= 0) { busy = true; return; }
+          if (q >= 1) {
+            c.done = true;
+            c.m.style.clipPath = ''; c.m.style.opacity = '';
+            c.svg.remove();
+            return;
+          }
+          busy = true;
+          var e = ease(q), d = shape(c, e, t);
+          c.m.style.clipPath = 'path("' + d + '")';
+          c.m.style.opacity = Math.min(1, q * 5).toFixed(3);
+          c.paths.forEach(function (p) { p.setAttribute('d', d); });
+          // The lens fades in with the blob and away as it settles.
+          c.svg.style.opacity = (Math.min(1, q * 5) * (1 - Math.max(0, (q - 0.55) / 0.45))).toFixed(3);
+        });
+        if (busy) requestAnimationFrame(frame);
+      };
+      requestAnimationFrame(frame);
+    };
+    window.addEventListener('textmelt:formed', cardsIn);
+    window.addEventListener('textmelt:done', cardsIn);
+    setTimeout(cardsIn, 8000);   // never leave them hidden
+  }
+
+  // The grid is the only view above the phone layout: a window opened
+  // narrow (no is-grid from index.html's head) and then widened switches to
+  // it too, rather than showing the hidden carousel.
+  window.addEventListener('resize', function () {
+    root.classList.toggle('is-grid', window.innerWidth > 780);
+  });
+
   // The header isn't sticky: the profile and nav scroll away with the
   // projects, and the wheel scrolls the grid wherever the pointer is.
-  function setScroll(y) { page.style.setProperty('--grid-scroll', y); }
-  grid.addEventListener('scroll', function () { setScroll(grid.scrollTop); }, { passive: true });
+  // They're moved directly, once per frame at most: a CSS variable on the
+  // page would have every element on it re-checked on each scroll event,
+  // which is what made scrolling lag.
+  var header = [document.querySelector('.profile'), document.querySelector('.nav')].filter(Boolean);
+  var queued = false;
+  function place() {
+    queued = false;
+    var y = root.classList.contains('is-grid') ? grid.scrollTop : 0;
+    var t = y ? '0 ' + (-y) + 'px' : '';
+    header.forEach(function (el) { el.style.translate = t; });
+  }
+  grid.addEventListener('scroll', function () {
+    if (!queued) { queued = true; requestAnimationFrame(place); }
+  }, { passive: true });
+  window.addEventListener('resize', place);
   window.addEventListener('wheel', function (e) {
     if (!root.classList.contains('is-grid') || grid.contains(e.target)) return;
     grid.scrollTop += e.deltaY;

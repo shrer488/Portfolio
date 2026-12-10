@@ -651,7 +651,7 @@ img {
    picture at its own height, the same gap all round. */
 .play-grid.is-gallery {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(3, 1fr);
   gap: 24px;
   align-items: start;
   margin: 0;
@@ -702,15 +702,34 @@ img {
   }
 }
 
-/* No captions: the pictures stand on their own. */
+/* Under each picture: its name, then a short line about it (play.js
+   splits these from data-caption at the dash). */
 .play-cap {
-  display: none;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-top: 12px;
+  max-width: 44ch;
 }
 
-/* Small laptops: three columns. */
-@media (max-width: 1200px) {
+.play-cap-name {
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.3;
+  color: var(--ink);
+}
+
+.play-cap-desc {
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--ink-70);
+}
+
+
+/* Big screens: four columns. */
+@media (min-width: 1600px) {
   .play-grid.is-gallery {
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(4, 1fr);
   }
 }
 

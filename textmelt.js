@@ -11,8 +11,8 @@
    single rAF loop, rather than per letter, which keeps it smooth while the
    intro fades out at the same moment.
 
-   Starts when the intro (intro.js) hands over, or straight after load when
-   the intro isn't playing. html.text-melt (set by an inline script in
+   Starts once the fonts are in (or on load, whichever comes first), or when
+   the intro (intro.js), if one plays, hands over. html.text-melt (set by an inline script in
    index.html's head) keeps the text hidden until this takes over. Skipped
    for reduced-motion users. Fires 'textmelt:done' once every block has
    settled (script.js holds the hover videos back until then).
@@ -24,6 +24,8 @@
   var SEL = '.nav-link, .profile-name, .profile-role, .profile-bio, .profile-statement, .project-title, ' +
     '.project-desc, .meta-label, .meta-list, .meta-value, .meta-stat, .meta-caption, .cursor-label';
   var DUR = 1.0;          // each block's melt, seconds
+  // When grid.js starts the project cards: halfway through the text's melt.
+  var FORMED_FRAC = 0.5;
   var NS = 'http://www.w3.org/2000/svg';
 
   function finished() { window.dispatchEvent(new Event('textmelt:done')); }
@@ -85,11 +87,14 @@
   function easeOut(x) { return 1 - Math.pow(1 - x, 3); }
 
   var started = false, t0 = 0;
+  var FORMED_AT = DUR * FORMED_FRAC, formed = false;
   function frame(now) {
     var t = (now - t0) / 1000;
     var busy = false;
     // The photo fades up into place (CSS, on removing html.photo-wait).
     if (t >= PHOTO_AT) root.classList.remove('photo-wait');
+    // Halfway formed: tell the page (grid.js brings the projects in).
+    if (t >= FORMED_AT && !formed) { formed = true; window.dispatchEvent(new Event('textmelt:formed')); }
     plan.forEach(function (p) {
       if (p.done) return;
       var q = Math.max(0, Math.min(1, (t - p.delay) / DUR));
@@ -117,18 +122,31 @@
       }
     });
     if (busy) requestAnimationFrame(frame);
-    else { svg.remove(); root.classList.remove('photo-wait'); finished(); }
+    else {
+      svg.remove(); root.classList.remove('photo-wait');
+      if (!formed) { formed = true; window.dispatchEvent(new Event('textmelt:formed')); }
+      finished();
+    }
   }
 
+  // Arriving through the page transition (html.pt-enter), wait until its
+  // droplet has opened far enough to see the text forming.
+  var delayed = root.classList.contains('pt-enter');
   function start() {
     if (started) return;
+    if (delayed) { delayed = false; setTimeout(start, 1300); return; }
     started = true;
     requestAnimationFrame(function (now) { t0 = now; frame(now); });
   }
 
+  // As soon as the fonts are in (not waiting for every image), or on load,
+  // whichever comes first.
   if (document.querySelector('.intro')) window.addEventListener('intro:done', start);
-  else if (document.readyState === 'complete') start();
-  else window.addEventListener('load', start);
+  else {
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(start);
+    if (document.readyState === 'complete') start();
+    else window.addEventListener('load', start);
+  }
   // Safety net: never leave the text hidden.
-  setTimeout(start, 16000);
+  setTimeout(start, 4000);
 })();

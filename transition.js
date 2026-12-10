@@ -33,6 +33,11 @@
   // competing `window.location` assignments and looked like the transition
   // restarting/glitching partway through.
 
+  // navigate()'s flag is only for the very next page (the homepage reads it
+  // in its head): clear it on every page, so a later fresh visit to the
+  // homepage doesn't think it came through the transition.
+  try { sessionStorage.removeItem('ptEnter'); } catch (err) {}
+
   var overlay = document.getElementById('pageTransition');
   var canvas = null, ctx = null, dpr = 1, w = 0, h = 0;
   var cx = 0, cy = 0, raf = 0;
@@ -193,6 +198,11 @@
     // leaving this page — a late event firing after that must NOT reopen it,
     // or it fights the close animation already in flight.
     if (isNavigating || !overlay) return;
+    // Opened fresh (typed in, a bookmark, a reload), the homepage arrives
+    // without the droplet (data-no-enter): its text melt-in is the arrival.
+    // Coming from another page of the site (html.pt-enter, set in its head
+    // from the flag navigate() leaves) it opens as usual.
+    if (overlay.hasAttribute('data-no-enter') && !document.documentElement.classList.contains('pt-enter')) { overlay.classList.add('is-open'); return; }
     setup();
     cx = w / 2; cy = h / 2;
     var end = function () {
@@ -226,7 +236,10 @@
     setup();
     cx = typeof x === 'number' ? x : w / 2;
     cy = typeof y === 'number' ? y : h / 2;
-    var go = function () { window.location.href = href; };
+    var go = function () {
+      try { sessionStorage.setItem('ptEnter', '1'); } catch (err) {}
+      window.location.href = href;
+    };
     if (reduce) { draw(0, 1, 0); overlay.classList.remove('is-open'); go(); return; }
     animate(coverRadius(cx, cy), 0, CLOSE, ease, function () {
       window.setTimeout(go, HOLD);

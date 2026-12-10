@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Lab — Riya Shrestha</title>
+<link rel="icon" href="favicon.svg?v=1" type="image/svg+xml" />
+<link rel="icon" href="favicon-32.png?v=1" sizes="32x32" type="image/png" />
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=1" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="play.css?v=102" />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@700&display=swap" />
+<link rel="stylesheet" href="transition.css?v=80" />
+</head>
+<body>
+<div class="page-transition" id="pageTransition" aria-hidden="true"></div>
+
+  <nav class="nav nav-bar">
+    <a href="index.html" class="nav-logo" aria-label="Riya Shrestha, home"></a>
+    <div class="nav-tabs">
+      <a href="index.html#work" class="nav-link" data-text="work"><span class="txt">work</span></a>
+      <a href="lab.html" class="nav-link active" data-text="lab"><span class="txt">lab</span></a>
+      <a href="about.html" class="nav-link" data-text="about"><span class="txt">about</span></a>
+      <a href="https://drive.google.com/file/d/1MjZRS-VFL3iZb-hdfJ6qo4EGznF8m0Jv/view?usp=sharing" class="nav-link" data-text="resume" target="_blank" rel="noopener"><span class="txt">resume</span></a>
+    </div>
+  </nav>
+
+  <header class="play-head">
+    <h1 class="play-title">Lab</h1>
+    <div class="play-filters" role="group" aria-label="Filter the lab">
+      <button type="button" class="play-filter is-on" data-filter="all" aria-pressed="true">All</button>
+      <button type="button" class="play-filter" data-filter="ai" aria-pressed="false">AI Builds &amp; Code</button>
+      <button type="button" class="play-filter" data-filter="products" aria-pressed="false">Products &amp; Experiments</button>
+      <button type="button" class="play-filter" data-filter="art" aria-pressed="false">Art &amp; Illustration</button>
+    </div>
+  </header>
+
+  <main class="play-grid">
+    <section class="play-cat" id="products" aria-labelledby="cat-products">
+      <h2 class="play-cat-title" id="cat-products">Products &amp; Experiments</h2>
+      <div class="play-cat-items">
+        <figure data-ratio="1.885" class="play-item" data-num="01" data-caption="PRO Teams — a dashboard for assigning courses to a team and tracking their progress.">
+          <img loading="lazy" decoding="async" src="assets/play-programiz-teams-dashboard.webp" alt="The PRO Teams assignments dashboard, shown on a laptop" />
+        </figure>
+        <figure data-ratio="1.767" class="play-item" data-num="03" data-caption="roam — an app concept for real-time, location-based events.">
+          <img loading="lazy" decoding="async" src="assets/play-roam-app.webp" alt="Roam app concept — a hand holding a phone with a live map of nearby events" />
+        </figure>
+        <figure data-ratio="0.860" class="play-item" data-num="04" data-caption="roam — walking through the map, opening nearby moments pinned by other people.">
+          <video src="assets/play-roam-phone-demo.mp4" poster="assets/play-roam-phone-demo-poster.jpg" muted loop playsinline preload="none" data-autoplay></video>
+        </figure>
+        <figure data-ratio="0.621" class="play-item" data-num="05" data-caption="roam — a promo animation: your spontaneous moments.">
+          <video src="assets/play-roam-promo.mp4" poster="assets/play-roam-promo-poster.jpg" muted loop playsinline preload="none" data-autoplay></video>
+        </figure>
+        <figure data-ratio="1.780" class="play-item play-item--link" data-num="08" data-cta="Try Prototype" data-caption="Oryn — a speculative AR interface for resonating with people and objects around you.">
+          <a href="https://www.figma.com/proto/QlPCWSbwgvBTim6eBkkiFX/Oryn-File?team_id=1540355285634509996&amp;node-id=2-12470&amp;page-id=2%3A6284&amp;t=bo3rZeRdqstPkrMi-1" target="_blank" rel="noopener" aria-label="Oryn — try the prototype in Figma (opens in a new tab)">
+            <video src="assets/play-oryn-concept.mp4" poster="assets/play-oryn-concept-poster.jpg" muted loop playsinline preload="none" data-autoplay></video>
+          </a>
+          <span class="play-link-badge" aria-hidden="true"><svg viewBox="0 0 14 14" width="11" height="11"><path d="M3.5 10.5L10.5 3.5M10.5 3.5H5M10.5 3.5V9" /></svg></span>
+        </figure>
+        <figure data-ratio="1.778" class="play-item play-item--link" data-num="09" data-cta="Try Prototype" data-caption="Oryn — the full concept video, walking through onboarding and calibration.">
+          <a href="https://www.figma.com/proto/QlPCWSbwgvBTim6eBkkiFX/Oryn-File?team_id=1540355285634509996&amp;node-id=2-12470&amp;page-id=2%3A6284&amp;t=bo3rZeRdqstPkrMi-1" target="_blank" rel="noopener" aria-label="Oryn — try the prototype in Figma (opens in a new tab)">
+            <video src="assets/play-oryn-full.mp4" poster="assets/play-oryn-full-poster.jpg" muted loop playsinline preload="none" data-autoplay></video>
+          </a>
+          <span class="play-link-badge" aria-hidden="true"><svg viewBox="0 0 14 14" width="11" height="11"><path d="M3.5 10.5L10.5 3.5M10.5 3.5H5M10.5 3.5V9" /></svg></span>
+        </figure>
+        <figure data-ratio="1.500" class="play-item play-item--link" data-num="10" data-cta="Read Case Study" data-caption="Pinterest Basket — a speculative feature for dropping pins into a basket before choosing a board.">
+          <a href="case-study-pinterest-basket.html" aria-label="Pinterest Basket — read the case study">
+            <video src="assets/pin-hero-video.mp4" poster="assets/pin-hero.png" muted loop playsinline preload="none" data-autoplay></video>
+          </a>
+          <span class="play-link-badge" aria-hidden="true"><svg viewBox="0 0 14 14" width="11" height="11"><path d="M3.5 10.5L10.5 3.5M10.5 3.5H5M10.5 3.5V9" /></svg></span>
+        </figure>
+        <figure data-ratio="0.750" class="play-item" data-num="15" data-caption="Projection mapping — a moth animation mapped live in MadMapper.">
+          <img loading="lazy" decoding="async" src="assets/play-projection-moth.webp" alt="A moth animation mapped onto physical panels in MadMapper" />
+        </figure>
+        <figure data-ratio="1.333" class="play-item" data-num="16" data-caption="Projection mapping — interface panels mapped onto a folding screen, glowing green in the dark.">
+          <img loading="lazy" decoding="async" src="assets/play-img6596.png" alt="Green interface graphics projection-mapped onto a three-panel folding screen on a table in a dark room" />
+        </figure>
+        <figure data-ratio="0.750" class="play-item" data-num="17" data-caption="Projection mapping — mapping fire-like textures onto panels live in MadMapper.">
+          <img loading="lazy" decoding="async" src="assets/play-img6436.png" alt="Orange and yellow textures projected onto standing panels, with the MadMapper scene open on a laptop in front" />
+        </figure>
+        <figure data-ratio="0.750" class="play-item" data-num="18" data-caption="Projection mapping — light mapped onto a hanging, frayed textile sculpture.">
+          <img loading="lazy" decoding="async" src="assets/play-projection-textile.jpg" alt="Pink and purple light projection-mapped onto a large hanging frayed textile sculpture in a dark studio" />
+        </figure>
+        <figure data-ratio="0.533" class="play-item" data-num="19" data-caption="Breathe — a concept for visualizing local air quality as something you can feel.">
+          <video src="assets/play-breathe.mp4" poster="assets/play-breathe-poster.jpg" muted loop playsinline preload="none" data-autoplay></video>
+        </figure>
+        <figure data-ratio="0.750" class="play-item" data-num="20" data-caption="Breathe — live on a large screen at Parsons, showing Honolulu's air as you breathe out.">
+          <img loading="lazy" decoding="async" src="assets/play-breathe-display.jpg" alt="The Breathe visualization on a tall screen against an orange wall, a glowing green and violet orb above Honolulu air-quality readings" />
+        </figure>
+      </div>
+    </section>
+
+    <section class="play-cat" id="ai" aria-labelledby="cat-ai">
+      <h2 class="play-cat-title" id="cat-ai">AI Builds &amp; Code</h2>
+      <div class="play-cat-items">
+        <figure data-ratio="2.092" class="play-item play-item--link" data-num="24" data-cta="Walk the gallery" data-caption="Ink &amp; Water — a walkable 3D exhibition of my artwork, built with Three.js.">
+          <a href="https://shrer488.github.io/Art-Gallery/" target="_blank" rel="noopener" aria-label="Ink &amp; Water — walk the gallery (opens in a new tab)">
+            <video src="assets/ai-ink-water.mp4" poster="assets/ai-ink-water-poster.jpg" muted loop playsinline preload="none" data-autoplay></video>
+          </a>
+          <span class="play-link-badge" aria-hidden="true"><svg viewBox="0 0 14 14" width="11" height="11"><path d="M3.5 10.5L10.5 3.5M10.5 3.5H5M10.5 3.5V9" /></svg></span>
+        </figure>
+        <figure data-ratio="1.963" class="play-item play-item--link" data-num="25" data-cta="Try it" data-caption="Smile Bloom — smile at your webcam and flowers bloom behind you.">
+          <a href="https://shrer488.github.io/Smile-Bloom/" target="_blank" rel="noopener" aria-label="Smile Bloom — try it (opens in a new tab)">
+            <video src="assets/ai-smile-bloom.mp4" poster="assets/ai-smile-bloom-poster.jpg" muted loop playsinline preload="none" data-autoplay></video>
+          </a>
+          <span class="play-link-badge" aria-hidden="true"><svg viewBox="0 0 14 14" width="11" height="11"><path d="M3.5 10.5L10.5 3.5M10.5 3.5H5M10.5 3.5V9" /></svg></span>
+        </figure>
+        <figure data-ratio="1.773" class="play-item play-item--link" data-num="26" data-cta="Read Case Study" data-caption="Kurti Video Agent — raw footage over WhatsApp in, a TikTok-ready video out in 7 minutes.">
+          <a href="case-study-kurti-video-agent.html" aria-label="Kurti Video Agent — read the case study">
+            <video src="assets/kurti-agent-demo.mp4" poster="assets/kurti-agent-thumb.jpg?v=4" muted loop playsinline preload="none" data-autoplay></video>
+          </a>
+          <span class="play-link-badge" aria-hidden="true"><svg viewBox="0 0 14 14" width="11" height="11"><path d="M3.5 10.5L10.5 3.5M10.5 3.5H5M10.5 3.5V9" /></svg></span>
+        </figure>
+        <figure data-ratio="1.983" class="play-item play-item--link" data-num="27" data-cta="Try it" data-caption="Glim — pinch to draw light, and curious moths find their way to your glow.">
+          <a href="https://shrer488.github.io/Glim/" target="_blank" rel="noopener" aria-label="Glim — try it (opens in a new tab)">
+            <video src="assets/play-glim.mp4?v=2" poster="assets/play-glim-poster.jpg" muted loop playsinline preload="none" data-autoplay></video>
+          </a>
+          <span class="play-link-badge" aria-hidden="true"><svg viewBox="0 0 14 14" width="11" height="11"><path d="M3.5 10.5L10.5 3.5M10.5 3.5H5M10.5 3.5V9" /></svg></span>
+        </figure>
+        <figure data-ratio="1.575" class="play-item play-item--link" data-num="06" data-cta="View App" data-caption="FOUND. — a community app for sharing the inspiration you find in everyday life.">
+          <a href="https://found-marketing.vercel.app/" target="_blank" rel="noopener" aria-label="FOUND. — view the app (opens in a new tab)">
+            <img loading="lazy" decoding="async" src="assets/play-found-app.webp" alt="FOUND app concept — a hand holding a phone next to collaged street inspiration" />
+          </a>
+          <span class="play-link-badge" aria-hidden="true"><svg viewBox="0 0 14 14" width="11" height="11"><path d="M3.5 10.5L10.5 3.5M10.5 3.5H5M10.5 3.5V9" /></svg></span>
+        </figure>
+        <figure data-ratio="1.386" class="play-item play-item--link" data-num="07" data-cta="Get Extension" data-caption="Keep Guppy Alive — a Chrome extension where every ChatGPT prompt shrinks a goldfish's bowl.">
+          <a href="https://shrer488.github.io/fish-bowl/index.html" target="_blank" rel="noopener" aria-label="Keep Guppy Alive — open the site in a new tab">
+            <img loading="lazy" decoding="async" src="assets/play-guppy-bowl.webp" alt="Keep Guppy Alive: a goldfish in a bowl beside a ChatGPT message, the water level dropping" />
+          </a>
+          <span class="play-link-badge" aria-hidden="true"><svg viewBox="0 0 14 14" width="11" height="11"><path d="M3.5 10.5L10.5 3.5M10.5 3.5H5M10.5 3.5V9" /></svg></span>
+        </figure>
+        <figure data-ratio="1.988" class="play-item play-item--link" data-num="28" data-cta="View site" data-caption="Surface — a design journal from 1992–1995, rebuilt as a site you read issue by issue.">
+          <a href="https://shrer488.github.io/Binding/index.html" target="_blank" rel="noopener" aria-label="Surface — view the site (opens in a new tab)">
+            <video src="assets/play-surface.mp4" poster="assets/play-surface-poster.jpg" muted loop playsinline preload="none" data-autoplay></video>
+          </a>
+          <span class="play-link-badge" aria-hidden="true"><svg viewBox="0 0 14 14" width="11" height="11"><path d="M3.5 10.5L10.5 3.5M10.5 3.5H5M10.5 3.5V9" /></svg></span>
+        </figure>
+        <figure data-ratio="1.988" class="play-item play-item--link" data-num="29" data-cta="View site" data-caption="Butterfly — a soft, drifting archive of saved images, texts and links.">
+          <a href="https://shrer488.github.io/link/" target="_blank" rel="noopener" aria-label="Butterfly — view the site (opens in a new tab)">
+            <video src="assets/play-butterfly.mp4" poster="assets/play-butterfly-poster.jpg" muted loop playsinline preload="none" data-autoplay></video>
+          </a>
+          <span class="play-link-badge" aria-hidden="true"><svg viewBox="0 0 14 14" width="11" height="11"><path d="M3.5 10.5L10.5 3.5M10.5 3.5H5M10.5 3.5V9" /></svg></span>
+        </figure>
+      </div>
+    </section>
+
+    <section class="play-cat" id="art" aria-labelledby="cat-art">
+      <h2 class="play-cat-title" id="cat-art">Art &amp; Illustration</h2>
+      <div class="play-cat-items">
+        <figure data-ratio="1.778" class="play-item" data-num="11" data-caption="Digital paintings — acrylic studies exploring color, form, and light.">
+          <img loading="lazy" decoding="async" src="assets/play-digital-paintings.png" alt="Digital painting study" style="object-position: 15% center;" />
+        </figure>
+        <figure data-ratio="1.776" class="play-item" data-num="12" data-caption="Ink illustrations — a lighthouse, a whirlpool, and a door underwater.">
+          <img loading="lazy" decoding="async" src="assets/play-ink-illustrations.webp" alt="Three black-and-white ink illustrations: a lighthouse, boats over a whirlpool, and a stone doorway underwater" />
+        </figure>
+        <figure data-ratio="1.777" class="play-item" data-num="13" data-caption="Newari Culture — a digital illustration series inspired by Kathmandu's heritage.">
+          <img loading="lazy" decoding="async" src="assets/play-newari-illustration.png" alt="Newari Culture digital illustration" />
+        </figure>
+        <figure data-ratio="1.777" class="play-item play-item--large" data-num="14" data-caption="Nooks — sketchbook explorations in pen and ink.">
+          <img loading="lazy" decoding="async" src="assets/play-nooks-pen-paper.png" alt="Pen-on-paper sketch, full page" style="object-position: 30% center;" />
+        </figure>
+      </div>
+    </section>
+
+
+    <section class="play-cat" id="moments" aria-labelledby="cat-moments">
+      <h2 class="play-cat-title" id="cat-moments">Moments</h2>
+      <div class="play-cat-items">
+        <figure data-ratio="0.837" class="play-item" data-num="21" data-caption="Parsons x University of Arizona — placing at the AI Startup Design Hackathon.">
+          <img loading="lazy" decoding="async" src="assets/play-hackathon-award.webp" alt="A team posing with trophies under a screen reading AI Startup Design Hackathon" />
+        </figure>
+        <figure data-ratio="1.435" class="play-item" data-num="22" data-caption="Parsons — a moment with the cohort between studio crits.">
+          <img loading="lazy" decoding="async" src="assets/play-parsons-team.webp" alt="A group photo of a Parsons design cohort" />
+        </figure>
+        <figure data-ratio="1.664" class="play-item" data-num="23" data-caption="FOUND. — showing the app at a Parsons exhibition.">
+          <img loading="lazy" decoding="async" src="assets/play-found-exhibition.webp" alt="The FOUND app displayed on devices at a Parsons exhibition table" />
+        </figure>
+      </div>
+    </section>
+  </main>
+
+  <script src="play.js?v=58"></script>
+  <script src="play-edit.js?v=2"></script>
+
+<script src="transition.js?v=80"></script>
+<script src="smear.js?v=55" data-smear=".nav-link" defer></script>
+</body>
+</html>

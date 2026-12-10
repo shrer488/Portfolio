@@ -98,8 +98,11 @@
     });
   }
   window.__wheelLayout = layout;
+  var root = document.documentElement;
   function tick() {
     requestAnimationFrame(tick);
+    // The carousel is hidden behind the grid: nothing to place.
+    if (root.classList.contains('is-grid') && !root.classList.contains('grid-anim')) return;
     layout();
   }
   requestAnimationFrame(tick);
