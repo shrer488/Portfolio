@@ -258,13 +258,20 @@
 
   scheduleReveal();
 
-  // A case study's back arrow returns to the page you came from, when that
+  // A case study's back link returns to the page you came from, when that
   // was a page on this site; otherwise it keeps its link to the work.
   var back = document.querySelector('.cs-back');
   if (back && document.referrer) {
     try {
       var from = new URL(document.referrer);
-      if (from.origin === location.origin && from.pathname !== location.pathname) back.href = from.href;
+      if (from.origin === location.origin && from.pathname !== location.pathname) {
+        back.href = from.href;
+        // Name the page it goes back to ("Lab", "About"...); the homepage is "Work".
+        var label = back.querySelector('.cs-back-label');
+        var page = (from.pathname.split('/').pop() || 'index.html').replace(/\.html$/, '');
+        var names = { index: 'Work', '': 'Work', lab: 'Lab', about: 'About' };
+        if (label && names[page]) label.textContent = names[page];
+      }
     } catch (err) {}
   }
 

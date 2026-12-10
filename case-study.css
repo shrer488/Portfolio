@@ -136,24 +136,80 @@ img {
   display: none;
 }
 
-/* Back arrow: to the page you came from (transition.js points it at the
-   referrer when that's this site), otherwise the homepage's work. */
+/* Breadcrumb at the top left, in place of the site nav (hidden on
+   case studies on desktop): "← Work / Widget Builder". The
+   back link goes to the page you came from (transition.js points it at the
+   referrer when that's this site, and names it), otherwise the work. */
+.cs-crumb {
+  position: fixed;
+  top: 30px;
+  left: 24px;
+  z-index: 80;
+  /* The arrow on its own line, "Work / Widget Builder" under it. (.cs-back
+     steps aside with display:contents so its arrow and its word can sit on
+     different rows; hovering either still counts as hovering the link.) */
+  display: grid;
+  grid-template-columns: auto auto auto;
+  justify-content: start;
+  align-items: center;
+  column-gap: 8px;
+  row-gap: 10px;
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
 .cs-back {
-  display: inline-flex;
-  align-self: flex-start;
-  margin: -4px 0 20px -4px;
-  padding: 4px;
-  color: var(--ink);
-  transition: transform 0.2s ease, color 0.2s ease;
+  display: contents;
+  color: var(--ink-40);
+  text-decoration: none;
+  transition: color 0.2s ease;
 }
 
 .cs-back svg {
   display: block;
+  grid-column: 1 / -1;
+  grid-row: 1;
+  margin-left: -3px;   /* the arrow's tip in line with "Work" below */
+  color: var(--ink-40);
+  transition: transform 0.2s ease, color 0.2s ease;
+}
+
+.cs-back-label {
+  color: var(--ink-40);
+  transition: color 0.2s ease;
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .cs-back:hover {
+  .cs-back:hover svg,
+  .cs-back:hover .cs-back-label {
+    color: var(--ink);
+  }
+
+  .cs-back:hover svg {
     transform: translateX(-3px);
+  }
+}
+
+.cs-crumb-sep {
+  color: var(--ink-40);
+}
+
+.cs-crumb-here {
+  color: var(--ink);
+}
+
+@media (min-width: 781px) {
+  .nav.nav-bar {
+    display: none;
+  }
+}
+
+/* Phones keep the site's header bar (name and links) instead. */
+@media (max-width: 780px) {
+  .cs-crumb {
+    display: none;
   }
 }
 
@@ -179,9 +235,41 @@ img {
   }
 }
 
+.cs-toc-link {
+  position: relative;
+  white-space: nowrap;   /* stays on one line when the slash pushes it over */
+}
+
+/* The current section: full colour, its letters thickened with an outline
+   (as the nav's current page is, so the word keeps its width), and a short
+   slanted line in front of it, like the nav's divider. The word steps
+   right to make room, so the line sits in line with the list. */
+.cs-toc-link {
+  transition: color 0.2s ease, padding-left 0.25s ease;
+}
+
 .cs-toc-link.active {
+  padding-left: 16px;
   color: var(--ink);
-  text-decoration-color: currentColor;
+  -webkit-text-stroke: 0.9px currentColor;
+}
+
+.cs-toc-link::before {
+  content: '';
+  position: absolute;
+  left: 3px;
+  top: 50%;
+  width: 2px;
+  height: 15px;
+  margin-top: -8px;
+  border-radius: 1px;
+  background: currentColor;
+  transform: rotate(20deg) scaleY(0);
+  transition: transform 0.25s ease;
+}
+
+.cs-toc-link.active::before {
+  transform: rotate(20deg) scaleY(1);
 }
 
 /* The case study column starts 40px past the wider of .nav and .cs-toc's
@@ -1897,3 +1985,4 @@ img {
     font-size: 14px;
   }
 }
+

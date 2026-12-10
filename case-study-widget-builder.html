@@ -9,7 +9,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=1" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link rel="stylesheet" href="case-study.css?v=116" />
+<link rel="stylesheet" href="case-study.css?v=126" />
 <link rel="stylesheet" href="transition.css?v=91" />
 </head>
 <body>
@@ -27,15 +27,15 @@
     </div>
   </nav>
 
+  <nav class="cs-crumb" aria-label="Breadcrumb"><a href="index.html#work" class="cs-back"><svg width="29" height="16" viewBox="0 0 36 20" fill="none" aria-hidden="true"><path d="M32 10H4M9 5l-5 5 5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="cs-back-label">Work</span></a><span class="cs-crumb-sep" aria-hidden="true">/</span><span class="cs-crumb-here" aria-current="page">Widget Builder</span></nav>
+
   <nav class="cs-toc" id="csToc">
-    <a href="index.html#work" class="cs-back" aria-label="Back"><svg width="36" height="20" viewBox="0 0 36 20" fill="none" aria-hidden="true"><path d="M32 10H4M9 5l-5 5 5 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
     <a href="#overview" class="cs-toc-link" data-target="overview">Overview</a>
     <a href="#problem" class="cs-toc-link" data-target="problem">Problem</a>
-    <a href="#solution" class="cs-toc-link" data-target="solution">Solution</a>
-    <a href="#design-system" class="cs-toc-link" data-target="design-system">Design System</a>
-    <a href="#impact" class="cs-toc-link" data-target="impact">Impact</a>
     <a href="#challenges" class="cs-toc-link" data-target="challenges">Challenges</a>
-    <a href="#reflection" class="cs-toc-link" data-target="reflection">Reflection</a>
+    <a href="#design-system" class="cs-toc-link" data-target="design-system">Design System</a>
+    <a href="#solution" class="cs-toc-link" data-target="solution">Solution</a>
+    <a href="#impact" class="cs-toc-link" data-target="impact">Impact &amp; Reflection</a>
   </nav>
 
   <main class="cs-content">
@@ -73,7 +73,7 @@
   </div>
 
   <section class="cs-section" id="overview">
-    <p class="cs-label">Overview and Contribution</p>
+    <p class="cs-label">Overview</p>
     <p>Clevero is an operations platform for service businesses managing complex client workflows. As clients’ needs got more specialized, customizing a dashboard meant asking a developer. I designed a configurable widget system that made it self-serve.</p>
     <p>As the sole designer, I worked closely with the PM, who also handled customer support, and partnered with the engineer through implementation.</p>
   </section>
@@ -99,80 +99,11 @@
   <section class="cs-section" id="problem">
     <p class="cs-label">Problem</p>
     <h2 class="cs-section-head">Clients still had to rely on a developer just to see their own data</h2>
-    <p>Clevero’s clients span education, health, finance and more. Each one tracks different business metrics, so each one needed a very specific dashboard.</p>
-    <p>Despite the low-code architecture, the dashboard page had to be built entirely in code (JSON). Clients didn’t want to deal with that, so they went to customer support, who passed the request on to developers.</p>
-    <p>This resulted in:</p>
-    <ol class="cs-list cs-list--numbered">
-      <li>High developer cost</li>
-      <li>Lost time and effort</li>
-      <li>Client dissatisfaction</li>
-      <li>Broken trust in the low-code promise</li>
-    </ol>
-  </section>
-
-  <section class="cs-section" id="solution">
-    <p class="cs-label">Solution</p>
-    <h2 class="cs-section-head">A fully customizable dashboard that gives the power back to the user</h2>
-    <p><strong>Visualize:</strong> View data and access platform features through a gallery of 16+ widgets</p>
-  </section>
-
-  <figure class="cs-media cs-media--video">
-    <video src="assets/clevero-widgets-frame.mp4" autoplay muted loop playsinline preload="metadata" aria-label="The widget gallery — summary numbers, charts, testimonials, quick links and to-do lists — moving into frame"></video>
-  </figure>
-
-  <section class="cs-section cs-section--tight">
-    <p><strong>Configure:</strong> Create and customize views without touching code</p>
-  </section>
-
-  <figure class="cs-media cs-prototype">
-    <div class="cs-browser">
-      <div class="cs-browser-bar" aria-hidden="true">
-        <span class="cs-browser-lights"><i></i><i></i><i></i></span>
-      </div>
-      <iframe src="prototypes/widget-editor.html?v=6" title="Interactive prototype: editing a widget. Change its heading, controls, layout and elements, and the preview updates live." loading="lazy"></iframe>
-    </div>
-    <figcaption class="cs-media-caption">Interactive prototype: try the toggles, layouts and elements in the edit panel.</figcaption>
-  </figure>
-
-  <section class="cs-section cs-section--tight">
-    <p><strong>Connect:</strong> Pull data straight from the records already in the client’s Clevero system</p>
-  </section>
-
-  <figure class="cs-media cs-media--video">
-    <video src="assets/clevero-line-chart-builder.mp4?v=3" autoplay muted loop playsinline preload="metadata" aria-label="Building a line chart widget from the client's own Clevero records"></video>
-  </figure>
-
-  <section class="cs-section" id="design-system">
-    <p class="cs-label">Design System</p>
-    <h2 class="cs-section-head">Designing the widgets and the system at the same time</h2>
-    <p>While I was designing the widget builder, I was also building Porcelain, Clevero’s design system, in Figma. So the two kept shaping each other. When a widget needed something the system didn’t have yet, it became a reusable component the rest of Clevero could use too.</p>
-    <p>I kept Porcelain:</p>
-    <ul class="cs-list cs-list--bullets">
-      <li><strong>Minimal</strong>, so dashboards stayed calm even with 16+ widget types.</li>
-      <li><strong>Modular</strong>, so new widgets could be pieced together from what already existed.</li>
-      <li><strong>User centric</strong>, so accessibility was checked at the component level, not patched in later.</li>
-    </ul>
-    <p>A system only helps if people use it, so I kept it up to date and documented it for other designers and developers.</p>
-  </section>
-
-  <figure class="cs-media cs-media--video">
-    <img src="assets/clevero-porcelain.png" alt="Porcelain in Figma: Inter type scale, the color palette of text, brand and accent colors, the component library of widget options, layout controls, upload fields, steppers, buttons, checkboxes and pills, and spacing guidelines for the widget editor and key metric cards" loading="lazy" />
-  </figure>
-
-  <section class="cs-section" id="impact">
-    <p class="cs-label">Impact</p>
-    <h2 class="cs-section-head">Two birds, one stone: happier clients and lower development cost</h2>
-    <p><strong>Customization requests to engineering dropped by 75%.</strong></p>
-    <figure class="cs-stat" role="img" aria-label="75% fewer customization requests to engineering">
-      <p class="cs-stat-num"><svg class="cs-stat-arrow" viewBox="0 0 40 72" aria-hidden="true"><path d="M20 0v66M3 48l17 18 17-18" fill="none" stroke="currentColor" stroke-width="9"/></svg>75%</p>
-      <figcaption>Fewer customization requests to engineering after the widget builder launched</figcaption>
-    </figure>
-    <p>Clients could now configure their dashboards and create reports themselves, which gave them more control over how they viewed their operational data.</p>
-    <p>According to the PM, customers used it to put operational tasks in front of staff and create reports to support decisions.</p>
-    <div class="cs-quote">
-      <p>“It’s used heavily by customers now day to day”</p>
-      <cite>Jaemes McArthur, Product Manager, Clevero</cite>
-    </div>
+    <p>Clevero’s clients span education, health, finance and more. Each one tracks different business metrics, so each one needed a very specific dashboard. Despite the low-code platform, the dashboard page had to be built entirely in code (JSON).</p>
+    <h4 class="cs-minorhead">Business problem</h4>
+    <p>Every custom client dashboard became a request to engineering, passed along by customer support. It drained developer time, slowed clients down, and broke the low-code promise.</p>
+    <h4 class="cs-minorhead">User problem</h4>
+    <p>The operations teams using Clevero weren’t technical and couldn’t write the JSON a dashboard needed, so they had to wait on support and developers just to see their own numbers.</p>
   </section>
 
   <section class="cs-section" id="challenges">
@@ -242,11 +173,73 @@
   </figure>
 
 
-  <section class="cs-section" id="reflection">
-    <p class="cs-label">Reflection</p>
-    <h2 class="cs-section-head">The widgets were the easy part</h2>
+  <section class="cs-section" id="design-system">
+    <p class="cs-label">Design System</p>
+    <h2 class="cs-section-head">Designing the widgets and the system at the same time</h2>
+    <p>While I was designing the widget builder, I was also building Porcelain, Clevero’s design system, in Figma. So the two kept shaping each other. When a widget needed something the system didn’t have yet, it became a reusable component the rest of Clevero could use too.</p>
+    <p>I kept Porcelain:</p>
+    <ul class="cs-list cs-list--bullets">
+      <li><strong>Minimal</strong>, so dashboards stayed calm even with 16+ widget types.</li>
+      <li><strong>Modular</strong>, so new widgets could be pieced together from what already existed.</li>
+      <li><strong>User centric</strong>, so accessibility was checked at the component level, not patched in later.</li>
+    </ul>
+    <p>A system only helps if people use it, so I kept it up to date and documented it for other designers and developers.</p>
+  </section>
+
+  <figure class="cs-media cs-media--video">
+    <img src="assets/clevero-porcelain.png" alt="Porcelain in Figma: Inter type scale, the color palette of text, brand and accent colors, the component library of widget options, layout controls, upload fields, steppers, buttons, checkboxes and pills, and spacing guidelines for the widget editor and key metric cards" loading="lazy" />
+  </figure>
+
+  <section class="cs-section" id="solution">
+    <p class="cs-label">Solution</p>
+    <h2 class="cs-section-head">A fully customizable dashboard that gives the power back to the user</h2>
+    <p><strong>Visualize:</strong> View data and access platform features through a gallery of 16+ widgets</p>
+  </section>
+
+  <figure class="cs-media cs-media--video">
+    <video src="assets/clevero-widgets-frame.mp4" autoplay muted loop playsinline preload="metadata" aria-label="The widget gallery — summary numbers, charts, testimonials, quick links and to-do lists — moving into frame"></video>
+  </figure>
+
+  <section class="cs-section cs-section--tight">
+    <p><strong>Configure:</strong> Create and customize views without touching code</p>
+  </section>
+
+  <figure class="cs-media cs-prototype">
+    <div class="cs-browser">
+      <div class="cs-browser-bar" aria-hidden="true">
+        <span class="cs-browser-lights"><i></i><i></i><i></i></span>
+      </div>
+      <iframe src="prototypes/widget-editor.html?v=6" title="Interactive prototype: editing a widget. Change its heading, controls, layout and elements, and the preview updates live." loading="lazy"></iframe>
+    </div>
+    <figcaption class="cs-media-caption">Interactive prototype: try the toggles, layouts and elements in the edit panel.</figcaption>
+  </figure>
+
+  <section class="cs-section cs-section--tight">
+    <p><strong>Connect:</strong> Pull data straight from the records already in the client’s Clevero system</p>
+  </section>
+
+  <figure class="cs-media cs-media--video">
+    <video src="assets/clevero-line-chart-builder.mp4?v=3" autoplay muted loop playsinline preload="metadata" aria-label="Building a line chart widget from the client's own Clevero records"></video>
+  </figure>
+
+  <section class="cs-section" id="impact">
+    <p class="cs-label">Impact &amp; Reflection</p>
+    <h2 class="cs-section-head">Two birds, one stone: happier clients and lower development cost</h2>
+    <p><strong>Customization requests to engineering dropped by 75%.</strong></p>
+    <figure class="cs-stat" role="img" aria-label="75% fewer customization requests to engineering">
+      <p class="cs-stat-num"><svg class="cs-stat-arrow" viewBox="0 0 40 72" aria-hidden="true"><path d="M20 0v66M3 48l17 18 17-18" fill="none" stroke="currentColor" stroke-width="9"/></svg>75%</p>
+      <figcaption>Fewer customization requests to engineering after the widget builder launched</figcaption>
+    </figure>
+    <p>Clients could now configure their dashboards and create reports themselves, which gave them more control over how they viewed their operational data.</p>
+    <p>According to the PM, customers used it to put operational tasks in front of staff and create reports to support decisions.</p>
+    <div class="cs-quote">
+      <p>“It’s used heavily by customers now day to day”</p>
+      <cite>Jaemes McArthur, Product Manager, Clevero</cite>
+    </div>
+    <h3 class="cs-subhead">The widgets were the easy part</h3>
     <p>Looking back, the hard part wasn’t designing the widgets. It was the decisions around them: what not to let users customize, and how to make the design reusable and modular enough that another designer could add new widgets without worrying about things breaking.</p>
   </section>
+
 
   <footer class="cs-footer">
     <p class="cs-footer-label">Thanks for reading</p>
@@ -423,7 +416,7 @@
 
 <div class="cs-bottom-blur" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
 
-<script src="transition.js?v=83"></script>
+<script src="transition.js?v=84"></script>
 <script src="smear.js?v=55" data-smear=".nav-link" defer></script>
 </body>
 </html>
