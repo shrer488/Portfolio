@@ -514,7 +514,8 @@ img {
    are white here (the name at the top left stays black, on the page). */
 @media (min-width: 781px) {
   html body .nav.nav-bar .nav-link,
-  html body .nav.nav-bar .nav-link.active {
+  html body .nav.nav-bar .nav-link.active,
+  html body .nav.nav-bar .nav-sep {
     color: #fff;
   }
 }

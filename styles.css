@@ -78,6 +78,10 @@ html, body {
   display: none;
 }
 
+.home-name {
+  display: none;
+}
+
 .nav-tabs {
   display: contents;
 }
@@ -1096,7 +1100,9 @@ html.photo-wait .profile-time {
   display: flex;
   align-items: center;
   gap: 6px;
-  padding: 10px 16px;
+  /* The font's letters sit about 1px above the middle of their line box,
+     so 1px more on top centres the label (as .play-view-cursor does). */
+  padding: 11px 16px 9px;
   border-radius: 999px;
   background: var(--ink);
   color: var(--bg);
@@ -1704,6 +1710,7 @@ html.photo-wait .meta-logos {
 }
 
 html.text-melt .nav-link,
+html.text-melt .nav-sep,
 html.text-melt .profile-name,
 html.text-melt .profile-role,
 html.text-melt .profile-bio,
@@ -1808,8 +1815,25 @@ html.is-grid-leaving .cursor-hint {
     bottom: auto;
   }
 
+  /* "RIYA SHRESTHA" at the top left, linking home, as on every other
+     page; level with the nav. */
+  html.is-grid .home-name {
+    display: block;
+    position: absolute;
+    left: 24px;
+    top: 33px;
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 1.2;
+    text-transform: uppercase;
+    text-decoration: none;
+  }
+
   /* The header scrolls away with the projects (grid.js moves it),
      sitting above the grid's scroll area so it stays clickable. */
+  html.is-grid .home-name,
   html.is-grid .profile,
   html.is-grid .nav {
     z-index: 7;
@@ -2255,10 +2279,15 @@ html.has-tint:root {
      images. "& builder" sits apart from "designer"; "shipping tools"
      ends under "builder"; the note ends there too, level with the
      last line's foot. */
+  /* The introduction sits at the foot of the header, centred across the
+     page, 40px above the projects, which start 420px down: its bottom
+     edge is pinned at 380px. */
   .profile {
-    left: 390px;
-    top: 34px;
+    left: 50%;
+    top: 380px;
+    bottom: auto;
     width: auto;
+    transform: translate(-50%, -100%);
   }
 
   .profile-statement {

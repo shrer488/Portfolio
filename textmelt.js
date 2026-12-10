@@ -21,7 +21,7 @@
    fades up into place (html.photo-wait keeps it hidden until then). */
 (function () {
   var root = document.documentElement;
-  var SEL = '.nav-link, .profile-name, .profile-role, .profile-bio, .profile-statement, .project-title, ' +
+  var SEL = '.nav-link, .nav-sep, .profile-name, .profile-role, .profile-bio, .profile-statement, .project-title, ' +
     '.project-desc, .meta-label, .meta-list, .meta-value, .meta-stat, .meta-caption, .cursor-label';
   var DUR = 1.0;          // each block's melt, seconds
   // When grid.js starts the project cards: halfway through the text's melt.

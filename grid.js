@@ -283,7 +283,7 @@
   // They're moved directly, once per frame at most: a CSS variable on the
   // page would have every element on it re-checked on each scroll event,
   // which is what made scrolling lag.
-  var header = [document.querySelector('.profile'), document.querySelector('.nav')].filter(Boolean);
+  var header = [document.querySelector('.home-name'), document.querySelector('.profile'), document.querySelector('.nav')].filter(Boolean);
   var queued = false;
   function place() {
     queued = false;
