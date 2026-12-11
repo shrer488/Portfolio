@@ -462,13 +462,35 @@ html body .nav .nav-link:hover::after {
     line-height: 1.1;
   }
 
-  /* the homepage has no name at the left, just the row at the right */
-  .nav:not(.nav-bar) {
-    justify-content: flex-end;
+  /* The homepage's header the same as every other page's: the name at the
+     left, the links at the right, no bar behind them (the soft blur along
+     the top keeps them readable), overriding its own bar in styles.css. */
+  html body .nav:not(.nav-bar) {
+    justify-content: space-between;
+    padding: 22px 24px;
+    background: none;
+    border-bottom: 0;
+    z-index: 80;
   }
 
   .nav:not(.nav-bar) .nav-logo {
-    display: none;
+    display: block;
+    width: auto;
+    height: auto;
+    border-radius: 0;
+    background: none;
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1.1;
+    text-transform: uppercase;
+    text-decoration: none;
+  }
+
+  .nav:not(.nav-bar) .nav-logo::before {
+    content: 'Riya\A Shrestha';
+    white-space: pre;
   }
 
   .nav .nav-tabs,

@@ -519,3 +519,31 @@ img {
     color: #fff;
   }
 }
+
+/* The social links as their own section on phones ("Social", headed like
+   the timeline), between the introduction and the timeline. On desktop
+   the icons stay fixed in the corner instead. */
+.about-social-block {
+  display: none;
+}
+
+.about-social-links {
+  display: flex;
+  gap: 28px;
+}
+
+.about-social-links a {
+  display: inline-flex;
+  color: var(--ink-70);
+  transition: color 0.2s ease;
+}
+
+@media (max-width: 900px) {
+  .about-social {
+    display: none;
+  }
+
+  .about-social-block {
+    display: block;
+  }
+}
