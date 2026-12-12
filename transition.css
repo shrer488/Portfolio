@@ -680,3 +680,87 @@ html body .nav.nav-bar .nav-logo::before {
     white-space: nowrap;
   }
 }
+
+/* The logo's hover (transition.js adds the layers): black spreads from the
+   cursor behind a soft turquoise edge; the white letters are clipped to
+   the black. Leaving, it drains slowly back out and the turquoise fades. */
+.logo-fill {
+  --in: cubic-bezier(0.22, 1, 0.36, 1);
+  --out: cubic-bezier(0.6, 0, 0.3, 1);
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  transition: background-color 0s linear 0s;
+}
+
+/* Once full, the pill goes black too, so no hairline of page shows
+   between the fill and the border. */
+.logo-fill:hover {
+  background-color: #000;
+  transition: background-color 0s linear 0.9s;
+}
+
+.logo-fill-bg,
+.logo-fill-text {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.logo-fill-bg {
+  z-index: -1;
+  border-radius: inherit;
+  overflow: hidden;
+}
+
+.logo-fill-teal,
+.logo-fill-ink {
+  position: absolute;
+}
+
+.logo-fill-teal {
+  left: var(--fx, 50%);
+  top: var(--fy, 50%);
+  width: 0;
+  height: 0;
+  border-radius: 50%;
+  background: rgb(64 224 208);
+  opacity: 0;
+  filter: blur(3px);
+  transform: translate(-50%, -50%);
+  transition: width 0.85s var(--out) 0.12s, height 0.85s var(--out) 0.12s, opacity 0.45s ease 0.5s;
+}
+
+.logo-fill:hover .logo-fill-teal {
+  width: calc(var(--fr, 80px) * 2 + 16px);
+  height: calc(var(--fr, 80px) * 2 + 16px);
+  opacity: 1;
+  transition: width 0.5s var(--in), height 0.5s var(--in), opacity 0s;
+}
+
+.logo-fill-ink {
+  inset: 0;
+  background: #000;
+}
+
+.logo-fill-ink,
+.logo-fill-text {
+  clip-path: circle(0px at var(--fx, 50%) var(--fy, 50%));
+  transition: clip-path 0.75s var(--out);
+}
+
+.logo-fill:hover .logo-fill-ink,
+.logo-fill:hover .logo-fill-text {
+  clip-path: circle(var(--fr, 80px) at var(--fx, 50%) var(--fy, 50%));
+  transition: clip-path 0.55s var(--in) 0.1s;
+}
+
+/* The white copy of the letters, set exactly over the black ones. */
+.logo-fill-text {
+  z-index: 1;
+  padding: inherit;
+  color: #fff;
+  font: inherit;
+  letter-spacing: inherit;
+  white-space: nowrap;
+}

@@ -465,3 +465,30 @@
   else document.body.appendChild(wrap);
 })();
 
+
+/* The "Riya." logo's hover, every page: the pill fills with black from the
+   point the cursor comes in, led by a soft turquoise edge, and drains back
+   out where it leaves. The white letters are a copy clipped to the black,
+   so they turn white only where the black has reached. */
+(function () {
+  if (!(window.matchMedia && matchMedia('(hover: hover) and (pointer: fine)').matches)) return;
+  var logos = document.querySelectorAll('.home-logo, .nav-logo');
+  Array.prototype.forEach.call(logos, function (el) {
+    el.classList.add('logo-fill');
+    el.insertAdjacentHTML('beforeend',
+      '<span class="logo-fill-bg" aria-hidden="true"><i class="logo-fill-teal"></i><i class="logo-fill-ink"></i></span>' +
+      '<span class="logo-fill-text" aria-hidden="true">Riya.</span>');
+    function at(e) {
+      var r = el.getBoundingClientRect();
+      var x = e.clientX - r.left, y = e.clientY - r.top, w = r.width, h = r.height;
+      // Just big enough to cover the pill from this point, so the whole
+      // spread and drain is visible rather than half of it off the edges.
+      var far = Math.max(Math.hypot(x, y), Math.hypot(w - x, y), Math.hypot(x, h - y), Math.hypot(w - x, h - y));
+      el.style.setProperty('--fx', x + 'px');
+      el.style.setProperty('--fy', y + 'px');
+      el.style.setProperty('--fr', Math.ceil(far + 2) + 'px');
+    }
+    el.addEventListener('mouseenter', at);
+    el.addEventListener('mouseleave', at);
+  });
+})();

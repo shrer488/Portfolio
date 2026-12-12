@@ -1707,6 +1707,8 @@ html.photo-wait .meta-logos {
   transform: translateY(8px);
 }
 
+html.text-melt .home-logo,
+html.text-melt .trail-toggle,
 html.text-melt .nav-link,
 html.text-melt .nav-sep,
 html.text-melt .profile-name,
