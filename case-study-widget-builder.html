@@ -38,6 +38,26 @@
 .k-inpic .csx-step-pop { animation: csx-pop 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) var(--d, 0s) both; }
 @media (prefers-reduced-motion: reduce) { .k-inpic .csx-step-pop { animation: none; } }
 .cx{margin:24px 0 8px;border-top:1px solid rgba(0,0,0,.12)}.cx-row{display:grid;grid-template-columns:90px 80px minmax(0,1fr);gap:16px;padding:14px 0;border-bottom:1px solid rgba(0,0,0,.12);align-items:start}.cx-row p{margin:0}.cx-what{font-weight:700}.cx-tag{font-size:13px;font-weight:700;padding:3px 10px;border-radius:99px;justify-self:start}.cx-no{background:#f9dcdc}.cx-part{background:#fbeccc}.cx-yes{background:#d6efd6}@media(max-width:600px){.cx-row{grid-template-columns:auto minmax(0,1fr)}.cx-row p:last-child{grid-column:1/-1}}
+  /* Process: Next asks to be pressed (arrow nudge, blue pulse, a tapping
+     hand) until the reader has moved to another slide. */
+  .csx-process-stage { position: relative; }
+  .csx-process .cs-carousel-next { display: inline-flex; align-items: center; justify-content: center; gap: 5px; }
+  .cs-carousel-next svg { display: block; width: 10px; height: 10px; }
+  .csx-process.is-asking .cs-carousel-next { animation: next-pulse 1.8s ease-out infinite; }
+  .csx-process.is-asking .cs-carousel-next svg { animation: next-nudge 1.8s ease-in-out infinite; }
+  .csx-process.is-done .cs-tap-hint { display: none; }
+  @keyframes next-pulse {
+    0% { box-shadow: 0 0 0 0 rgba(64, 148, 255, 0.85); }
+    70%, 100% { box-shadow: 0 0 0 11px rgba(64, 148, 255, 0); }
+  }
+  @keyframes next-nudge {
+    0%, 60%, 100% { transform: none; }
+    30% { transform: translateX(4px); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .csx-process.is-asking .cs-carousel-next { animation: none; box-shadow: 0 0 0 3px rgba(64, 148, 255, 0.55); }
+    .csx-process.is-asking .cs-carousel-next svg { animation: none; }
+  }
 </style>
 </head>
 <body>
@@ -110,8 +130,8 @@
   <section class="csx-section" id="overview">
     <p class="csx-label">Context</p>
     <div class="csx-text">
-      <h2 class="csx-head">Each Clevero client needed their version of dashboard</h2>
-      <p class="csx-body">Clevero is an operations platform for service businesses managing complex client workflows. They have clients from different industries and each have their own important data or feature they need.</p>
+      <h2 class="csx-head">Each Clevero client needed their own version of the dashboard</h2>
+      <p class="csx-body">Clevero is an operations platform for service businesses managing complex client workflows. Its clients come from different industries, and each one needs different data and features.</p>
     </div>
     <div class="csx-thumbs">
       <div class="csx-thumb">
@@ -129,8 +149,8 @@
     </div>
 
     <div class="csx-block csx-text">
-      <h2 class="csx-head">but each building block of dashboard: Widgets had to be coded from scratch every single time</h2>
-      <p class="csx-body">Clevero despite being a low code platform, after users chose the widget, the next step filling out the data was completely hand coding it, every single time.</p>
+      <h2 class="csx-head">But widgets, the building blocks of every dashboard, had to be coded from scratch</h2>
+      <p class="csx-body">Clevero is a low-code platform, but once a widget was chosen, its data still had to be coded by hand, every single time.</p>
     </div>
     <figure class="csx-figure csx-window">
       <img src="assets/clevero-json-dashboard.jpg" alt="" aria-hidden="true" />
@@ -143,15 +163,15 @@
   <section class="csx-section" id="user-problem">
     <p class="csx-label">Problem</p>
     <div class="csx-text">
-      <h2 class="csx-head">According to the support this workflow was affecting both the clients and the business</h2>
-      <p class="csx-body">I did not have direct access to the clients so my only source of understanding the problem was interviewing the support team, and the support tickets</p>
+      <h2 class="csx-head">This workflow was hurting both the clients and the business</h2>
+      <p class="csx-body">We relied on our support team to understand the problem. They worked directly with clients, so I interviewed them and went through their support tickets.</p>
     </div>
 
     <div class="csx-sub">
       <p class="csx-label">User <svg viewBox="0 0 16 16" fill="none" stroke="#7d7d7d" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.75 5.5a2.75 2.75 0 1 1-5.5 0 2.75 2.75 0 0 1 5.5 0Z"/><path d="M2.75 14.25c.55-2.6 2.65-4.25 5.25-4.25s4.7 1.65 5.25 4.25"/></svg></p>
       <div class="csx-callout">
         <div class="csx-point">
-          <h3 class="csx-point-head">Users couldn&rsquo;t build dashboards, so they waited on developers leading to loss of time and overall bad experience</h3>
+          <h3 class="csx-point-head">Users couldn&rsquo;t build dashboards, so they waited on developers, which cost them time and made for a bad experience</h3>
           <figure class="csx-diagram csx-anim" style="aspect-ratio: 1376 / 600" aria-label="The client sends a dashboard request to Clevero support, support files a ticket for a developer, and it goes back and forth until the dashboard is right">
             <svg class="csx-anim-arrows" viewBox="0 0 1376 600" aria-hidden="true"><defs><mask id="lm-a1" maskUnits="userSpaceOnUse" x="0" y="0" width="1376" height="600"><path class="csx-draw" style="--d:1.0s;--t:0.5s" d="M230.2 237.5 L236.6 238.8 L242.5 239.5 L248.5 240.0 L254.5 240.0 L260.3 239.8 L266.7 239.3 L272.6 238.4 L278.5 237.3 L284.6 235.8 L290.4 234.2 L296.4 232.3 L302.6 229.9 L308.6 227.3 L314.5 224.5 L320.4 221.4 L326.5 217.8 L332.5 214.0 L338.5 209.9 L344.5 205.5 L350.5 200.9 L356.4 196.9 L362.5 193.2 L368.4 189.8 L374.4 186.8 L380.5 184.2 L386.5 182.0 L392.6 179.9 L398.5 178.3 L404.5 177.0 L410.4 175.9 L416.6 175.1 L422.5 174.5 L428.5 174.5 L434.5 174.5 L440.5 174.5 L446.6 174.9 L452.6 175.6 L458.7 176.7 L464.6 177.8 L470.5 179.3 L476.6 182.2 L476.7 181.8 L472.9 174.0" pathLength="1" fill="none" stroke="#fff" stroke-width="56" stroke-linecap="round" stroke-linejoin="round"/></mask><mask id="lm-a2" maskUnits="userSpaceOnUse" x="0" y="0" width="1376" height="600"><path class="csx-draw" style="--d:1.5s;--t:0.55s" d="M835.0 185.8 L840.5 190.0 L846.4 193.9 L852.4 197.3 L858.4 199.9 L864.5 202.0 L870.5 203.7 L876.4 205.2 L882.4 206.2 L888.4 207.1 L894.6 207.6 L900.4 208.1 L906.5 208.5 L912.5 208.5 L918.5 208.5 L924.5 208.5 L930.5 208.5 L936.6 208.1 L942.5 208.0 L948.4 207.6 L954.5 207.5 L960.7 207.3 L966.5 207.0 L972.3 206.8 L978.5 206.5 L984.5 206.5 L990.5 206.5 L996.5 206.5 L1002.5 206.5 L1008.5 206.5 L1014.5 207.0 L1020.5 207.5 L1026.7 207.8 L1032.4 208.4 L1038.4 209.2 L1044.5 210.0 L1050.5 211.1 L1056.5 212.3 L1062.5 213.7 L1068.5 215.3 L1074.6 217.1 L1080.5 219.0 L1086.5 221.2 L1092.5 223.8 L1098.5 226.5 L1104.5 229.5 L1110.5 232.7 L1116.5 236.3 L1122.4 240.1 L1128.5 244.7 L1134.6 249.4 L1140.6 254.4 L1146.5 260.0 L1152.5 266.0 L1158.5 272.3 L1164.3 279.0 L1167.5 284.4 L1163.9 279.8 L1167.0 273.6" pathLength="1" fill="none" stroke="#fff" stroke-width="56" stroke-linecap="round" stroke-linejoin="round"/></mask><mask id="lm-a3" maskUnits="userSpaceOnUse" x="0" y="0" width="1376" height="600"><path class="csx-draw" style="--d:2.05s;--t:0.5s" d="M1189.3 392.5 L1175.7 388.7 L1174.5 384.8 L1174.8 389.3 L1174.0 395.5 L1173.0 401.5 L1171.7 407.5 L1170.3 413.5 L1168.4 419.4 L1166.5 425.5 L1164.2 431.5 L1161.8 437.5 L1159.0 443.5 L1155.8 449.5 L1152.4 455.5 L1148.5 461.7 L1143.8 468.3 L1138.4 475.1 L1132.5 481.6 L1126.5 487.4 L1120.6 492.7 L1114.5 497.5 L1108.5 502.0 L1102.6 505.9 L1096.5 509.5 L1090.4 512.8 L1084.4 515.8 L1078.5 518.4 L1072.5 521.0 L1066.5 523.1 L1060.4 525.2 L1054.6 526.9 L1048.5 528.5 L1042.5 530.0 L1036.6 531.4 L1030.6 532.4 L1024.5 533.5 L1018.7 534.3 L1012.6 535.1 L1006.4 535.6 L1000.6 536.1 L994.5 536.5 L988.4 536.6 L982.5 537.0 L976.5 537.0 L970.5 537.0 L964.7 536.8 L958.5 536.5 L952.4 536.4 L946.6 535.9 L940.5 535.5 L934.6 534.9 L928.4 534.4 L922.6 533.6 L916.6 532.8 L910.4 532.2 L904.4 531.2 L898.3 530.3 L892.4 529.2 L886.4 528.2 L880.5 527.1 L874.5 525.9 L868.5 524.7 L862.4 523.4 L856.5 522.1 L850.5 520.7 L844.5 519.3 L838.5 517.7 L832.5 516.3 L826.5 514.7 L820.5 513.0 L814.6 511.4 L808.4 509.6 L802.4 507.9 L796.6 506.2 L790.6 504.4 L784.6 502.4 L778.5 500.5 L772.4 498.6 L766.4 496.6" pathLength="1" fill="none" stroke="#fff" stroke-width="56" stroke-linecap="round" stroke-linejoin="round"/></mask><mask id="lm-a4" maskUnits="userSpaceOnUse" x="0" y="0" width="1376" height="600"><path class="csx-draw" style="--d:2.55s;--t:0.5s" d="M448.6 450.4 L442.5 450.5 L436.5 450.5 L430.5 450.5 L424.5 450.5 L418.5 450.5 L412.5 450.5 L406.5 450.5 L400.5 450.5 L394.3 450.3 L388.5 450.0 L382.6 449.6 L376.5 449.5 L370.4 449.1 L364.6 448.6 L358.3 448.3 L352.6 447.6 L346.4 447.1 L340.4 446.4 L334.6 445.6 L328.6 444.8 L322.6 443.8 L316.5 442.9 L310.6 441.8 L304.6 440.6 L298.5 439.3 L292.5 438.0 L286.6 436.4 L280.5 434.7 L274.4 432.9 L268.5 431.0 L262.5 429.0 L256.5 426.8 L250.4 424.3 L244.5 421.8 L238.5 419.0 L232.5 416.0 L226.5 412.7 L220.5 409.3 L214.5 405.5 L208.5 401.2 L202.4 396.8 L196.4 391.7 L190.5 386.6 L184.5 380.7 L178.7 374.3 L173.1 367.7 L168.0 360.8 L163.7 354.5 L160.2 348.5 L156.6 342.4 L153.5 336.5 L150.8 330.6 L148.1 324.6 L145.6 318.4 L143.5 312.5 L141.6 306.4 L139.7 300.5 L138.4 296.5 L139.6 301.4 L154.2 301.4" pathLength="1" fill="none" stroke="#fff" stroke-width="56" stroke-linecap="round" stroke-linejoin="round"/></mask></defs><image href="assets/clevero-loop-a1.png" x="224" y="161" width="264" height="85" mask="url(#lm-a1)"/><image href="assets/clevero-loop-a2.png" x="829" y="180" width="350" height="113" mask="url(#lm-a2)"/><image href="assets/clevero-loop-a3.png?v=2" x="762" y="407" width="414" height="135" mask="url(#lm-a3)"/><image href="assets/clevero-loop-a4.png?v=2" x="142" y="317" width="312" height="139" mask="url(#lm-a4)"/></svg>
             <img class="csx-pop-item" src="assets/clevero-loop-client.png" alt="Client" style="left:5.087%;top:35.000%;width:10.465%;--d:0s" />
@@ -171,7 +191,7 @@
       <p class="csx-label">Business <svg viewBox="0 0 16 16" fill="none" stroke="#7d7d7d" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.25 2.25v10.5c0 .55.45 1 1 1h10.5"/><path d="M4.75 5l2.5 2.5L9 5.75l4.25 4.25"/><path d="M9.75 10h3.5V6.5"/></svg></p>
       <div class="csx-callout">
         <div class="csx-point">
-          <h3 class="csx-point-head">Developers built dashboards instead of the product, costing company cost, time and trust</h3>
+          <h3 class="csx-point-head">Developers built dashboards instead of the product, costing the company money, time, and trust</h3>
           <figure class="csx-diagram csx-anim" style="aspect-ratio: 1376 / 436">
             <img class="csx-pop-item" src="assets/clevero-pile-prio.png" alt="Priority: a client's dashboard request" style="left:4.578%;top:11.239%;width:63.299%;--d:0s" />
             <img class="csx-pop-item" src="assets/clevero-pile-pend1.png" alt="Pending: new feature launch" style="left:70.640%;top:17.661%;width:26.163%;--d:0.5s" />
@@ -183,12 +203,12 @@
     </div>
   </section>
 
-  <p class="csx-statement" id="goal"><span>So my goal became</span> take customization requests off engineering by letting clients build their own dashboards</p>
+  <p class="csx-statement" id="goal"><span>My goal was to</span> take customization requests off engineering by letting clients build their own dashboards</p>
 
   <section class="csx-section" id="research">
     <p class="csx-label">Research</p>
     <div class="csx-text">
-      <h2 class="csx-head">There was two ways to go about solving this&hellip;</h2>
+      <h2 class="csx-head">There were two ways to go about solving this&hellip;</h2>
     </div>
     <div class="csx-options">
       <div class="csx-option">
@@ -209,8 +229,8 @@
     </div>
 
     <div class="csx-block csx-text">
-      <h2 class="csx-head">Now how to design a full customization system with no direct access to end users? from everything around them</h2>
-      <p class="csx-body">With no client access, I worked with what I had: people who&rsquo;d worked with clients, the existing system, and companies already doing this well. That meant I wasn&rsquo;t starting from zero.</p>
+      <h2 class="csx-head">How do you design a full customization system? By learning from everything around you</h2>
+      <p class="csx-body">I learned from the people who worked with clients, the existing system, and companies already doing this well, so I wasn&rsquo;t starting from zero.</p>
     </div>
     <div class="csx-steps">
       <ol>
@@ -228,7 +248,7 @@
         </li>
         <li>
           <details>
-            <summary><span class="csx-step-head">Widget Structure for existing <strong>configuration</strong> and <strong>components</strong></span><svg class="csx-step-chev" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg></summary>
+            <summary><span class="csx-step-head">Widget structure for existing <strong>configuration</strong> and <strong>components</strong></span><svg class="csx-step-chev" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg></summary>
             <div class="csx-step-body"><p class="csx-body">Since the widgets were built on the Porcelain design system, I could break them into <strong>shared components</strong> and <strong>simplify how they were configured</strong>.</p></div>
           </details>
         </li>
@@ -263,7 +283,7 @@
   <section class="csx-section" id="decisions">
     <p class="csx-label">Decisions</p>
     <div class="csx-text">
-      <h2 class="csx-head">What I learned shaped 3 decisions to make dashboards code-free</h2>
+      <h2 class="csx-head">What I learned shaped three decisions to make dashboards code-free</h2>
     </div>
 
     <div class="csx-decision">
@@ -275,7 +295,7 @@
             <p>After breaking down how widgets were built and seeing how competitors structured their flows, I grouped every setting into three sections. Users could focus on one thing at a time and always knew where to go.</p>
             <p class="csx-reason">Reason behind the decision:</p>
             <ul>
-              <li><b>User:</b> Scattered settings meant remembering where everything lived and relearning it every time.</li>
+              <li><b>Users:</b> Scattered settings meant remembering where everything lived and relearning it every time.</li>
               <li><b>Business:</b> Every new configuration option meant reworking the panel, which slowed the team down.</li>
             </ul>
           </div>
@@ -296,7 +316,7 @@
             <div class="csx-process-nav">
               <button class="csx-mac-btn cs-carousel-prev" type="button">Back</button>
               <div class="cs-carousel-dots"><button class="cs-carousel-dot" type="button" aria-label="Slide 1"></button><button class="cs-carousel-dot" type="button" aria-label="Slide 2"></button><button class="cs-carousel-dot" type="button" aria-label="Slide 3"></button><button class="cs-carousel-dot" type="button" aria-label="Slide 4"></button></div>
-              <button class="csx-mac-btn csx-mac-btn--default cs-carousel-next" type="button">Next</button>
+              <button class="csx-mac-btn csx-mac-btn--default cs-carousel-next" type="button">Next<svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 1.5L7 5 3.5 8.5"/></svg></button>
             </div>
           </div>
         </div>
@@ -461,7 +481,7 @@
     <div class="csx-reflect">
       <div class="csx-reflect-item is-open">
         <h3><button type="button" id="reflect-b0" aria-expanded="true" aria-controls="reflect-p0"><span><small>Looking back</small>Involve clients earlier</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg></button></h3>
-        <div class="csx-reflect-body" id="reflect-p0" role="region" aria-labelledby="reflect-b0"><div><div class="csx-reflect-in"><p>I couldn&rsquo;t talk to clients directly, so I relied on support&rsquo;s feedback. If I did it again, I&rsquo;d push to understand clients&rsquo; goals and how they felt about the old dashboard. That might have helped clients adopt the builder themselves, not just support.</p></div></div></div>
+        <div class="csx-reflect-body" id="reflect-p0" role="region" aria-labelledby="reflect-b0"><div><div class="csx-reflect-in"><p>Support&rsquo;s feedback gave us a clear picture of the problem. Next time, I&rsquo;d also bring clients in early to understand their goals and how they felt about the old dashboard. That might have helped clients adopt the builder themselves, not just support.</p></div></div></div>
       </div>
       <div class="csx-reflect-item">
         <h3><button type="button" id="reflect-b1" aria-expanded="false" aria-controls="reflect-p1"><span><small>Looking back</small>Flexibility doesn&rsquo;t mean unlimited customization</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg></button></h3>
@@ -721,6 +741,7 @@
     var index = 0;
     function goTo(i) {
       index = Math.max(0, Math.min(slides.length - 1, i));
+      if (index > 0) { box.classList.add('is-done'); box.classList.remove('is-asking'); }
       track.style.transform = 'translateX(-' + (index * 100) + '%)';
       slides.forEach(function (s, n) {
         s.classList.toggle('is-active', n === index);
@@ -753,6 +774,28 @@
       if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.5) goTo(index + (dx < 0 ? 1 : -1));
     }, { passive: true });
     goTo(0);
+
+    // Until the reader has moved on: Next pulses while the window is in
+    // view, and the first time, a hand taps it.
+    if (!('IntersectionObserver' in window)) return;
+    var tapped = false;
+    new IntersectionObserver(function (entries) {
+      var seen = entries[entries.length - 1].isIntersecting;
+      if (box.classList.contains('is-done')) return;
+      box.classList.toggle('is-asking', seen);
+      if (!seen || tapped) return;
+      tapped = true;
+      var hint = document.createElement('span');
+      hint.className = 'cs-tap-hint';
+      hint.setAttribute('aria-hidden', 'true');
+      hint.innerHTML = '<svg viewBox="0 0 24 24" width="40" height="40"><path d="M18 11V9a2 2 0 0 0-4 0v1V8a2 2 0 0 0-4 0v1.5V4a2 2 0 0 0-4 0v10l-1.6-1.6a2 2 0 0 0-2.83 2.83l3.6 3.6C6.66 20.3 8.4 22 12 22h2a8 8 0 0 0 8-8v-3a2 2 0 0 0-4 0z" style="fill: #FFFFFF; stroke: #1F2937; stroke-width: 1.5; stroke-linejoin: round"></path><path d="M10 9.5V13M14 10v3M18 11v2" style="fill: none; stroke: #1F2937; stroke-width: 1.5; stroke-linecap: round"></path></svg>';
+      var a = stage.getBoundingClientRect(), b = next.getBoundingClientRect();
+      hint.style.left = (b.left - a.left + b.width / 2) + 'px';
+      hint.style.top = (b.top - a.top + b.height * 0.6) + 'px';
+      stage.appendChild(hint);
+      setTimeout(function () { hint.classList.add('is-on'); }, 700);
+      hint.addEventListener('animationend', function (e) { if (e.animationName === 'tap-hint-fade') hint.remove(); });
+    }, { threshold: 0.75 }).observe(next);
   });
 })();
 </script>
