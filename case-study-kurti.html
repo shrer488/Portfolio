@@ -1,0 +1,888 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Kurti Video Agent — Case Study — Riya Shrestha</title>
+<link rel="icon" href="favicon-32.png?v=5" sizes="32x32" type="image/png" media="(prefers-color-scheme: light)" />
+<link rel="icon" href="favicon-32-dark.png?v=6" sizes="32x32" type="image/png" media="(prefers-color-scheme: dark)" />
+<link rel="icon" href="favicon.svg?v=5" sizes="any" type="image/svg+xml" id="favicon" />
+<!-- Chrome ignores a dark-mode rule inside an SVG favicon, so swap to the
+     white-on-black file in dark mode, and again if the mode changes. -->
+<script>(function(){var m=matchMedia('(prefers-color-scheme: dark)'),l=document.getElementById('favicon');function s(){l.href=m.matches?'favicon-dark.svg?v=6':'favicon.svg?v=5';}s();m.addEventListener('change',s);})();</script>
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=1" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="case-study-widget-builder.css?v=1" />
+<link rel="stylesheet" href="transition.css?v=97" />
+<style>/* Kurti Video Agent page only */
+:root{--kg:linear-gradient(100deg,#ffd04a,#ff9330 45%,#f2427a);--kgreen:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27160%27%20height%3D%27160%27%3E%3Cdefs%3E%3Cg%20id%3D%27b%27%20fill%3D%27rgba%28255%2C255%2C255%2C.085%29%27%3E%3Cpath%20d%3D%27M0-34C9-24%209-12%200-4C-9-12-9-24%200-34Z%27/%3E%3Cpath%20d%3D%27M0-4C5-18%2017-23%2026-21C25-11%2014-2%200-4Z%27/%3E%3Cpath%20d%3D%27M0-4C-5-18-17-23-26-21C-25-11-14-2%200-4Z%27/%3E%3Cpath%20d%3D%27M-1.6-4H1.6V27H-1.6Z%27/%3E%3Cpath%20d%3D%27M1%2014C5%205%2014%204%2019%206C17%2013%209%2018%201%2014Z%27/%3E%3Cpath%20d%3D%27M-1%2022C-5%2013-14%2012-19%2014C-17%2021-9%2026-1%2022Z%27/%3E%3Ccircle%20cy%3D%27-41%27%20r%3D%273.4%27/%3E%3C/g%3E%3C/defs%3E%3Cuse%20href%3D%27%23b%27%20x%3D%2740%27%20y%3D%2744%27/%3E%3Cuse%20href%3D%27%23b%27%20x%3D%27120%27%20y%3D%27124%27/%3E%3C/svg%3E") 0 0/72px 72px,linear-gradient(155deg,#14906a 0%,#0b5c4a 45%,#052e30 100%);--kw:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27160%27%20height%3D%27160%27%3E%3Cdefs%3E%3Cg%20id%3D%27b%27%20fill%3D%27rgba%28255%2C255%2C255%2C.085%29%27%3E%3Cpath%20d%3D%27M0-34C9-24%209-12%200-4C-9-12-9-24%200-34Z%27/%3E%3Cpath%20d%3D%27M0-4C5-18%2017-23%2026-21C25-11%2014-2%200-4Z%27/%3E%3Cpath%20d%3D%27M0-4C-5-18-17-23-26-21C-25-11-14-2%200-4Z%27/%3E%3Cpath%20d%3D%27M-1.6-4H1.6V27H-1.6Z%27/%3E%3Cpath%20d%3D%27M1%2014C5%205%2014%204%2019%206C17%2013%209%2018%201%2014Z%27/%3E%3Cpath%20d%3D%27M-1%2022C-5%2013-14%2012-19%2014C-17%2021-9%2026-1%2022Z%27/%3E%3Ccircle%20cy%3D%27-41%27%20r%3D%273.4%27/%3E%3C/g%3E%3C/defs%3E%3Cuse%20href%3D%27%23b%27%20x%3D%2740%27%20y%3D%2744%27/%3E%3Cuse%20href%3D%27%23b%27%20x%3D%27120%27%20y%3D%27124%27/%3E%3C/svg%3E") 0 0/72px 72px,linear-gradient(155deg,#6a1140,#3f0a21 48%,#2b0a36)}
+.k-panel,.k-tiles,.k-pic{background:#e9e9e9;border-radius:4px}
+.k-thumbs img{aspect-ratio:3/4;object-fit:cover;border-radius:4px}
+.csx-thumbs .k-note{left:12px;right:auto;bottom:12px;padding:7px 12px 8px;border-radius:99px;background:#fff;color:#000;font-size:15px;font-weight:500;line-height:1.1}
+.k-strip{display:flex;gap:4px;height:64px}.k-strip i{flex:1;border-radius:3px;background:#d3d3d3}.k-strip i.on{background:var(--kg)}
+.k-trim{display:grid;gap:24px}.k-trim-row p{margin:0 0 8px;font-size:15px;color:rgba(0,0,0,.6)}.k-trim-row b{font-weight:500;color:#000;margin-right:4px}.k-strip--cut{width:38.5%}
+.k-day,.k-sum{display:flex;align-items:center;flex-wrap:wrap}.csx-anim.k-day .csx-pop-item,.csx-anim.k-sum .csx-pop-item,.k-anchors.csx-anim .csx-pop-item{position:static}
+.k-day{gap:12px;margin-top:40px}.k-pill{padding:8px 16px 9px;border-radius:99px;background:#000;color:#fff;font-size:17px;font-weight:500;line-height:1.1}.k-pill--hot{background:var(--kg);color:#000}.k-arrow{font-size:20px}
+.k-sum{gap:24px;margin-top:40px}.k-sum b{display:block;font-size:56px;font-weight:400;line-height:1;letter-spacing:-.04em;color:#000}.k-sum span{display:block;margin-top:8px;font-size:15px;color:rgba(0,0,0,.6)}.k-sum em{font-style:normal;font-size:28px;color:rgba(0,0,0,.45);padding-bottom:24px}.k-sum .is-hot b{width:max-content;padding-right:.06em;background:linear-gradient(100deg,#d98a2b,#d9663f 45%,#cc4570);-webkit-background-clip:text;background-clip:text;color:transparent}
+.k-tiles{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;padding:20px}.k-tiles i{aspect-ratio:3/4;border-radius:3px;background:#d3d3d3}.k-tiles .on,.k-tiles--all i{background:var(--kg)}
+.csx-steps-media .k-pic{height:100%!important;display:grid;place-items:center;padding:28px}
+.k-seven{display:grid;gap:8px;margin:0;width:min(100%,250px)}.csx-steps .k-seven li{display:flex;align-items:center;gap:12px;margin:0;padding:8px 14px;border:0;border-radius:4px;background:#fff;color:#000;font-size:16px;line-height:1.2}.k-seven i{font-style:normal;color:#c04a6c;font-variant-numeric:tabular-nums}
+.k-types{display:grid;gap:12px;width:100%}.k-types div{display:flex;align-items:center;justify-content:space-between;padding:8px 16px;border-radius:4px;background:#fff}.k-types p{margin:0;font-size:16px;font-weight:500;color:#000}.k-types span{display:flex;gap:8px}.k-types .csx-step-pop img{position:static;width:auto;height:72px}
+.k-apps{display:grid;justify-items:center;gap:12px}.k-apps>span{padding:8px 16px 9px;border-radius:99px;background:#fff;font-size:16px;color:#000}.k-apps .is-wa{padding:16px 28px 18px;margin-bottom:8px;border-radius:16px;background:#1f9d57;color:#fff;font-size:28px;font-weight:500;line-height:1.1;text-align:center}.k-apps small{display:block;margin-top:4px;font-size:15px;font-weight:400}.k-apps .is-off{background:#dcdcdc;color:rgba(0,0,0,.6);text-decoration:line-through}
+.k-swaps{display:grid;gap:12px;width:100%}.k-swaps p{display:grid;grid-template-columns:1fr 20px 1fr;gap:12px;align-items:center;margin:0;font-size:16px;color:#000}.k-swaps s{text-align:right;color:rgba(0,0,0,.6)}.k-swaps b{justify-self:start;padding:6px 12px;border-radius:4px;background:#fff;font-weight:500}.k-swaps .k-zero{display:block;margin-top:16px;text-align:center;font-size:64px;line-height:1;letter-spacing:-.04em}.k-zero small{display:block;margin-top:6px;font-size:15px;letter-spacing:0;color:rgba(0,0,0,.6)}
+.k-tracks{display:grid;gap:36px;padding:40px 36px}.k-track p{margin:0 0 12px;font-size:16px;font-weight:500;color:#000}.k-track p span{margin-left:6px;font-weight:400;color:rgba(0,0,0,.6)}.k-bar{position:relative;height:56px;border-radius:4px;background:#d8d8d8}.k-bar i{position:absolute;top:0;bottom:0;border-radius:3px;background:var(--kg)}.k-bar u{position:absolute;top:-7px;bottom:-7px;width:3px;margin-left:-1px;border-radius:2px;background:#000}.k-bar u.off{background:#777}
+.k-anchors{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;padding:28px}.k-anchor span{display:grid;place-items:center;aspect-ratio:1;border-radius:4px;background:#fff}.csx-figure .k-anchor img{width:74%}.csx-figure .k-anchor svg{width:56%}.k-anchor b{display:block;margin-top:10px;text-align:center;font-size:15px;font-weight:500;color:#000}
+.csx-demo video{border-radius:4px}
+.k-art{display:grid;place-content:center;aspect-ratio:16/9;border-radius:4px;background:#e9e9e9;color:#000}.k-art--cut{place-content:center stretch;padding:0 32px}.k-art--cut .k-strip{height:72px}.k-art--cap{padding:0 28px}.k-art--cap p{font-size:17px;font-weight:500;line-height:1.35}.k-art--cap .t{margin-top:10px;font-weight:400;font-size:15px;color:rgba(0,0,0,.65)}.k-art mark{background:#f9d9cf;color:#000;border-radius:3px;padding:0 3px}.k-art--mus svg{width:240px;height:auto}.k-art--post span{padding:13px 44px 14px;border-radius:99px;background:#000;color:#fff;font-size:20px;font-weight:500;line-height:1.1}
+.k-flows{display:grid;grid-template-columns:1fr 1fr;gap:32px;padding:32px;align-items:start}.k-flows ol{display:grid;gap:8px;margin:0;padding:0;list-style:none}.k-flows li{padding:10px 14px;border-radius:4px;background:#dadada;font-size:16px;line-height:1.2;color:rgba(0,0,0,.75)}.k-flows .is-new li{background:var(--kg);color:#000;font-weight:500}.k-flow-head{margin:0 0 14px;font-size:16px;color:rgba(0,0,0,.6)}.k-flow-head b{font-weight:500;color:#000;margin-right:4px}
+.k-chatwrap{display:grid;place-items:center;padding:48px 24px}.k-chat{width:min(100%,380px);border-radius:24px;overflow:hidden;background:#f6f1ea}.k-chat-bar{display:flex;align-items:center;gap:10px;padding:14px 16px;background:#fff;font-size:17px;font-weight:500;color:#000}.k-chat-bar i{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--kg);font-style:normal;font-size:15px}.k-chat-body{display:flex;flex-direction:column;align-items:flex-start;gap:8px;padding:16px 12px 24px}.k-chat .m{max-width:82%;margin:0;padding:9px 12px;border-radius:12px;background:#fff;font-size:15px;line-height:1.35;color:#000}.k-chat .me{align-self:flex-end;background:#d7f5cd}.k-chat .v{position:relative;width:150px;padding:4px}.k-chat .v img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:9px}.k-chat .v span{position:absolute;left:12px;bottom:12px;padding:2px 7px 3px;border-radius:99px;background:rgba(0,0,0,.65);color:#fff;font-size:13px}.k-chat .gap{align-self:center;margin:10px 0;font-size:13px;color:rgba(0,0,0,.6)}.k-chat em{font-style:normal;color:#1a5fa8}
+.k-chat.is-armed .k-chat-body>*{opacity:0}.k-chat.is-in .k-chat-body>*{animation:csx-pop .5s cubic-bezier(.34,1.4,.64,1) var(--d) both}
+@media(max-width:780px){.csx-steps-media .k-pic{padding:20px}.k-day{gap:8px}}
+@media(max-width:600px){.csx-thumbs.k-thumbs{gap:8px}.csx-thumbs .k-note{left:6px;right:6px;bottom:6px;padding:6px 4px;font-size:12px;text-align:center}.k-sum{gap:14px}.k-sum b{font-size:38px}.k-sum .is-hot{flex-basis:100%}.k-flows{grid-template-columns:1fr;padding:20px}.k-tracks{padding:28px 20px}.k-track p span{display:block;margin:2px 0 0}.k-anchors{gap:6px;padding:14px}.k-anchor b{font-size:12px}.k-strip{gap:2px}}
+.csx-figure.csx-decision-media.k-panel{margin-left:0;max-width:765px}.csx-custom-tag.k-his{background:#dcdcdc}
+@media(max-width:780px){.csx-steps-media .k-pic:has(.k-seven){padding:12px}.k-seven{gap:5px}.csx-steps .k-seven li{padding:6px 14px;font-size:15px}.k-types .csx-step-pop img{height:56px}}
+.k-phone{background:#e9e9e9;border-radius:4px;overflow:hidden}.k-thumbs .k-phone{aspect-ratio:3/4}.csx-thumbs .k-phone>img,.k-pair .k-phone img{display:block;width:70%;height:auto;aspect-ratio:auto;margin:28px auto 0;border-radius:0}
+.k-pair{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-bottom:56px}.k-pair figure{margin:0}.k-pair .k-phone{aspect-ratio:1}.k-pair .k-phone img{width:58%}.k-pair figcaption{margin-top:10px;font-size:15px;line-height:1.3;color:rgba(0,0,0,.6)}.k-pair b{margin-right:4px;font-weight:500;color:#000}
+.k-pains{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:24px}.k-pains img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:4px}.k-pains h4{margin:12px 0 4px;font-size:18px;font-weight:500;color:#000}.k-pains p{margin:0;font-size:15px;line-height:1.3;color:rgba(0,0,0,.7)}
+.k-opt{aspect-ratio:4/3;overflow:hidden;border-radius:4px;background:#e9e9e9}.csx-option-media .k-opt img{width:100%;height:100%;object-fit:cover;object-position:100% 0}.csx-option-media .k-opt--grid img{width:64%;height:auto;margin:24px auto 0}
+.csx-steps-media .k-swaps img,.csx-steps-media .k-apps img{position:static;width:20px;height:20px;margin-right:8px;vertical-align:-4px}.csx-steps-media .k-apps img{display:block;width:52px;height:52px;margin:0 auto 8px}.k-apps .is-wa{background:#fff!important;color:#000!important}
+.k-anchor span{aspect-ratio:auto;background:none}.csx-figure .k-anchor img{width:100%}
+@media(max-width:600px){.k-pains{grid-template-columns:1fr;gap:24px}.k-pair{gap:10px}.k-pair .k-phone img{width:74%;margin-top:16px}.csx-thumbs .k-phone>img{width:80%;margin-top:12px}}
+.csx-steps-media .k-swaps .csx-step-pop img{display:inline-block}
+.k-strip i.on{background-image:linear-gradient(90deg,#ffd04a,#ff9330 45%,#f2427a);background-size:calc(var(--n)*100%) 100%;background-position:calc(100%*var(--i)/(var(--n) - 1)) 0}
+.k-bar i{background-image:linear-gradient(90deg,#ffd04a,#ff9330 45%,#f2427a)}
+.k-phone,.k-opt--grid,.k-panel.k-chatwrap,.k-panel.k-anchors{background:var(--kw)}
+.csx-plot i{border-color:#ffb83f}.csx-plot i:last-of-type{border-color:#f2427a}
+.csx-reflect-item:is(.is-open,.is-past)::after{border-color:#ffc043}.csx-reflect-item.is-open::after{background:#ffc043}
+.csx-reflect-item:nth-child(2):is(.is-open,.is-past)::after{border-color:#fa7452}.csx-reflect-item:nth-child(2).is-open::after{background:#fa7452}
+.csx-reflect-item:nth-child(3):is(.is-open,.is-past)::after{border-color:#f2427a}.csx-reflect-item:nth-child(3).is-open::after{background:#f2427a}
+.csx-reflect-item:not(:last-child)::before{background-image:linear-gradient(#ffc043,#fa7452)}.csx-reflect-item:nth-child(2)::before{background-image:linear-gradient(#fa7452,#f2427a)}
+.k-phone img,.k-opt--grid img,.k-anchor img{filter:drop-shadow(0 0 .6px rgba(255,255,255,.75)) drop-shadow(0 10px 18px rgba(0,0,0,.35))}.k-anchors .k-anchor b{color:#fff}
+.k-route{display:grid;gap:12px}.csx .k-route .csx-anim{position:relative;padding:26px 0 18px;overflow:hidden}.k-route .is-new{background:var(--kw)}.k-route p{margin:0 28px 14px;font-size:16px;line-height:1.3;color:rgba(0,0,0,.6)}.k-route p b{margin-right:4px;font-weight:500;color:#000}.k-route .is-new p{color:rgba(255,255,255,.75)}.k-route .is-new p b{color:#fff}
+.k-route svg{display:block;width:100%;height:auto;font-family:var(--font-sans)}.k-route text{font-size:14px}.k-route .a{font-size:15px;font-weight:500}.k-route .n{font-weight:500}.k-route :is(.n,.l,.m){text-anchor:middle}.k-route .s{text-anchor:start}.k-route :is(.e,.done){text-anchor:end}.k-route .done{font-size:15px;opacity:1}.k-route .k-node{transform-box:fill-box;transform-origin:center}
+.k-route .narrow{display:none}@media(max-width:600px){.k-route .wide{display:none}.k-route .narrow{display:block}.k-route p{margin:0 18px 14px}}
+.k-route .narrow .l{paint-order:stroke;stroke:#e9e9e9;stroke-width:6px}.k-route .is-new .narrow .l{stroke:none}
+.k-panel.k-find{background:var(--kw);padding:28px 28px 46px}.k-cards{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}.csx .k-cards>div{position:static}.k-look{position:relative;display:block;overflow:hidden;border-radius:4px}.csx-figure .k-look img{width:100%;aspect-ratio:3/4;object-fit:cover}.k-cards b{display:block;margin-top:10px;text-align:center;font-size:15px;font-weight:500;color:#fff}
+.k-look i{position:absolute;--c:#ffd04a;--l:14px;--w:2.5px;background:linear-gradient(var(--c) 0 0) 0 0/var(--l) var(--w),linear-gradient(var(--c) 0 0) 0 0/var(--w) var(--l),linear-gradient(var(--c) 0 0) 100% 0/var(--l) var(--w),linear-gradient(var(--c) 0 0) 100% 0/var(--w) var(--l),linear-gradient(var(--c) 0 0) 0 100%/var(--l) var(--w),linear-gradient(var(--c) 0 0) 0 100%/var(--w) var(--l),linear-gradient(var(--c) 0 0) 100% 100%/var(--l) var(--w),linear-gradient(var(--c) 0 0) 100% 100%/var(--w) var(--l);background-repeat:no-repeat;filter:drop-shadow(0 0 2px rgba(0,0,0,.45))}
+.csx-figure .k-links{width:100%;height:44px;margin-top:8px;overflow:visible}.k-links path{fill:none;stroke:rgba(255,255,255,.55);stroke-width:1.5}
+.k-time{position:relative;height:12px;border-radius:99px;background:linear-gradient(90deg,#ffd04a,#ff9330 45%,#f2427a)}.k-time u{position:absolute;top:-5px;width:3px;height:22px;margin-left:-1.5px;border-radius:2px;background:#fff}.k-time em{position:absolute;top:26px;left:50%;transform:translateX(-50%);font-style:normal;font-size:13px;color:rgba(255,255,255,.85);font-variant-numeric:tabular-nums}
+.k-vers{display:grid;gap:28px;padding:28px}.k-ver{display:grid;grid-template-columns:92px minmax(0,1fr);gap:12px}.k-ver p{margin:0;font-size:15px;line-height:1.3;color:rgba(0,0,0,.6)}.k-ver>p b{display:block;font-weight:500;color:#000}.k-cells{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:4px;margin-bottom:17px}.k-cells i{position:relative;aspect-ratio:1;border-radius:3px;background-size:900% 100%}.k-ver:not(.good) .k-cells i:not(.mark){opacity:.45}.k-cells .mark::after{content:"";position:absolute;left:0;right:-4px;bottom:-9px;height:3px;background:#2b2b2b}.k-cells i:last-child::after{right:0}.k-ver.end>div>p{text-align:right}.k-ver.good .mark::after{display:none}.k-ver.good .k-cells{position:relative}.k-ver.good .k-cells::after{content:"";position:absolute;left:0;right:0;bottom:-9px;height:3px;background:linear-gradient(90deg,#ffd04a,#ff9330 45%,#f2427a)}.k-ver.good>div>p{color:#000}
+@media(max-width:600px){.k-panel.k-find{padding:14px 14px 40px}.k-cards{gap:5px}.k-cards b{font-size:11px;margin-top:7px}.k-look i{--l:7px;--w:1.5px}.k-time em{font-size:11px}.k-vers{padding:18px 16px}.k-ver{grid-template-columns:1fr;gap:8px}.k-ver>p b{display:inline;margin-right:6px}.k-cells .skip{display:none}}
+.csx .k-pain.csx-anim{position:relative;overflow:hidden;border-radius:4px;background:var(--kw)}.k-pain svg{display:block;width:100%;height:auto;font-family:var(--font-sans)}.k-pain text{font-size:14px;font-weight:500;fill:#fff;text-anchor:middle}.k-pain .c{font-size:16px;fill:#111;text-anchor:start}.k-pain .k-node{transform-box:fill-box;transform-origin:center}
+
+
+.k-panel.k-stage{position:relative;height:731px;padding:0;overflow:hidden;background:var(--kw)}.k-device{position:absolute;left:50%;top:40px;width:360px;height:720px;padding:8px;border-radius:50px;background:#0c0c0c;box-shadow:0 0 0 1.5px #4a3a44,0 30px 60px rgba(0,0,0,.35);transform:translateX(-50%);transform-origin:50% 0}.k-screen{position:relative;height:100%;border-radius:42px;overflow:hidden;background:#0c0c0c}.k-island{position:absolute;left:50%;top:10px;width:92px;height:26px;margin-left:-46px;border-radius:99px;background:#000}
+.k-stage .k-chat{width:auto;height:100%;border-radius:0}.k-stage .k-chat-bar{padding-top:46px}.k-chat-view{height:538px;overflow:hidden}.k-stage .k-chat-body{position:relative}.k-stage .k-chat-body>*{transform-origin:0 100%}.k-stage .k-chat-body>.me{transform-origin:100% 100%}.k-stage .k-chat-body>.gap{transform-origin:50% 50%}
+.k-ed{position:absolute;inset:0;background:#151314;color:#fff;display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:18px}.k-ed-view{position:relative;width:126px;height:224px;flex:none;margin:0 auto;border-radius:6px;overflow:hidden}.k-ed-view div{position:absolute;inset:0;background-repeat:no-repeat}.k-ed-view .raw{background-image:url(assets/kurti-hand-raw.jpg);background-size:1512px 2016px}.k-ed-view .cut{background-image:url(assets/kurti-hand-cut.jpg);background-size:1260px 896px}
+.k-ed-info{display:flex;justify-content:space-between;padding:12px 18px 10px;font-size:15px;line-height:1.2}.k-ed-info b{font-weight:500}.k-ed-info span{color:rgba(255,255,255,.65);font-variant-numeric:tabular-nums}.k-ed-tl{position:relative;flex:none;height:100px;overflow:hidden;background:#201d1f}.k-ed-tl u{position:absolute;left:50%;top:4px;bottom:4px;width:2px;margin-left:-1px;border-radius:2px;background:#fff}.k-ed .strip,.k-ed .tx{position:absolute;left:50%;top:8px;display:flex;will-change:transform}.k-ed .strip>div{position:relative;flex:none;height:44px;border-radius:4px;overflow:hidden}.k-ed .strip>div>div{position:relative;height:44px}.k-ed .strip .on::after{content:"";position:absolute;inset:0;border:2px solid #ffd04a;border-radius:4px}.k-ed .strip i{position:absolute;top:0;width:25px;height:44px;background:url(assets/kurti-hand-raw.jpg) 0 0/300px 396px no-repeat}.k-ed .tx{top:57px;flex-direction:column;gap:3px}.k-ed .tx i{height:16px;padding:0 8px;border-radius:4px;overflow:hidden;background:#f2427a;color:#fff;font-size:12px;font-style:normal;font-weight:500;line-height:16px;white-space:nowrap}.k-ed .tx i+i{background:#2f6fe0}
+.k-ed-tools{display:flex;justify-content:space-around;padding:12px 14px 0}.k-ed-tools div{display:grid;justify-items:center;gap:3px;width:64px;font-size:12px;line-height:1.2;color:rgba(255,255,255,.6);transition:color .2s}.k-ed-tools .on{color:#ffd04a}
+
+.k-trim{display:block}.k-hand{position:relative;height:445px;overflow:hidden;border-radius:4px;background:var(--kgreen)}.k-hand .k-device{top:auto;bottom:24px;transform-origin:50% 100%}.k-trim figcaption{margin-top:12px;font-size:16px;line-height:1.3;color:rgba(0,0,0,.6)}.k-trim figcaption b{margin-right:4px;font-weight:500;color:#000}
+.k-touch{position:absolute;left:0;top:0;width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.45);box-shadow:0 0 0 1.5px rgba(255,255,255,.8),0 2px 10px rgba(0,0,0,.4)}
+.k-stage .k-chat-bar span{display:flex;flex-direction:column;line-height:1.15}.k-stage .k-chat-bar small{position:absolute;left:58px;top:71px;font-size:13px;font-weight:400;color:#c2451e}.k-stage .k-chat-bar{position:relative;height:100px;box-sizing:border-box;padding-bottom:22px}.k-stage .k-chat-view{height:516px}
+.k-back{position:absolute;inset:0}.k-back .ring{position:absolute;left:0;top:0;width:200px;height:200px;border-radius:50%;background:linear-gradient(100deg,#ffd04a,#ff9330 45%,#f2427a);-webkit-mask:radial-gradient(closest-side,transparent 97.2%,#000 97.8%);mask:radial-gradient(closest-side,transparent 97.2%,#000 97.8%)}.k-back .clip{position:absolute;left:0;top:0;width:90px;height:160px;border-radius:6px;overflow:hidden;background:url(assets/kurti-editor-raw.jpg) 0 0/1080px 1280px no-repeat}.k-back .clip i{position:absolute;left:0;right:0;top:0;height:60px;background:linear-gradient(transparent,rgba(255,208,74,.55));border-bottom:2px solid #ffd04a}
+.csx .k-trim{margin-bottom:56px}.csx .k-pair{margin-bottom:0}
+.csx .k-week.csx-anim{display:grid;gap:14px;margin:24px 0 0}.k-week .row{display:grid;grid-template-columns:112px minmax(0,1fr) 74px;gap:16px;align-items:center}.csx .k-week p{margin:0;font-size:14px;line-height:1.3;color:rgba(0,0,0,.6)}.k-week p b{font-weight:500;color:#000}.k-week strong{font-size:18px;font-weight:500;letter-spacing:-.02em;text-align:right;white-space:nowrap;color:#000}
+.k-week .track{container-type:inline-size;display:flex;border-radius:4px;background:rgba(0,0,0,.05)}.csx .k-week .seg{position:static;box-sizing:border-box;flex:none;padding:3px;border-radius:4px;background:#ffcb85;border-right:2px solid #f5f5f5;transform-origin:0 50%}.k-week .h1{width:10%}.k-week .h2{width:20%}.k-week .seg i{display:block;width:calc(10cqw - 8px);aspect-ratio:1;border-radius:3px;background:url(assets/kurti-week.jpg) 0 0/500% auto;background-position-y:40%!important}
+@media(max-width:600px){.k-week .row{grid-template-columns:1fr auto;gap:6px 12px}.k-week .track{grid-row:2;grid-column:1/-1}.k-week strong{font-size:16px}}
+</style>
+</head>
+<body>
+<div class="page-transition" id="pageTransition" aria-hidden="true"></div>
+
+  <nav class="nav nav-bar">
+    <a href="index.html" class="nav-logo" aria-label="Riya Shrestha, home"></a>
+    <div class="nav-tabs">
+      <a href="index.html#work" class="nav-link active" data-text="work"><span class="txt">work</span></a>
+      <a href="lab.html" class="nav-link" data-text="lab"><span class="txt">lab</span></a>
+      <a href="about.html" class="nav-link" data-text="about"><span class="txt">about</span></a>
+      <span class="nav-sep" aria-hidden="true"></span>
+      <a href="https://drive.google.com/file/d/1MjZRS-VFL3iZb-hdfJ6qo4EGznF8m0Jv/view?usp=sharing" class="nav-link" data-text="resume" target="_blank" rel="noopener"><span class="txt">resume</span></a>
+      <a href="mailto:riyashresthanepal@gmail.com?subject=Hello%20from%20your%20portfolio" class="nav-link" data-text="contact"><span class="txt">contact</span></a>
+    </div>
+  </nav>
+
+  <nav class="cs-crumb" aria-label="Breadcrumb"><a href="index.html#work" class="cs-back"><svg width="29" height="16" viewBox="0 0 36 20" fill="none" aria-hidden="true"><path d="M32 10H4M9 5l-5 5 5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="cs-back-label">Work</span></a><span class="cs-crumb-sep" aria-hidden="true">/</span><span class="cs-crumb-here" aria-current="page">Kurti Video Agent</span></nav>
+
+  <nav class="cs-toc" id="csToc">
+    <a href="#overview" class="cs-toc-link" data-target="overview">Context</a>
+    <a href="#user-problem" class="cs-toc-link" data-target="user-problem">Problem</a>
+    <a href="#research" class="cs-toc-link" data-target="research">Research</a>
+    <a href="#decisions" class="cs-toc-link" data-target="decisions">Decisions</a>
+    <a href="#final-design" class="cs-toc-link" data-target="final-design">Final design</a>
+    <a href="#impact" class="cs-toc-link" data-target="impact">Outcome &amp; impact</a>
+    <a href="#reflection" class="cs-toc-link" data-target="reflection">Reflection</a>
+  </nav>
+
+  <main class="csx">
+
+  <header class="cs-hero">
+    <h1 class="cs-title">Kurti Video Agent: Cutting a shop&rsquo;s video editing from 1&ndash;2 hours to 7&nbsp;minutes</h1>
+    <p class="cs-dek">An AI agent on WhatsApp for a clothing shop that sells through TikTok. Send a raw video and a name, get back an edited video and a caption.</p>
+  </header>
+
+  <figure class="cs-media cs-media--video cs-media--hero-video">
+    <video src="assets/kurti-agent-intro.mp4?v=8" autoplay muted loop playsinline preload="auto" aria-label="Kurti Video Agent: a raw kurti video is sent over WhatsApp and comes back edited with a caption"></video>
+  </figure>
+
+  <div class="cs-roleblock">
+    <div class="cs-roleblock-role">
+      <p class="cs-roleblock-label">Role</p>
+      <div class="cs-roleblock-body">
+        <div class="cs-roleblock-text">
+          <p class="cs-roleblock-title">Product Designer &amp; Builder</p>
+          <p class="cs-roleblock-desc">I did this one on my own, from studying how the creator edits to designing the experience and building the agent with Claude Code.</p>
+        </div>
+        <p class="cs-roleblock-pipes"><span>AI Agent</span><span>Automation</span></p>
+      </div>
+    </div>
+    <dl class="cs-roleblock-facts">
+      <div class="cs-roleblock-row cs-roleblock-row--top">
+        <dt class="cs-roleblock-label">Timeline</dt>
+        <dd class="cs-roleblock-value">2026</dd>
+      </div>
+      <div class="cs-roleblock-row">
+        <dt class="cs-roleblock-label">Built with</dt>
+        <dd class="cs-roleblock-value">Claude Code, Gemini Flash, n8n, FFmpeg, WhatsApp</dd>
+      </div>
+      <div class="cs-roleblock-row">
+        <dt class="cs-roleblock-label">Impact</dt>
+        <dd class="cs-roleblock-impact"><span class="cs-roleblock-num">~7 min</span><span class="cs-roleblock-numtext">per video, down from 1&ndash;2 hours</span></dd>
+      </div>
+    </dl>
+  </div>
+
+  <hr class="csx-rule csx-rule--wide" />
+
+  <section class="csx-section" id="overview">
+    <p class="csx-label">Context</p>
+    <div class="csx-text">
+      <h2 class="csx-head">My dad sells kurtis in Kathmandu, and TikTok is how people find his shop</h2>
+      <p class="csx-body">Salwar Kurta House drives its sales through TikTok. Around 15,000 people follow along as he opens up each kurti and shows every piece of the set to the camera.</p>
+    </div>
+    <div class="csx-thumbs k-thumbs">
+      <div class="csx-thumb k-phone"><img src="assets/kurti-deck-profile.png" alt="His TikTok profile: 15K followers and 493.2K likes" /><span class="csx-note k-note">~15,000 followers</span></div>
+      <div class="csx-thumb k-phone"><img src="assets/kurti-deck-grid.png" alt="A grid of kurti videos on his TikTok profile" /><span class="csx-note k-note">3&ndash;5 videos a week</span></div>
+      <div class="csx-thumb k-phone"><img src="assets/kurti-deck-post.png" alt="One of his TikToks, holding a stack of folded kurtis" /><span class="csx-note k-note">1&ndash;2 hours to edit each</span></div>
+    </div>
+
+    <div class="csx-block csx-text">
+      <h2 class="csx-head">but every one of those videos was edited by hand, the same way, every single time</h2>
+      <p class="csx-body">I used to help him film and edit. When I moved to New York I taught him to do it himself, and the editing landed on him: trim the footage, brighten it, add the shop&rsquo;s text, write the caption, then start over for the next kurti.</p>
+    </div>
+    <figure class="csx-figure k-trim">
+      <div class="k-hand" id="kHand" role="img" aria-label="A phone with a video editing app open. A finger drags through 1 minute 41 seconds of raw footage, splits and deletes six parts one by one, then adds text to the 37 seconds that are left.">
+        <div class="k-device"><div class="k-screen"><div class="k-ed">
+          <div class="k-ed-view"><div class="raw"></div><div class="cut"></div></div>
+          <div class="k-ed-info"><b></b><span></span></div>
+          <div class="k-ed-tl"><div class="strip"></div><div class="tx"><i>Whatsapp</i><i>Wholesale Only</i></div><u></u></div>
+          <div class="k-ed-tools"><div><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16M8 7H5v10h3M16 7h3v10h-3"/></svg><span>Split</span></div><div><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 7h14M10 7V5h4v2M7 7l1 12h8l1-12"/></svg><span>Delete</span></div><div><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 7V5h14v2M12 5v14M9.500 19h5"/></svg><span>Text</span></div><div><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 17.500V6l10-2v11.500"/><circle cx="6.500" cy="17.500" r="2.500"/><circle cx="16.500" cy="15.500" r="2.500"/></svg><span>Music</span></div></div>
+          <div class="k-touch"></div>
+        </div></div></div>
+      </div>
+      <figcaption><b>Editing one video</b> 1&ndash;2 hours, cut by cut</figcaption>
+    </figure>
+    <div class="csx-figure k-pair">
+      <figure><div class="k-phone"><img src="assets/kurti-deck-together.png" alt="A TikTok of two people working together behind the shop counter" /></div><figcaption><b>In Nepal</b> We filmed and edited together</figcaption></figure>
+      <figure><div class="k-phone"><img src="assets/kurti-deck-solo.png" alt="A TikTok of him on camera by himself in the shop" /></div><figcaption><b>After I moved</b> He did all of it himself</figcaption></figure>
+    </div>
+  </section>
+
+  <hr class="csx-rule" />
+
+  <section class="csx-section" id="user-problem">
+    <p class="csx-label">Problem</p>
+    <div class="csx-text">
+      <h2 class="csx-head">Editing was taking up his evenings, and it sat between the shop and the channel that drives its sales</h2>
+    </div>
+
+    <div class="csx-sub">
+      <p class="csx-label">Creator <svg viewBox="0 0 16 16" fill="none" stroke="#7d7d7d" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.75 5.5a2.75 2.75 0 1 1-5.5 0 2.75 2.75 0 0 1 5.5 0Z"/><path d="M2.75 14.25c.55-2.6 2.65-4.25 5.25-4.25s4.7 1.65 5.25 4.25"/></svg></p>
+      <div class="csx-callout">
+        <div class="csx-point">
+          <h3 class="csx-point-head">After a full day at the shop, his evenings went to editing and fixing captions</h3>
+          <div class="k-pains">
+            <div><div class="k-pain csx-anim"><svg viewBox="0 0 240 200" aria-hidden="true"><defs><linearGradient id="kp1" gradientUnits="userSpaceOnUse" x1="120" y1="0" x2="168" y2="0"><stop offset="0" stop-color="#ffd04a"/><stop offset=".5" stop-color="#ff9330"/><stop offset="1" stop-color="#f2427a"/></linearGradient></defs><circle cx="120" cy="100" r="76" fill="#fff" fill-opacity=".07" stroke="#fff" stroke-opacity=".35" stroke-width="1.5"/><path class="csx-pop-item k-node" style="--d:.5s" d="M120 100L146.0 55.0A52 52 0 0 1 165.0 74.0Z" fill="url(#kp1)" fill-opacity=".5"/><path class="csx-pop-item k-node" style="--d:.2s" d="M120 100L120.0 48.0A52 52 0 0 1 146.0 55.0Z" fill="url(#kp1)"/><path d="M120.0 43.0L120.0 33.0" stroke="#fff" stroke-opacity="1" stroke-width="3" stroke-linecap="round"/><path d="M150.5 47.2L153.5 42.0" stroke="#fff" stroke-opacity=".5" stroke-width="2" stroke-linecap="round"/><path d="M172.8 69.5L178.0 66.5" stroke="#fff" stroke-opacity=".5" stroke-width="2" stroke-linecap="round"/><path d="M177.0 100.0L187.0 100.0" stroke="#fff" stroke-opacity="1" stroke-width="3" stroke-linecap="round"/><path d="M172.8 130.5L178.0 133.5" stroke="#fff" stroke-opacity=".5" stroke-width="2" stroke-linecap="round"/><path d="M150.5 152.8L153.5 158.0" stroke="#fff" stroke-opacity=".5" stroke-width="2" stroke-linecap="round"/><path d="M120.0 157.0L120.0 167.0" stroke="#fff" stroke-opacity="1" stroke-width="3" stroke-linecap="round"/><path d="M89.5 152.8L86.5 158.0" stroke="#fff" stroke-opacity=".5" stroke-width="2" stroke-linecap="round"/><path d="M67.2 130.5L62.0 133.5" stroke="#fff" stroke-opacity=".5" stroke-width="2" stroke-linecap="round"/><path d="M63.0 100.0L53.0 100.0" stroke="#fff" stroke-opacity="1" stroke-width="3" stroke-linecap="round"/><path d="M67.2 69.5L62.0 66.5" stroke="#fff" stroke-opacity=".5" stroke-width="2" stroke-linecap="round"/><path d="M89.5 47.2L86.5 42.0" stroke="#fff" stroke-opacity=".5" stroke-width="2" stroke-linecap="round"/><path class="csx-draw" style="--d:.1s;--t:.5s" pathLength="1" d="M120 100L120.0 44.0" stroke="#fff" stroke-width="4" stroke-linecap="round"/><path class="csx-draw" style="--d:.6s;--t:.5s" pathLength="1" d="M120 100L165.0 74.0" stroke="#fff" stroke-width="4" stroke-linecap="round"/><circle cx="120" cy="100" r="6" fill="#fff"/></svg></div><h4>Time</h4><p>1&ndash;2 hours per video, taken from time with family.</p></div>
+            <div><div class="k-pain csx-anim"><svg viewBox="0 0 240 200" aria-hidden="true"><defs><linearGradient id="kp2" gradientUnits="userSpaceOnUse" x1="152" y1="0" x2="220" y2="0"><stop offset="0" stop-color="#ffd04a"/><stop offset=".5" stop-color="#ff9330"/><stop offset="1" stop-color="#f2427a"/></linearGradient></defs><defs><clipPath id="kpc"><path d="M30 126A54 54 0 0 1 138 126Z"/></clipPath></defs><path d="M0 126H240" stroke="#fff" stroke-opacity=".3" stroke-width="1.5"/><image href="assets/kurti-anchor-open.jpg?v=2" x="30" y="70" width="108" height="144" clip-path="url(#kpc)"/><path class="csx-draw" style="--d:.1s;--t:.9s" pathLength="1" d="M16 126A68 68 0 0 1 152 126" fill="none" stroke="#fff" stroke-width="4"/><path class="csx-draw" style="--d:1s;--t:.6s" pathLength="1" d="M152 126A34 34 0 0 0 220 126" fill="none" stroke="url(#kp2)" stroke-width="6"/><g class="csx-pop-item k-node" style="--d:0s"><circle cx="16" cy="126" r="8" fill="#ffd04a"/></g><g class="csx-pop-item k-node" style="--d:1.5s"><circle cx="220" cy="126" r="11" fill="#fff"/><path d="M223.500 129.200A5.500 5.500 0 1 1 219 120.600 4.600 4.600 0 0 0 223.500 129.200Z" fill="#6a1140"/></g><text x="84" y="147">Shop</text><text class="csx-pop-item k-node" style="--d:1.2s" x="184" y="114">Editing</text></svg></div><h4>Effort</h4><p>A full day at the shop, then editing once he got home.</p></div>
+            <div><div class="k-pain csx-anim"><svg viewBox="0 0 240 200" aria-hidden="true"><defs><linearGradient id="kp3" gradientUnits="userSpaceOnUse" x1="126" y1="0" x2="196" y2="0"><stop offset="0" stop-color="#ffd04a"/><stop offset=".5" stop-color="#ff9330"/><stop offset="1" stop-color="#f2427a"/></linearGradient></defs><defs><clipPath id="kpd"><rect x="50" y="22" width="140" height="156" rx="6"/></clipPath></defs><image href="assets/kurti-anchor-top.jpg?v=2" x="50" y="10" width="140" height="187" clip-path="url(#kpd)"/><g class="csx-pop-item k-node" style="--d:.2s"><rect x="26" y="112" width="188" height="48" rx="6" fill="#fff"/><text class="c" x="47" y="141">Malmal cotton Aline</text></g><path class="csx-draw" style="--d:.7s;--t:.5s" pathLength="1" d="M159 149q3.500-5 7 0t7 0 7 0 7 0 6 0" fill="none" stroke="#e0353f" stroke-width="2.200" stroke-linecap="round"/><g class="csx-pop-item k-node" style="--d:1.2s"><rect x="142" y="76" width="68" height="28" rx="14" fill="url(#kp3)"/><path d="M169 103l7 7 7-7Z" fill="#fa6a55"/><text x="176" y="95" style="fill:#2a0617">A-line</text></g></svg></div><h4>Errors</h4><p>English isn&rsquo;t his first language, so typos slipped into captions.</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="csx-sub">
+      <p class="csx-label">Business <svg viewBox="0 0 16 16" fill="none" stroke="#7d7d7d" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.25 2.25v10.5c0 .55.45 1 1 1h10.5"/><path d="M4.75 5l2.5 2.5L9 5.75l4.25 4.25"/><path d="M9.75 10h3.5V6.5"/></svg></p>
+      <div class="csx-callout">
+        <div class="csx-point">
+          <h3 class="csx-point-head">Sales come through TikTok, but every video was stuck behind hours of editing</h3>
+          <p class="csx-body">Posting regularly meant editing regularly, and he was the only one doing it.</p>
+          <figure class="k-week csx-anim" role="img" aria-label="Hours of editing a week. A light week is 3 videos at 1 hour each, 3 hours. A busy week is 5 videos at 2 hours each, 10 hours.">
+            <div class="row"><p><b>3 videos</b> a week</p><div class="track"><div class="seg h1 csx-pop-item" style="--d:0.15s"><i style="background-position:0% 0"></i></div><div class="seg h1 csx-pop-item" style="--d:0.27s"><i style="background-position:25% 0"></i></div><div class="seg h1 csx-pop-item" style="--d:0.39s"><i style="background-position:50% 0"></i></div></div><strong>3 hours</strong></div>
+            <div class="row"><p><b>5 videos</b> a week</p><div class="track"><div class="seg h2 csx-pop-item" style="--d:0.60s"><i style="background-position:0% 0"></i></div><div class="seg h2 csx-pop-item" style="--d:0.72s"><i style="background-position:25% 0"></i></div><div class="seg h2 csx-pop-item" style="--d:0.84s"><i style="background-position:50% 0"></i></div><div class="seg h2 csx-pop-item" style="--d:0.96s"><i style="background-position:75% 0"></i></div><div class="seg h2 csx-pop-item" style="--d:1.08s"><i style="background-position:100% 0"></i></div></div><strong>10 hours</strong></div>
+          </figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <p class="csx-statement" id="goal"><span>So my goal became</span> get a kurti from filmed to ready to post in minutes, without losing his style or giving him a new tool to learn</p>
+
+  <section class="csx-section" id="research">
+    <p class="csx-label">Research</p>
+    <div class="csx-text">
+      <h2 class="csx-head">To edit like him, the agent had to learn from him. There were two ways to do that&hellip;</h2>
+    </div>
+    <div class="csx-options">
+      <div class="csx-option">
+        <div class="csx-option-text">
+          <h3 class="csx-option-head">Scan his whole account</h3>
+          <p class="csx-body">Let AI watch everything he&rsquo;s ever posted. Less work for me, but slower, more expensive, and it learns from the weak videos too.</p>
+        </div>
+        <div class="csx-option-media"><div class="k-opt k-opt--grid"><img src="assets/kurti-deck-grid.png" alt="His full TikTok page, with every video he has posted" /></div></div>
+      </div>
+      <p class="csx-or" aria-hidden="true">OR</p>
+      <div class="csx-option csx-option--pick">
+        <div class="csx-option-text">
+          <h3 class="csx-option-head">Handpick his best</h3>
+          <p class="csx-body">Choose 15&ndash;20 strong videos and label them myself. Faster, cheaper, and I control exactly what the agent learns from.</p>
+        </div>
+        <div class="csx-option-media"><div class="k-opt"><img src="assets/kurti-deck-sheet.png" alt="The reference spreadsheet: links to handpicked videos, grouped by which pieces are shown" /></div><span class="csx-pick">Went with this</span></div>
+      </div>
+    </div>
+
+    <div class="csx-block csx-text">
+      <h2 class="csx-head">Picking them by hand also showed me how he really works</h2>
+      <p class="csx-body">Going through his videos one by one, and knowing how he runs the shop, gave me four things to design around.</p>
+    </div>
+    <div class="csx-steps">
+      <ol>
+        <li>
+          <details open>
+            <summary><span class="csx-step-head">His best videos all follow <strong>the same seven steps</strong></span><svg class="csx-step-chev" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg></summary>
+            <div class="csx-step-body"><p class="csx-body">Walk in, show the variety, open the kurti, show the top, the pants, the shawl, then nod to close. He was making the same edit by hand every time, so the job was to <strong>learn one template</strong>, not to invent an edit.</p></div>
+          </details>
+        </li>
+        <li>
+          <details>
+            <summary><span class="csx-step-head">Each <strong>type of outfit</strong> needs its own version</span><svg class="csx-step-chev" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg></summary>
+            <div class="csx-step-body"><p class="csx-body">A full set, a top on its own and a gown don&rsquo;t show the same pieces. One template for all of them would cut the wrong parts, so I <strong>grouped the references by type</strong>.</p></div>
+          </details>
+        </li>
+        <li>
+          <details>
+            <summary><span class="csx-step-head">He already lives in <strong>WhatsApp</strong></span><svg class="csx-step-chev" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg></summary>
+            <div class="csx-step-body"><p class="csx-body">He uses it every day and isn&rsquo;t comfortable with new software. Whatever I built had to <strong>ask nothing new of him</strong>.</p></div>
+          </details>
+        </li>
+        <li>
+          <details>
+            <summary><span class="csx-step-head">A shop this size needs it to cost <strong>close to nothing</strong></span><svg class="csx-step-chev" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg></summary>
+            <div class="csx-step-body"><p class="csx-body">I tested tools and swapped the paid ones out: GPT-4o for Gemini Flash, a database for Google Drive, a cloud server for my own laptop. The first version ran for <strong>about $0 a month</strong>.</p></div>
+          </details>
+        </li>
+      </ol>
+      <div class="csx-steps-media">
+        <div class="csx-step-pic k-pic is-on"><ol class="k-seven"><li class="csx-step-pop" style="--d:0.00s"><i>1</i>Walk in</li><li class="csx-step-pop" style="--d:0.06s"><i>2</i>Show the variety</li><li class="csx-step-pop" style="--d:0.12s"><i>3</i>Open the kurti</li><li class="csx-step-pop" style="--d:0.18s"><i>4</i>Show the top</li><li class="csx-step-pop" style="--d:0.24s"><i>5</i>Show the pants</li><li class="csx-step-pop" style="--d:0.30s"><i>6</i>Show the shawl</li><li class="csx-step-pop" style="--d:0.36s"><i>7</i>Nod to close</li></ol></div>
+        <div class="csx-step-pic k-pic"><div class="k-types"><div class="csx-step-pop" style="--d:0.00s"><p>Full set</p><span><img src="assets/kurti-top.png" alt="" /><img src="assets/kurti-bottom.png" alt="" /><img src="assets/kurti-shawl.png" alt="" /></span></div><div class="csx-step-pop" style="--d:0.10s"><p>Set, no shawl</p><span><img src="assets/kurti-top.png" alt="" /><img src="assets/kurti-bottom.png" alt="" /></span></div><div class="csx-step-pop" style="--d:0.20s"><p>Top only</p><span><img src="assets/kurti-top.png" alt="" /></span></div></div></div>
+        <div class="csx-step-pic k-pic"><div class="k-apps"><span class="csx-step-pop is-wa" style="--d:.05s"><img src="assets/kurti-deck-i-whatsapp.png" alt="" />WhatsApp<small>Every day</small></span><span class="csx-step-pop is-off" style="--d:.2s">Editing software</span><span class="csx-step-pop is-off" style="--d:.28s">A new app</span><span class="csx-step-pop is-off" style="--d:.36s">A dashboard</span></div></div>
+        <div class="csx-step-pic k-pic"><div class="k-swaps"><p class="csx-step-pop" style="--d:0.00s"><s><img src="assets/kurti-deck-i-gpt.png" alt="" />GPT-4o</s><span>&rarr;</span><b><img src="assets/kurti-deck-i-gemini.png" alt="" />Gemini Flash</b></p><p class="csx-step-pop" style="--d:0.10s"><s><img src="assets/kurti-deck-i-database.png" alt="" />Database</s><span>&rarr;</span><b><img src="assets/kurti-deck-i-drive.png" alt="" />Google Drive</b></p><p class="csx-step-pop" style="--d:0.20s"><s>Cloud server</s><span>&rarr;</span><b>My laptop</b></p><p class="k-zero csx-step-pop" style="--d:.4s">~$0<small>a month</small></p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="csx-rule" />
+
+  <section class="csx-section" id="decisions">
+    <p class="csx-label">Decisions</p>
+    <div class="csx-text">
+      <h2 class="csx-head">What I learned shaped 3 decisions: how it edits, what it&rsquo;s allowed to decide, and where he uses it</h2>
+    </div>
+
+    <div class="csx-decision">
+      <p class="csx-label">Decision #1</p>
+      <div class="csx-callout">
+        <div class="csx-point">
+          <h3 class="csx-point-head">Teach it what to look for, not when to cut</h3>
+          <div class="csx-body">
+            <p>My first version copied the timing of his reference videos. It kept missing, because he never films at the same pace twice. So I switched to visual anchor points: the moments that show up in every video, whenever they happen. Each type of outfit has its own set. A second check then compares the cut to the template and tries again up to three times before asking him to review it.</p>
+            <p class="csx-reason">Reason behind the decision:</p>
+            <ul>
+              <li><b>Creator:</b> It had to look like his own edit, or he&rsquo;d end up redoing it himself.</li>
+              <li><b>Business:</b> One template works on every new video, so each kurti doesn&rsquo;t need its own setup.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <figure class="csx-decision-media csx-figure k-panel">
+        <div class="k-tracks"><div class="k-track"><p>Cut by timestamp <span>lands in the wrong place</span></p><div class="k-bar"><i style="left:3%;width:10%;background-size:1000% 100%;background-position:3.3% 0"></i><i style="left:22%;width:15%;background-size:667% 100%;background-position:25.9% 0"></i><i style="left:45%;width:12%;background-size:833% 100%;background-position:51.1% 0"></i><i style="left:64%;width:13%;background-size:769% 100%;background-position:73.6% 0"></i><i style="left:86%;width:10%;background-size:1000% 100%;background-position:95.6% 0"></i><u class="off" style="left:9%"></u><u class="off" style="left:18%"></u><u class="off" style="left:41%"></u><u class="off" style="left:60%"></u><u class="off" style="left:79%"></u></div></div><div class="k-track"><p>Cut by anchor point <span>follows what he shows</span></p><div class="k-bar"><i style="left:3%;width:10%;background-size:1000% 100%;background-position:3.3% 0"></i><i style="left:22%;width:15%;background-size:667% 100%;background-position:25.9% 0"></i><i style="left:45%;width:12%;background-size:833% 100%;background-position:51.1% 0"></i><i style="left:64%;width:13%;background-size:769% 100%;background-position:73.6% 0"></i><i style="left:86%;width:10%;background-size:1000% 100%;background-position:95.6% 0"></i><u class="ok" style="left:3%"></u><u class="ok" style="left:22%"></u><u class="ok" style="left:45%"></u><u class="ok" style="left:64%"></u><u class="ok" style="left:86%"></u></div></div></div>
+      </figure>
+      <figure class="csx-decision-media csx-figure csx-demo">
+        <figcaption class="csx-demo-label">What it looks for in a full set, whenever it happens</figcaption>
+        <div class="k-panel k-find csx-anim" role="img" aria-label="One reference video with the five anchor points marked: head nod at 1 second, top at 5, bottom at 8, shawl at 15 and the closing head nod at 18">
+          <div class="k-cards"><div class="csx-pop-item" style="--d:0.00s"><span class="k-look"><img src="assets/kurti-anchor-open.jpg?v=2" alt="" /><i style="left:38%;top:1%;width:28%;height:28%"></i></span><b>Head nod</b></div><div class="csx-pop-item" style="--d:0.15s"><span class="k-look"><img src="assets/kurti-anchor-top.jpg?v=2" alt="" /><i style="left:14%;top:6%;width:74%;height:82%"></i></span><b>Top</b></div><div class="csx-pop-item" style="--d:0.30s"><span class="k-look"><img src="assets/kurti-anchor-bottom.jpg?v=2" alt="" /><i style="left:40%;top:10%;width:56%;height:76%"></i></span><b>Bottom</b></div><div class="csx-pop-item" style="--d:0.45s"><span class="k-look"><img src="assets/kurti-anchor-shawl.jpg?v=2" alt="" /><i style="left:8%;top:4%;width:84%;height:90%"></i></span><b>Shawl</b></div><div class="csx-pop-item" style="--d:0.60s"><span class="k-look"><img src="assets/kurti-anchor-close.jpg?v=2" alt="" /><i style="left:36%;top:4%;width:30%;height:26%"></i></span><b>Head nod</b></div></div>
+          <svg class="k-links" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path class="csx-draw" style="--d:0.8s" pathLength="1" d="M10 0C10 55 8.0 45 8.0 100" vector-effect="non-scaling-stroke"/><path class="csx-draw" style="--d:0.9s" pathLength="1" d="M30 0C30 55 29.4 45 29.4 100" vector-effect="non-scaling-stroke"/><path class="csx-draw" style="--d:1.0s" pathLength="1" d="M50 0C50 55 45.4 45 45.4 100" vector-effect="non-scaling-stroke"/><path class="csx-draw" style="--d:1.1s" pathLength="1" d="M70 0C70 55 82.8 45 82.8 100" vector-effect="non-scaling-stroke"/><path class="csx-draw" style="--d:1.2s" pathLength="1" d="M90 0C90 55 97.2 45 97.2 100" vector-effect="non-scaling-stroke"/></svg>
+          <div class="k-time"><u style="left:8.0%"><em>0:01</em></u><u style="left:29.4%"><em>0:05</em></u><u style="left:45.4%"><em>0:08</em></u><u style="left:82.8%"><em>0:15</em></u><u style="left:97.2%"><em>0:18</em></u></div>
+        </div>
+      </figure>
+      <figure class="csx-decision-media csx-figure csx-demo">
+        <figcaption class="csx-demo-label">It took 12 versions of the same video to get there</figcaption>
+        <div class="k-panel k-vers"><div class="k-ver "><p><b>Version 1</b>0:35</p><div><div class="k-cells"><i class="mark " style="background-image:url(assets/kurti-edit-v1.jpg?v=2);background-position:0.0% 0"></i><i class="mark skip" style="background-image:url(assets/kurti-edit-v1.jpg?v=2);background-position:12.5% 0"></i><i class="mark skip" style="background-image:url(assets/kurti-edit-v1.jpg?v=2);background-position:25.0% 0"></i><i class="mark " style="background-image:url(assets/kurti-edit-v1.jpg?v=2);background-position:37.5% 0"></i><i class="" style="background-image:url(assets/kurti-edit-v1.jpg?v=2);background-position:50.0% 0"></i><i class="" style="background-image:url(assets/kurti-edit-v1.jpg?v=2);background-position:62.5% 0"></i><i class="skip" style="background-image:url(assets/kurti-edit-v1.jpg?v=2);background-position:75.0% 0"></i><i class="" style="background-image:url(assets/kurti-edit-v1.jpg?v=2);background-position:87.5% 0"></i><i class="" style="background-image:url(assets/kurti-edit-v1.jpg?v=2);background-position:100.0% 0"></i></div><p>13 seconds go by before he shows a kurti</p></div></div><div class="k-ver end"><p><b>Version 3</b>0:54</p><div><div class="k-cells"><i class="" style="background-image:url(assets/kurti-edit-v3.jpg?v=2);background-position:0.0% 0"></i><i class="skip" style="background-image:url(assets/kurti-edit-v3.jpg?v=2);background-position:12.5% 0"></i><i class="" style="background-image:url(assets/kurti-edit-v3.jpg?v=2);background-position:25.0% 0"></i><i class="skip" style="background-image:url(assets/kurti-edit-v3.jpg?v=2);background-position:37.5% 0"></i><i class="" style="background-image:url(assets/kurti-edit-v3.jpg?v=2);background-position:50.0% 0"></i><i class="" style="background-image:url(assets/kurti-edit-v3.jpg?v=2);background-position:62.5% 0"></i><i class="skip" style="background-image:url(assets/kurti-edit-v3.jpg?v=2);background-position:75.0% 0"></i><i class="" style="background-image:url(assets/kurti-edit-v3.jpg?v=2);background-position:87.5% 0"></i><i class="mark " style="background-image:url(assets/kurti-edit-v3.jpg?v=2);background-position:100.0% 0"></i></div><p>Too long, and it stops on a close-up with no closing nod</p></div></div><div class="k-ver good"><p><b>Version 12</b>0:36</p><div><div class="k-cells"><i class="mark " style="background-image:url(assets/kurti-edit-v12.jpg?v=2);background-position:0.0% 0"></i><i class="mark skip" style="background-image:url(assets/kurti-edit-v12.jpg?v=2);background-position:12.5% 0"></i><i class="mark " style="background-image:url(assets/kurti-edit-v12.jpg?v=2);background-position:25.0% 0"></i><i class="mark skip" style="background-image:url(assets/kurti-edit-v12.jpg?v=2);background-position:37.5% 0"></i><i class="mark " style="background-image:url(assets/kurti-edit-v12.jpg?v=2);background-position:50.0% 0"></i><i class="mark skip" style="background-image:url(assets/kurti-edit-v12.jpg?v=2);background-position:62.5% 0"></i><i class="mark " style="background-image:url(assets/kurti-edit-v12.jpg?v=2);background-position:75.0% 0"></i><i class="mark " style="background-image:url(assets/kurti-edit-v12.jpg?v=2);background-position:87.5% 0"></i><i class="mark " style="background-image:url(assets/kurti-edit-v12.jpg?v=2);background-position:100.0% 0"></i></div><p>Opens on him, shows every color top to bottom, closes on him</p></div></div></div>
+      </figure>
+    </div>
+
+    <div class="csx-decision">
+      <p class="csx-label">Decision #2</p>
+      <div class="csx-callout">
+        <div class="csx-point">
+          <h3 class="csx-point-head">Automate the pattern, and leave the choices to him</h3>
+          <div class="csx-body">
+            <p>AI could have touched every step. I sorted each one by a simple question: is this a pattern he repeats, or a choice he makes?</p>
+            <p class="csx-reason">Reason behind the decision:</p>
+            <ul>
+              <li><b>Creator:</b> It&rsquo;s his face and his shop. He keeps the parts that make a video his.</li>
+              <li><b>Business:</b> Fixed rules get the shop&rsquo;s name and address right every time, and cost nothing to run.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="csx-decision-media csx-customs">
+        <div class="csx-custom">
+          <div class="csx-custom-art k-art k-art--cut" aria-hidden="true"><div class="k-strip"><i class="on" style="--n:9;--i:0"></i><i class="" style="--n:9;--i:1"></i><i class="on" style="--n:9;--i:2"></i><i class="" style="--n:9;--i:3"></i><i class="" style="--n:9;--i:4"></i><i class="on" style="--n:9;--i:5"></i><i class="" style="--n:9;--i:6"></i><i class="on" style="--n:9;--i:7"></i><i class="" style="--n:9;--i:8"></i></div></div>
+          <div class="csx-custom-head"><h4>Cutting</h4><p class="csx-custom-tag is-yes">AI does it</p></div>
+          <p class="csx-custom-why">The same steps in the same order every time. This is where the hours were going.</p>
+        </div>
+        <div class="csx-custom">
+          <div class="csx-custom-art k-art k-art--cap" aria-hidden="true"><p><mark>&ldquo;Cotton Kurti&rdquo;</mark> available at Salwar Kurta House</p><p class="t">#salwarkurtahouse #fyp #cottonkurti #kurti <mark>#desifashion</mark></p></div>
+          <div class="csx-custom-head"><h4>Captions</h4><p class="csx-custom-tag is-part">Shared</p></div>
+          <p class="csx-custom-why">The wording is a fixed template filled in with the kurti&rsquo;s name. AI only helps with the last of the five hashtags.</p>
+        </div>
+        <div class="csx-custom">
+          <div class="csx-custom-art k-art k-art--mus" aria-hidden="true"><svg viewBox="0 0 300 80" stroke="#000" stroke-width="5" stroke-linecap="round"><path d="M12 34v12"/><path d="M26 26v28"/><path d="M40 18v44"/><path d="M54 28v24"/><path d="M68 10v60"/><path d="M82 22v36"/><path d="M96 32v16"/><path d="M110 16v48"/><path d="M124 6v68"/><path d="M138 20v40"/><path d="M152 30v20"/><path d="M166 14v52"/><path d="M180 24v32"/><path d="M194 10v60"/><path d="M208 28v24"/><path d="M222 20v40"/><path d="M236 12v56"/><path d="M250 30v20"/><path d="M264 24v32"/><path d="M278 16v48"/><path d="M292 32v16"/></svg></div>
+          <div class="csx-custom-head"><h4>Music</h4><p class="csx-custom-tag k-his">Stays his</p></div>
+          <p class="csx-custom-why">The song is a creative choice, so the agent leaves it alone. He adds it in TikTok before posting.</p>
+        </div>
+        <div class="csx-custom">
+          <div class="csx-custom-art k-art k-art--post" aria-hidden="true"><span>Post</span></div>
+          <div class="csx-custom-head"><h4>Posting</h4><p class="csx-custom-tag k-his">Stays his</p></div>
+          <p class="csx-custom-why">The agent never posts for him. He gets the last look before his customers do.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="csx-decision">
+      <p class="csx-label">Decision #3</p>
+      <div class="csx-callout">
+        <div class="csx-point">
+          <h3 class="csx-point-head">Put the whole thing in WhatsApp instead of a form</h3>
+          <div class="csx-body">
+            <p>The first version used a Tally form and Google Drive. It was the quickest way to test the agent, and the agent worked. Then I put it in front of him, and he wouldn&rsquo;t have used it on his own: too many steps, in apps he doesn&rsquo;t use. Every trip through Drive also made the video look worse. So I moved everything into the chat he already has open.</p>
+            <p class="csx-reason">Reason behind the decision:</p>
+            <ul>
+              <li><b>Creator:</b> Nothing to learn. Sending a video on WhatsApp is something he does every day.</li>
+              <li><b>Business:</b> A tool he won&rsquo;t open saves no time at all. Fewer steps means it actually gets used.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <figure class="csx-decision-media csx-figure csx-demo k-route">
+        <div class="k-panel csx-anim" role="img" aria-label="Before: seven steps across three apps. Upload footage to Drive, fill out the Tally form, check email, wait for the edit, copy the caption from Gmail, go back to Drive, download the video."><p><b>Before</b> 7 steps across 3 apps</p><div class="wide"><svg class="csx-anim-svg" viewBox="0 -18 765 318" aria-hidden="true"><rect x="28" y="28" width="32" height="32" rx="7" fill="#fff"/><image href="assets/kurti-deck-i-drive.png" x="34" y="34" width="20" height="20"/><text class="a" x="70" y="49" fill="#000">Drive</text><path d="M178 44H706" stroke="#cfcfcf" stroke-width="1.5" stroke-dasharray="2 6" stroke-linecap="round"/><rect x="28" y="124" width="32" height="32" rx="7" fill="#fff"/><image href="assets/kurti-deck-i-tally.png" x="34" y="130" width="20" height="20"/><text class="a" x="70" y="145" fill="#000">Tally</text><path d="M178 140H706" stroke="#cfcfcf" stroke-width="1.5" stroke-dasharray="2 6" stroke-linecap="round"/><rect x="28" y="220" width="32" height="32" rx="7" fill="#fff"/><g fill="none" stroke="#d9483b" stroke-width="1.8" stroke-linejoin="round"><rect x="35" y="229" width="18" height="13.5" rx="2"/><path d="M35 230.5l9 7 9-7"/></g><text class="a" x="70" y="241" fill="#000">Gmail</text><path d="M178 236H706" stroke="#cfcfcf" stroke-width="1.5" stroke-dasharray="2 6" stroke-linecap="round"/><path class="csx-draw" style="--d:.5s;--t:1.5s" pathLength="1" d="M178 44C222.0 44 222.0 140 266 140C310.0 140 310.0 236 354 236C398.0 236 398.0 236 442 236C486.0 236 486.0 236 530 236C574.0 236 574.0 44 618 44C662.0 44 662.0 44 706 44" fill="none" stroke="#2b2b2b" stroke-width="2.5"/><g class="csx-pop-item k-node" style="--d:0.50s"><circle cx="178" cy="44" r="14" fill="#2b2b2b"/><text class="n" x="178" y="49" fill="#fff">1</text><text class="l" x="178" y="6" fill="#222">Upload</text><text class="l" x="178" y="22" fill="#222">footage</text></g><g class="csx-pop-item k-node" style="--d:0.72s"><circle cx="266" cy="140" r="14" fill="#2b2b2b"/><text class="n" x="266" y="145" fill="#fff">2</text><text class="l" x="266" y="173" fill="#222">Fill out</text><text class="l" x="266" y="189" fill="#222">the form</text></g><g class="csx-pop-item k-node" style="--d:0.94s"><circle cx="354" cy="236" r="14" fill="#2b2b2b"/><text class="n" x="354" y="241" fill="#fff">3</text><text class="l" x="354" y="269" fill="#222">Check</text><text class="l" x="354" y="285" fill="#222">email</text></g><g class="csx-pop-item k-node" style="--d:1.16s"><circle cx="442" cy="236" r="14" fill="#2b2b2b"/><text class="n" x="442" y="241" fill="#fff">4</text><text class="l" x="442" y="269" fill="#222">Wait for</text><text class="l" x="442" y="285" fill="#222">the edit</text></g><g class="csx-pop-item k-node" style="--d:1.38s"><circle cx="530" cy="236" r="14" fill="#2b2b2b"/><text class="n" x="530" y="241" fill="#fff">5</text><text class="l" x="530" y="269" fill="#222">Copy the</text><text class="l" x="530" y="285" fill="#222">caption</text></g><g class="csx-pop-item k-node" style="--d:1.60s"><circle cx="618" cy="44" r="14" fill="#2b2b2b"/><text class="n" x="618" y="49" fill="#fff">6</text><text class="l" x="618" y="6" fill="#222">Go back</text><text class="l" x="618" y="22" fill="#222">to Drive</text></g><g class="csx-pop-item k-node" style="--d:1.82s"><circle cx="706" cy="44" r="14" fill="#2b2b2b"/><text class="n" x="706" y="49" fill="#fff">7</text><text class="l" x="706" y="6" fill="#222">Download</text><text class="l" x="706" y="22" fill="#222">the video</text></g></svg></div><div class="narrow"><svg class="csx-anim-svg" viewBox="0 0 300 500" aria-hidden="true"><rect x="34" y="10" width="32" height="32" rx="7" fill="#fff"/><image href="assets/kurti-deck-i-drive.png" x="40" y="16" width="20" height="20"/><text class="a m" x="50" y="60" fill="#000">Drive</text><path d="M50 78V464" stroke="#cfcfcf" stroke-width="1.5" stroke-dasharray="2 6" stroke-linecap="round"/><rect x="134" y="10" width="32" height="32" rx="7" fill="#fff"/><image href="assets/kurti-deck-i-tally.png" x="140" y="16" width="20" height="20"/><text class="a m" x="150" y="60" fill="#000">Tally</text><path d="M150 78V464" stroke="#cfcfcf" stroke-width="1.5" stroke-dasharray="2 6" stroke-linecap="round"/><rect x="234" y="10" width="32" height="32" rx="7" fill="#fff"/><g fill="none" stroke="#d9483b" stroke-width="1.8" stroke-linejoin="round"><rect x="241" y="19" width="18" height="13.5" rx="2"/><path d="M241 20.5l9 7 9-7"/></g><text class="a m" x="250" y="60" fill="#000">Gmail</text><path d="M250 78V464" stroke="#cfcfcf" stroke-width="1.5" stroke-dasharray="2 6" stroke-linecap="round"/><path class="csx-draw" style="--d:.5s;--t:1.5s" pathLength="1" d="M50 92C50 123.0 150 123.0 150 154C150 185.0 250 185.0 250 216C250 247.0 250 247.0 250 278C250 309.0 250 309.0 250 340C250 371.0 50 371.0 50 402C50 433.0 50 433.0 50 464" fill="none" stroke="#2b2b2b" stroke-width="2.5"/><g class="csx-pop-item k-node" style="--d:0.50s"><circle cx="50" cy="92" r="14" fill="#2b2b2b"/><text class="n" x="50" y="97" fill="#fff">1</text><text class="l s" x="72" y="97" fill="#222">Upload footage</text></g><g class="csx-pop-item k-node" style="--d:0.72s"><circle cx="150" cy="154" r="14" fill="#2b2b2b"/><text class="n" x="150" y="159" fill="#fff">2</text><text class="l s" x="172" y="159" fill="#222">Fill out the form</text></g><g class="csx-pop-item k-node" style="--d:0.94s"><circle cx="250" cy="216" r="14" fill="#2b2b2b"/><text class="n" x="250" y="221" fill="#fff">3</text><text class="l e" x="228" y="221" fill="#222">Check email</text></g><g class="csx-pop-item k-node" style="--d:1.16s"><circle cx="250" cy="278" r="14" fill="#2b2b2b"/><text class="n" x="250" y="283" fill="#fff">4</text><text class="l e" x="228" y="283" fill="#222">Wait for the edit</text></g><g class="csx-pop-item k-node" style="--d:1.38s"><circle cx="250" cy="340" r="14" fill="#2b2b2b"/><text class="n" x="250" y="345" fill="#fff">5</text><text class="l e" x="228" y="345" fill="#222">Copy the caption</text></g><g class="csx-pop-item k-node" style="--d:1.60s"><circle cx="50" cy="402" r="14" fill="#2b2b2b"/><text class="n" x="50" y="407" fill="#fff">6</text><text class="l s" x="72" y="407" fill="#222">Go back to Drive</text></g><g class="csx-pop-item k-node" style="--d:1.82s"><circle cx="50" cy="464" r="14" fill="#2b2b2b"/><text class="n" x="50" y="469" fill="#fff">7</text><text class="l s" x="72" y="469" fill="#222">Download the video</text></g></svg></div></div>
+        <div class="k-panel is-new csx-anim" role="img" aria-label="After: three steps in one WhatsApp chat. Send the video, send the name, get the edited video back."><p><b>After</b> 3 steps in one chat</p><div class="wide"><svg class="csx-anim-svg" viewBox="0 0 765 112" aria-hidden="true"><defs><linearGradient id="kr1" gradientUnits="userSpaceOnUse" x1="178" y1="0" x2="354" y2="0"><stop offset="0" stop-color="#ffd04a"/><stop offset=".5" stop-color="#ff9330"/><stop offset="1" stop-color="#f2427a"/></linearGradient></defs><rect x="28" y="28" width="32" height="32" rx="7" fill="#fff"/><image href="assets/kurti-deck-i-whatsapp.png" x="34" y="34" width="20" height="20"/><text class="a" x="70" y="49" fill="#fff">WhatsApp</text><path class="csx-draw" style="--d:.5s;--t:.7s" pathLength="1" d="M178 44H354" fill="none" stroke="url(#kr1)" stroke-width="3"/><g class="csx-pop-item k-node" style="--d:0.50s"><circle cx="178" cy="44" r="14" fill="#ffd04a"/><text class="n" x="178" y="49" fill="#2a0617">1</text><text class="l" x="178" y="77" fill="#fff">Send</text><text class="l" x="178" y="93" fill="#fff">the video</text></g><g class="csx-pop-item k-node" style="--d:0.72s"><circle cx="266" cy="44" r="14" fill="#ff9330"/><text class="n" x="266" y="49" fill="#2a0617">2</text><text class="l" x="266" y="77" fill="#fff">Send the</text><text class="l" x="266" y="93" fill="#fff">name</text></g><g class="csx-pop-item k-node" style="--d:0.94s"><circle cx="354" cy="44" r="14" fill="#f2427a"/><text class="n" x="354" y="49" fill="#2a0617">3</text><text class="l" x="354" y="77" fill="#fff">Get it back</text><text class="l" x="354" y="93" fill="#fff">edited</text></g></svg></div><div class="narrow"><svg class="csx-anim-svg" viewBox="0 0 300 240" aria-hidden="true"><defs><linearGradient id="kr2" gradientUnits="userSpaceOnUse" x1="0" y1="92" x2="0" y2="216"><stop offset="0" stop-color="#ffd04a"/><stop offset=".5" stop-color="#ff9330"/><stop offset="1" stop-color="#f2427a"/></linearGradient></defs><rect x="34" y="10" width="32" height="32" rx="7" fill="#fff"/><image href="assets/kurti-deck-i-whatsapp.png" x="40" y="16" width="20" height="20"/><text class="a" x="76" y="31" fill="#fff">WhatsApp</text><path class="csx-draw" style="--d:.5s;--t:.7s" pathLength="1" d="M50 92V216" fill="none" stroke="url(#kr2)" stroke-width="3"/><g class="csx-pop-item k-node" style="--d:0.50s"><circle cx="50" cy="92" r="14" fill="#ffd04a"/><text class="n" x="50" y="97" fill="#2a0617">1</text><text class="l s" x="72" y="97" fill="#fff">Send the video</text></g><g class="csx-pop-item k-node" style="--d:0.72s"><circle cx="50" cy="154" r="14" fill="#ff9330"/><text class="n" x="50" y="159" fill="#2a0617">2</text><text class="l s" x="72" y="159" fill="#fff">Send the name</text></g><g class="csx-pop-item k-node" style="--d:0.94s"><circle cx="50" cy="216" r="14" fill="#f2427a"/><text class="n" x="50" y="221" fill="#2a0617">3</text><text class="l s" x="72" y="221" fill="#fff">Get it back edited</text></g></svg></div></div>
+      </figure>
+    </div>
+
+  </section>
+
+  <hr class="csx-rule" />
+
+  <section class="csx-section" id="final-design">
+    <p class="csx-label">Final design</p>
+    <div class="csx-text">
+      <h2 class="csx-head">Here is the final experience: there&rsquo;s no new interface, just a chat</h2>
+      <p class="csx-body">He sends a video and a name. The editing happens in the background, and the video comes back ready for music and a last look.</p>
+    </div>
+    <div class="csx-final">
+      <div class="k-panel k-stage" id="kStage" role="img" aria-label="A phone. In WhatsApp he sends a 1:36 raw video and the name Cotton Kurti. The agent sends out signals and clips appear behind the phone while it edits in the background. Then the chat shows the finished video and a caption ready to paste.">
+        <div class="k-back"></div>
+        <div class="k-device"><div class="k-screen">
+          <div class="k-chat">
+            <div class="k-chat-bar"><i>K</i><span>Kurti Agent<small>editing&hellip;</small></span></div>
+            <div class="k-chat-view"><div class="k-chat-body">
+              <div class="m me v"><img src="assets/kurti-cs-raw.jpg" alt="" /><span>1:36</span></div>
+              <p class="m">Got the video! Now send me the kurti name(s).</p>
+              <p class="m me">Cotton Kurti</p>
+              <p class="m">Will get to editing &mdash; will send you a notification once I am done!</p>
+              <p class="gap">about 7 minutes later</p>
+              <div class="m v"><img src="assets/kurti-cs-still-2.jpg" alt="" /><span>0:37</span></div>
+              <p class="m">&ldquo;Cotton Kurti&rdquo; available at Salwar Kurta House<br />&#128205; Sayami bhawan underground, Ranjana Galli, Newroad<br /><br /><em>#salwarkurtahouse #fyp #cottonkurti #kurti #desifashion</em></p>
+            </div></div>
+          </div>
+          <div class="k-island"></div>
+        </div></div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="csx-rule" />
+
+  <section class="csx-section csx-outcome" id="impact">
+    <p class="csx-label">Outcome &amp; impact</p>
+    <h2 class="csx-head">Editing went from a whole evening to a message</h2>
+    <div class="csx-stat"><div class="csx-stat-num"><svg class="csx-stat-arrow" viewBox="0 0 24 30" fill="none" stroke="url(#kArrow)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><defs><linearGradient id="kArrow" gradientUnits="userSpaceOnUse" x1="4" y1="2" x2="18" y2="28"><stop offset="0" stop-color="#ffd04a"/><stop offset=".45" stop-color="#ff9330"/><stop offset="1" stop-color="#f2427a"/></linearGradient></defs><path d="M12 2v25M2.5 17.5 12 27l9.5-9.5"/></svg><span>~<span class="csx-count" data-to="7">7</span> min</span></div><p>From raw footage to a finished edit, ready for music and posting</p></div>
+    <div class="csx-plot">
+    <svg viewBox="0 0 765 250" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="csxPlotFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff9330" stop-opacity=".24"/><stop offset="1" stop-color="#f2427a" stop-opacity="0"/></linearGradient><linearGradient id="kLine" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="765" y2="0"><stop offset="0" stop-color="#ffd04a"/><stop offset=".45" stop-color="#ff9330"/><stop offset="1" stop-color="#f2427a"/></linearGradient></defs><path class="csx-plot-area" d="M0 50H230C350 50 380 228 500 228H765V250H0Z" fill="url(#csxPlotFill)"/><path class="csx-plot-line" pathLength="1" d="M0 50H230C350 50 380 228 500 228H765" fill="none" stroke="url(#kLine)" stroke-width="3" vector-effect="non-scaling-stroke"/></svg><i style="left:15%;top:20%"></i><span style="left:15%;top:20%">1&ndash;2 hours</span><i style="left:82%;top:91.2%"></i><span style="left:82%;top:91.2%">~7 min</span></div>
+    <div class="csx-results">
+      <div><h3>Time</h3><div><p class="csx-result">About 7 minutes a video</p><p>Before: 1&ndash;2 hours of editing after closing the shop</p></div></div>
+      <div><h3>Captions</h3><div><p class="csx-result">~95% fewer errors</p><p>Before: typed by hand in his second language</p></div></div>
+      <div><h3>Style</h3><div><p class="csx-result">Looks like he edited it</p><p>Before: only he could make a video look like his</p>
+      <figure class="csx-quote">
+        <blockquote>&ldquo;AI made it just like mine.&rdquo;</blockquote>
+        <figcaption>My dad, owner of Salwar Kurta House</figcaption>
+      </figure></div></div></div>
+  </section>
+
+  <section class="csx-section" id="reflection">
+    <p class="csx-label">Reflection</p>
+    <div class="csx-reflect">
+      <div class="csx-reflect-item is-open">
+        <h3><button type="button" id="reflect-b0" aria-expanded="true" aria-controls="reflect-p0"><span><small>Looking back</small>Test where he&rsquo;ll use it, not just whether it works</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg></button></h3>
+        <div class="csx-reflect-body" id="reflect-p0" role="region" aria-labelledby="reflect-b0"><div><div class="csx-reflect-in"><p>I spent the first version proving the agent could edit, and only found out the form was the problem once he tried it. If I did it again, I&rsquo;d test the WhatsApp flow with him first, even with me doing the edits by hand behind it.</p></div></div></div>
+      </div>
+      <div class="csx-reflect-item">
+        <h3><button type="button" id="reflect-b1" aria-expanded="false" aria-controls="reflect-p1"><span><small>Looking back</small>The #1 thing when building with AI is clarity</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg></button></h3>
+        <div class="csx-reflect-body" id="reflect-p1" role="region" aria-labelledby="reflect-b1"><div><div class="csx-reflect-in"><p>&ldquo;Make a good video&rdquo; got me nowhere. Examples, anchor points and clear rules did. Most of the work was understanding his process well enough to explain it.</p></div></div></div>
+      </div>
+      <div class="csx-reflect-item">
+        <h3><button type="button" id="reflect-b2" aria-expanded="false" aria-controls="reflect-p2"><span><small>Looking ahead</small>Next steps for growth</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg></button></h3>
+        <div class="csx-reflect-body" id="reflect-p2" role="region" aria-labelledby="reflect-b2"><div><div class="csx-reflect-in"><p>Two things come first: keeping the quality of the video through every step, and moving the agent off my laptop, since it only runs while the laptop is on. After that, other creators could bring their own reference videos and get an agent that edits like them.</p><p class="csx-reflect-ask">Saving time is only half of it. To see if it helps the shop grow, I&rsquo;d look at:</p><dl class="csx-reflect-list"><div><dt>Posting</dt><dd>Does he post more each week now that editing is quick?</dd></div><div><dt>Reach</dt><dd>Do the agent&rsquo;s videos get the same views as the ones he edits?</dd></div><div><dt>Customers</dt><dd>How many WhatsApp messages and shop visits come from a video</dd></div><div><dt>Trust</dt><dd>How often he posts a video without changing it</dd></div></dl></div></div></div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="cs-footer">
+    <p class="cs-footer-label">Thanks for reading</p>
+    <a href="case-study-widget-builder.html" class="cs-footer-title">Go to Next Project: Widget Builder &rarr;</a>
+  </footer>
+
+  <div class="cs-contact" id="contact">
+    <p class="cs-footer-label">Get in touch</p>
+    <p class="cs-contact-text">Have a similar project, or want to work together?</p>
+    <a class="cs-contact-button" href="mailto:riyashresthanepal@gmail.com?subject=Hello%20from%20your%20portfolio">
+      <span>Let&rsquo;s talk</span>
+      <svg viewBox="0 0 14 14" width="13" height="13" aria-hidden="true"><path d="M3 11L11 3M11 3H4.5M11 3V9.5" /></svg>
+    </a>
+  </div>
+
+  </main>
+
+  <script>
+    // The first time the prototype scrolls well into view, a hand taps the
+    // widget's "Day" dropdown to show it can be clicked, then fades away.
+    // Skipped if the reader has already reached into the prototype.
+    (function () {
+      var fig = document.querySelector('.cs-prototype');
+      var frame = fig && fig.querySelector('iframe');
+      if (!frame || typeof IntersectionObserver === 'undefined') return;
+      var used = false;
+      frame.addEventListener('mouseenter', function () { used = true; });
+      frame.addEventListener('focus', function () { used = true; });
+      var hint = document.createElement('span');
+      hint.className = 'cs-tap-hint';
+      hint.setAttribute('aria-hidden', 'true');
+      hint.innerHTML = '<svg viewBox="0 0 24 24" width="40" height="40"><path d="M18 11V9a2 2 0 0 0-4 0v1V8a2 2 0 0 0-4 0v1.5V4a2 2 0 0 0-4 0v10l-1.6-1.6a2 2 0 0 0-2.83 2.83l3.6 3.6C6.66 20.3 8.4 22 12 22h2a8 8 0 0 0 8-8v-3a2 2 0 0 0-4 0z" style="fill: #FFFFFF; stroke: #1F2937; stroke-width: 1.5; stroke-linejoin: round"></path><path d="M10 9.5V13M14 10v3M18 11v2" style="fill: none; stroke: #1F2937; stroke-width: 1.5; stroke-linecap: round"></path></svg>';
+      fig.appendChild(hint);
+      function place() {
+        // Over the dropdown inside the frame; the frame's middle if it can't be found.
+        var x = frame.offsetWidth * 0.3, y = frame.offsetHeight * 0.45;
+        try {
+          var t = frame.contentDocument.querySelector('[data-act="toggleRange"]');
+          if (t) {
+            var r = t.getBoundingClientRect();
+            x = r.left + r.width / 2;
+            y = r.top + r.height / 2;
+          }
+        } catch (e) {}
+        hint.style.left = (frame.offsetLeft + x) + 'px';
+        hint.style.top = (frame.offsetTop + y) + 'px';
+      }
+      var io = new IntersectionObserver(function (entries) {
+        if (!entries[0].isIntersecting) return;
+        io.disconnect();
+        if (used) return;
+        setTimeout(function () {
+          if (used) return;
+          place();
+          hint.classList.add('is-on');
+          hint.addEventListener('animationend', function (e) {
+            if (e.animationName === 'tap-hint-fade') hint.remove();
+          });
+        }, 500);
+      }, { threshold: 0.6 });
+      io.observe(frame);
+    })();
+
+    // Highlights the contents link for the last section whose top has
+    // passed 40% of the way down the window.
+    (function () {
+      var links = Array.prototype.slice.call(document.querySelectorAll('.cs-toc-link'));
+      var pairs = links.map(function (link) { return [link, document.getElementById(link.dataset.target)]; })
+        .filter(function (p) { return p[1]; });
+      if (!pairs.length) return;
+      function update() {
+        var line = innerHeight * 0.4, current = pairs[0][0];
+        pairs.forEach(function (p) { if (p[1].getBoundingClientRect().top <= line) current = p[0]; });
+        links.forEach(function (link) { link.classList.toggle('active', link === current); });
+      }
+      addEventListener('scroll', update, { passive: true });
+      addEventListener('resize', update);
+      update();
+    })();
+  </script>
+
+<div class="cs-bottom-blur" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+
+<script src="transition.js?v=84"></script>
+<script src="smear.js?v=55" data-smear=".nav-link" defer></script>
+<!-- Visitor stats (GoatCounter, no cookies): riya-portfolio.goatcounter.com -->
+<script data-goatcounter="https://riya-portfolio.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script>
+  /* Research sources: one open at a time, sliding open and shut. */
+  (function () {
+    var items = [].slice.call(document.querySelectorAll('.csx-steps details'));
+  // The picture beside the list follows the open item (the first one
+  // when they're all closed).
+  var pics = [].slice.call(document.querySelectorAll('.csx-steps-media .csx-step-pic'));
+  function showPic() {
+    var on = 0;
+    items.forEach(function (o, i) { if (o.classList.contains('is-open')) on = i; });
+    pics.forEach(function (p, i) { p.classList.toggle('is-on', i === on); });
+  }
+    var still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var ease = 'cubic-bezier(.2,.7,.2,1)';
+
+    function animate(d, opening) {
+      var body = d.querySelector('.csx-step-body');
+      if (d._anim) d._anim.cancel();
+      if (opening) d.open = true;
+      d.classList.toggle('is-open', opening);
+      if (still) { if (!opening) d.open = false; return; }
+      var h = body.scrollHeight;
+      var from = opening ? 0 : h, to = opening ? h : 0;
+      d._anim = body.animate(
+        [{ height: from + 'px', opacity: opening ? 0 : 1 }, { height: to + 'px', opacity: opening ? 1 : 0 }],
+        { duration: opening ? 360 : 280, easing: ease }
+      );
+      d._anim.onfinish = function () { d._anim = null; if (!opening) d.open = false; };
+    }
+
+    items.forEach(function (d) {
+      if (d.open) d.classList.add('is-open');
+      d.querySelector('summary').addEventListener('click', function (e) {
+        e.preventDefault();
+        var opening = !d.classList.contains('is-open');
+        if (opening) items.forEach(function (o) { if (o !== d && o.classList.contains('is-open')) animate(o, false); });
+        animate(d, opening);
+          showPic();
+      });
+    });
+  })();
+</script>
+<script>
+/* Context: the three client notes pop in, one after another, the first
+   time the row scrolls into view. */
+(function () {
+  var row = document.querySelector('.csx-thumbs');
+  if (!row) return;
+  if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) { row.classList.add('is-in'); return; }
+  row.classList.add('is-armed');
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) { if (e.isIntersecting) { row.classList.add('is-in'); io.disconnect(); } });
+  }, { threshold: 0.45 });
+  io.observe(row);
+})();
+</script>
+<script>
+/* Process carousel: the window stays put while arrows, dots or a swipe
+   push the next image in and the old one out. */
+(function () {
+  [].forEach.call(document.querySelectorAll('.csx-process'), function (box) {
+    var stage = box.querySelector('.csx-process-stage');
+    var track = box.querySelector('.cs-carousel-track');
+    var slides = [].slice.call(box.querySelectorAll('.cs-carousel-slide'));
+    var dots = [].slice.call(box.querySelectorAll('.cs-carousel-dot'));
+    var prev = box.querySelector('.cs-carousel-prev');
+    var next = box.querySelector('.cs-carousel-next');
+    var index = 0;
+    function goTo(i) {
+      index = Math.max(0, Math.min(slides.length - 1, i));
+      track.style.transform = 'translateX(-' + (index * 100) + '%)';
+      slides.forEach(function (s, n) {
+        s.classList.toggle('is-active', n === index);
+        s.setAttribute('aria-hidden', n === index ? 'false' : 'true');
+        // Have the neighbours ready, so no blank slide is pushed in.
+        if (Math.abs(n - index) < 2) s.querySelector('img').loading = 'eager';
+      });
+      dots.forEach(function (d, n) {
+        d.classList.toggle('is-active', n === index);
+        if (n === index) d.setAttribute('aria-current', 'true'); else d.removeAttribute('aria-current');
+      });
+      // Keep keyboard focus when the arrow in use runs out.
+      var had = document.activeElement;
+      prev.disabled = index === 0;
+      next.disabled = index === slides.length - 1;
+      if (had === prev && index === 0) next.focus({ preventScroll: true });
+      if (had === next && index === slides.length - 1) prev.focus({ preventScroll: true });
+    }
+    prev.addEventListener('click', function () { goTo(index - 1); });
+    next.addEventListener('click', function () { goTo(index + 1); });
+    dots.forEach(function (d, n) { d.addEventListener('click', function () { goTo(n); }); });
+    var x0 = null, y0 = 0;
+    stage.addEventListener('touchstart', function (e) {
+      x0 = e.touches.length === 1 ? e.touches[0].clientX : null; y0 = e.touches[0].clientY;
+    }, { passive: true });
+    stage.addEventListener('touchend', function (e) {
+      if (x0 === null) return;
+      var dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0;
+      x0 = null;
+      if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.5) goTo(index + (dx < 0 ? 1 : -1));
+    }, { passive: true });
+    goTo(0);
+  });
+})();
+</script>
+<script>
+/* Pictures, videos and placeholders wipe up and settle the first time
+   they scroll into view. Neighbours that arrive together follow 90ms apart. */
+(function () {
+  var sel = '.csx .csx-thumb, .csx .csx-figure, .csx .csx-option-media, .csx .csx-steps-media, .csx .csx-decision-media.csx-crop, .csx .csx-custom-art, .csx .csx-process-stage, .csx .csx-final > *';
+  var els = [].slice.call(document.querySelectorAll(sel));
+  if (!els.length || !('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var main = document.querySelector('.csx');
+  var dur = parseFloat(getComputedStyle(main).getPropertyValue('--rv')) || 0.9;
+  // The pictures inside that ease out of a zoom (placeholders, the table
+  // and the prototype only wipe).
+  function zoomTargets(el) {
+    if (el.matches('.csx-window')) return [].slice.call(el.querySelectorAll(':scope > img, :scope > .csx-window-screen'));
+    if (el.matches('.csx-thumb')) return [el.querySelector('img')];
+    if (el.matches('.csx-steps-media')) return [el.querySelector('.csx-step-pic')];
+    return [].slice.call(el.querySelectorAll(':scope > img, :scope > svg'));
+  }
+  els.forEach(function (el) {
+    el.classList.add('csx-reveal');
+    el._zoom = zoomTargets(el).filter(Boolean);
+    el._zoom.forEach(function (z) { z.classList.add('csx-rv-zoom'); });
+  });
+  // Checked on scroll rather than with IntersectionObserver: a piece that
+  // is fully clipped counts as invisible to the observer, so it never fires.
+  var pending = els.slice(), ticking = false;
+  function reveal(el, delay) {
+    el.style.transitionDelay = delay + 'ms';
+    el._zoom.forEach(function (z) { z.style.transitionDelay = delay + 'ms'; });
+    el.classList.add('is-in');
+    setTimeout(function () { el.classList.add('is-done'); }, delay + dur * (el._zoom.length ? 1400 : 1000) + 60);
+  }
+  function check() {
+    ticking = false;
+    var line = innerHeight - Math.min(120, innerHeight * 0.12), n = 0;
+    pending = pending.filter(function (el) {
+      var r = el.getBoundingClientRect();
+      if (r.top < line && r.bottom > 0) { reveal(el, n++ * 90); return false; }
+      return true;
+    });
+    if (!pending.length) { removeEventListener('scroll', onScroll); removeEventListener('resize', onScroll); }
+  }
+  function onScroll() { if (!ticking) { ticking = true; requestAnimationFrame(check); } }
+  addEventListener('scroll', onScroll, { passive: true });
+  addEventListener('resize', onScroll);
+  // Let the hidden state paint once, then check what's already on screen.
+  requestAnimationFrame(function () { requestAnimationFrame(check); });
+})();
+</script>
+<script>
+/* Problem diagrams: the pieces pop in one by one, then (in the support
+   loop) the arrows draw from Client to Support to Developer and back. */
+(function () {
+  var figs = [].slice.call(document.querySelectorAll('.csx-anim'));
+  if (!figs.length || !('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  figs.forEach(function (f) { f.classList.add('is-armed'); });
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) {
+      if (!e.isIntersecting) return;
+      var f = e.target; io.unobserve(f);
+      f.classList.add('is-in');
+      // Once drawn, drop the masks so nothing can stay hidden behind one.
+      setTimeout(function () {
+        [].forEach.call(f.querySelectorAll('image[mask]'), function (im) { im.removeAttribute('mask'); });
+      }, 3800);
+    });
+  }, { threshold: 0.4 });
+  figs.forEach(function (f) { io.observe(f); });
+})();
+</script>
+<script>
+  // Outcome: the number counts up and the line draws in, once, on scroll.
+  (function () {
+    var plot = document.querySelector('.csx-plot'), num = document.querySelector('.csx-count');
+    if (!plot || !num) return;
+    if (typeof IntersectionObserver === 'undefined' || matchMedia('(prefers-reduced-motion: reduce)').matches) { plot.classList.add('is-drawn'); return; }
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        io.unobserve(e.target);
+        if (e.target === plot) { plot.classList.add('is-drawn'); return; }
+        var to = +num.dataset.to, t0 = performance.now();
+        (function f(n) {
+          var k = Math.max(0, Math.min(1, (n - t0) / 1200));
+          num.textContent = Math.round(to * (1 - Math.pow(1 - k, 3)));
+          if (k < 1) requestAnimationFrame(f);
+        })(t0);
+      });
+    }, { threshold: 0.35 });
+    io.observe(plot); io.observe(num);
+  })();
+</script>
+<script>
+  // Reflection: one takeaway open at a time. The orange line runs down to it.
+  (function () {
+    var box = document.querySelector('.csx-reflect');
+    if (!box) return;
+    var items = [].slice.call(box.querySelectorAll('.csx-reflect-item'));
+    function show(open) {
+      items.forEach(function (it, i) {
+        it.classList.toggle('is-open', i === open);
+        it.classList.toggle('is-past', i < open);
+        it.querySelector('button').setAttribute('aria-expanded', i === open);
+      });
+    }
+    items.forEach(function (it, i) {
+      it.querySelector('button').addEventListener('click', function () {
+        show(it.classList.contains('is-open') ? -1 : i);
+      });
+    });
+    box.classList.add('is-live');
+    show(0);
+  })();
+</script>
+<script>
+/* Runs a looping scene only while it is on screen; still when motion is reduced. */
+function kPlay(stage, draw, dur, fit) {
+  var on = false, t0 = 0, calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  fit(); draw(dur - 1);
+  new ResizeObserver(function () { fit(); if (!on) draw(stage.at == null ? dur - 1 : stage.at); }).observe(stage);
+  stage.freeze = function (t) { on = false; stage.at = t; draw(t); };
+  if (calm) return;
+  function tick(now) { if (!on) return; draw(((now - t0) / 1000) % dur); requestAnimationFrame(tick); }
+  new IntersectionObserver(function (es) {
+    var v = es[es.length - 1].isIntersecting;
+    if (stage.at != null) return;
+    if (v && !on) { on = true; t0 = performance.now(); requestAnimationFrame(tick); } else if (!v) on = false;
+  }, { threshold: .3 }).observe(stage);
+}
+/* Context: editing by hand. Drag to a bad part, split, delete, repeat, then add text. */
+(function () {
+  var stage = document.getElementById('kHand'); if (!stage) return;
+  var $ = function (q) { return stage.querySelector(q); };
+  var device = $('.k-device'), raw = $('.raw'), cut = $('.cut'), info = $('.k-ed-info b'), clock = $('.k-ed-info span'), tl = $('.k-ed-tl'), strip = $('.strip'), tx = $('.tx'), chips = [].slice.call(tx.children), tools = [].slice.call($('.k-ed-tools').children), touch = $('.k-touch');
+  // seconds in the raw video; every other piece is deleted
+  var CUTS = [0, 9, 15.5, 20, 29.5, 41.5, 47, 57.5, 62, 72.5, 77, 94, 101.1], CUT = 37.6, PX = 10, TH = 25;
+  var DURS = [2.6, 2, 1.6, 1.3, 1.2, 1.2], END = 9.9, DUR = 16.5, AT = 18;
+  var cl = function (x) { return Math.min(1, Math.max(0, x)); }, mix = function (a, b, t) { return a + (b - a) * t; };
+  var ease = function (x) { x = cl(x); return x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; };
+  var time = function (s) { s = Math.floor(s + .01); return Math.floor(s / 60) + ':' + ('0' + s % 60).slice(-2); };
+  function frame(el, i, cols, w, h) { el.style.backgroundPosition = -(i % cols) * w + 'px ' + -Math.floor(i / cols) * h + 'px'; }
+  var segs = [];
+  for (var n = 0; n < 12; n++) (function (a, b, drop) {
+    var e = document.createElement('div'), inner = document.createElement('div'), w = (b - a) * PX; inner.style.width = w + 'px';
+    for (var x = 0; x < w; x += TH) { var c = document.createElement('i'); c.style.left = x + 'px'; frame(c, Math.min(100, Math.floor(a + (x + TH / 2) / PX)), 12, TH, 44); inner.append(c); }
+    e.append(inner); strip.append(e); segs.push({ a: a, b: b, drop: drop, w: w, e: e });
+  })(CUTS[n], CUTS[n + 1], n % 2 === 0);
+  function spot(el) { return [el.offsetLeft + el.offsetWidth / 2, el.offsetTop + 14]; }
+
+  function draw(t) {
+    var k = 0, s0 = 0; while (k < 6 && t >= s0 + DURS[k]) { s0 += DURS[k]; k++; }
+    var u = k < 6 ? (t - s0) / DURS[k] : 0, head, split = -1, total = 101.1;
+    var back = ease((t - END) / .8), text = ease((t - 11.2) / 1.2), play = cl((t - 13) / 2.4);
+    if (k < 6) head = mix(k ? CUTS[2 * k - 1] : 0, CUTS[2 * k + 1], ease(u / .38)); else head = 101.1;
+    var x = 0, px = 0;
+    segs.forEach(function (g, i) {
+      var j = i / 2, gone = !g.drop ? 0 : j < k ? 1 : j === k ? ease((u - .72) / .22) : 0, sel = g.drop && j === k && u > .46;
+      var w = g.w * (1 - gone), gap = (i < 2 * k || (i === 2 * k && u > .46)) ? 2 * (1 - gone) : 0;
+      g.e.style.width = w + 'px'; g.e.style.marginRight = gap + 'px'; g.e.className = sel ? 'on' : '';
+      if (head >= g.a) px = x + (Math.min(head, g.b) - g.a) * PX * (1 - gone);
+      x += w + gap; total -= (g.b - g.a) * gone;
+    });
+    var ct = mix(AT, CUT, play), off = mix(px, ct * PX + 2 * (ct > 6.5) + 2 * (ct > 16) + 2 * (ct > 21.5) + 2 * (ct > 26) + 2 * (ct > 30.5), back);
+    strip.style.transform = tx.style.transform = 'translateX(' + -off + 'px)';
+    chips.forEach(function (c, i) { var p = cl((t - 11.2 - i * .45) / .6); c.style.width = 384 * ease(p) + 'px'; c.style.opacity = p ? 1 : 0; });
+    frame(raw, back > .5 ? 101 : Math.min(100, Math.floor(head)), 12, 126, 224);
+    frame(cut, Math.min(37, Math.floor(ct)), 10, 126, 224); cut.style.clipPath = 'inset(0 ' + (100 - 100 * text) + '% 0 0)';
+    info.textContent = t < END ? (u < .4 ? 'Looking for the next cut' : u < .6 ? 'Splitting' : 'Deleting') : t < 13 ? 'Adding text' : 'Watching it back';
+    clock.textContent = t < END ? time(total) : t < 13 ? '0:37' : time(ct) + ' / 0:37';
+    // the finger
+    var mid = [tl.offsetWidth / 2, tl.offsetTop + 30], sp = spot(tools[0]), de = spot(tools[1]), te = spot(tools[2]), p, q, press = 0;
+    if (k < 6) {
+      var g0 = [mid[0] + 95, mid[1]], g1 = [mid[0] - 80, mid[1]];
+      if (u < .38) { q = ease(u / .38); p = [mix(g0[0], g1[0], q), g0[1]]; press = 1; }
+      else if (u < .6) { q = ease((u - .38) / .08); p = [mix(g1[0], sp[0], q), mix(g1[1], sp[1], q)]; press = u > .45 && u < .54; }
+      else if (u < .82) { q = ease((u - .6) / .08); p = [mix(sp[0], de[0], q), mix(sp[1], de[1], q)]; press = u > .68 && u < .76; }
+      else { q = ease((u - .82) / .18); p = [mix(de[0], g0[0], q), mix(de[1], g0[1], q)]; }
+    } else { q = ease((t - END) / .9); p = [mix(mid[0] + 95, te[0], q), mix(mid[1], te[1], q)]; press = t > 10.9 && t < 11.2; }
+    touch.style.transform = 'translate(' + (p[0] - 19) + 'px,' + (p[1] - 19) + 'px) scale(' + (press ? .8 : 1) + ')';
+    touch.style.opacity = t > 12 ? 1 - cl((t - 12) / .4) : 1; touch.style.background = press ? 'rgba(255,255,255,.75)' : 'rgba(255,255,255,.45)';
+    tools.forEach(function (b, i) { b.className = (i === 0 && k < 6 && u > .45 && u < .6) || (i === 1 && k < 6 && u > .68 && u < .86) || (i === 2 && t > 10.9 && t < 13) ? 'on' : ''; });
+    device.style.opacity = Math.min(1, cl(t / .3), cl((DUR - t) / .3));
+  }
+  function fit() { var z = Math.min(1, (stage.clientWidth - 40) / 360); device.style.transform = 'translateX(-50%) scale(' + z + ')'; stage.style.height = 24 + 421 * z + 'px'; }
+  kPlay(stage, draw, DUR, fit);
+})();
+/* Final design: the chat. While he waits, the agent signals out and edits in the background. */
+(function () {
+  var stage = document.getElementById('kStage'); if (!stage) return;
+  var $ = function (q) { return stage.querySelector(q); };
+  var device = $('.k-device'), view = $('.k-chat-view'), body = $('.k-chat-body'), msgs = [].slice.call(body.children), status = $('small'), backEl = $('.k-back');
+  var SAY = [0.5, 1.4, 2.5, 3.5, 11.6, 12, 13], WORK = 4.7, DONE = 11, DUR = 18.5, W = 0, H = 0, Z = 1, small;
+  // frames (seconds) from the raw video; 1 = used in the finished edit
+  var PICKS = [[16, 1], [9, 0], [43, 0], [34, 1], [20, 0], [92, 1], [53, 1], [66, 0], [2, 1], [73, 0], [48, 0], [81, 1]], cards = [], rings = [], k;
+  var cl = function (x) { return Math.min(1, Math.max(0, x)); }, mix = function (a, b, t) { return a + (b - a) * t; };
+  var ease = function (x) { x = cl(x); return x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; };
+  var pop = function (x) { x = cl(x); return 1 + 2.4 * Math.pow(x - 1, 3) + 1.4 * Math.pow(x - 1, 2); };
+  for (k = 0; k < 5; k++) { var r = document.createElement('i'); r.className = 'ring'; backEl.append(r); rings.push(r); }
+  PICKS.forEach(function (p) { var c = document.createElement('div'); c.className = 'clip'; c.innerHTML = '<i></i>'; c.style.backgroundPosition = -(p[0] % 12) * 90 + 'px ' + -Math.floor(p[0] / 12) * 160 + 'px'; backEl.append(c); cards.push(c); });
+
+  function draw(t) {
+    var y = 0, vh = view.clientHeight;
+    msgs.forEach(function (m, i) {
+      var p = (t - SAY[i]) / .45; m.style.opacity = cl(p * 2); m.style.transform = 'scale(' + (p < 0 ? .7 : .7 + .3 * pop(p)) + ')';
+      var need = Math.max(0, m.offsetTop + m.offsetHeight + 18 - vh); y = mix(y, Math.max(y, need), ease((t - SAY[i] + .1) / .5));
+    });
+    body.style.transform = 'translateY(' + -y + 'px)';
+    var work = ease((t - WORK) / .9) * (1 - ease((t - DONE + .4) / .9)), z = Z * mix(1, small ? .6 : .78, work), top = mix(40, small ? H * .2 : 92, work);
+    device.style.transform = 'translate(-50%,' + (top - 40) + 'px) scale(' + z + ')';
+    status.style.opacity = cl((t - WORK + .4) / .3) * (1 - cl((t - DONE) / .3));
+    var cx = W / 2, cy = H * .5;
+    // signals: rings leaving the phone, steady while it works
+    rings.forEach(function (r, i) {
+      var a = t - WORK - .3, c = ((a - i * .62) % 3.1) / 3.1, live = a - i * .62 > 0 && t - c * 3.1 < DONE - 1.2 && t < DONE + .6;
+      r.style.opacity = live ? .75 * (1 - c) * cl(c * 8) : 0; r.style.transform = 'translate(' + (cx - 100) + 'px,' + (cy - 100) + 'px) scale(' + mix(.7, small ? 2.6 : 4.8, c) + ')';
+    });
+    var cols = small ? 1 : 2, count = small ? 8 : 12, pw = 360 * Z * (small ? .6 : .78), side = (W - pw) / 2, cs = small ? Math.min(.62, (side - 14) / 90) : Math.min(.95, (side - 62) / 180), rows = count / 2 / cols;
+    cards.forEach(function (c, i) {
+      if (i >= count) { c.style.opacity = 0; return; }
+      var right = i % 2, j = Math.floor(i / 2), col = j % cols, row = Math.floor(j / cols), cw = 90 * cs, ch = 160 * cs;
+      var sx = side * (cols > 1 ? (col ? .75 : .25) : .5), tx = right ? W - sx : sx, ty = H * (row + .5) / rows + (cols > 1 ? (col ? 26 : -26) : (right ? 16 : -16));
+      var keep = PICKS[i][1], b = WORK + 1.1 + i * .16, out = ease((t - b) / .8), judge = cl((t - b - 1.5) / .4), home = keep ? ease((t - 9.2 - i * .06) / .8) : 0;
+      var bob = Math.sin(t * 1.6 + i) * 5 * out * (1 - home), q = out * (1 - home), fade = keep ? 0 : cl((t - 8.6 - i * .04) / .5);
+      c.style.transform = 'translate(' + (mix(cx, tx, q) - 45) + 'px,' + (mix(cy, ty, q) + bob - 80 + fade * 24) + 'px) scale(' + cs * mix(.5, 1, q) + ')';
+      c.style.opacity = cl((t - b) * 6) * (home >= 1 ? 0 : 1) * (1 - fade) * (keep ? 1 : 1 - .45 * judge);
+      c.style.filter = keep ? 'none' : 'grayscale(' + judge + ')';
+      c.style.boxShadow = keep ? '0 0 0 ' + 3 * judge + 'px #ffd04a' : 'none';
+      var sc = (t - b - .7) / .9; c.firstChild.style.opacity = sc > 0 && sc < 1 ? 1 : 0; c.firstChild.style.transform = 'translateY(' + mix(-70, 170, cl(sc)) + 'px)';
+    });
+    stage.style.setProperty('--fade', Math.min(1, cl(t / .3), cl((DUR - t) / .3))); device.style.opacity = Math.min(1, cl(t / .3), cl((DUR - t) / .3));
+  }
+  function fit() { W = stage.clientWidth; small = W < 560; Z = Math.min(1.08, (W - 40) / 360); H = 40 + 640 * Z; stage.style.height = H + 'px'; }
+  kPlay(stage, draw, DUR, fit);
+})();
+</script>
+</body>
+</html>
