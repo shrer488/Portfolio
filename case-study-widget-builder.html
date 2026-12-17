@@ -4,13 +4,20 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Widget Builder — Case Study — Riya Shrestha</title>
-<link rel="icon" href="favicon.svg?v=1" type="image/svg+xml" />
-<link rel="icon" href="favicon-32.png?v=1" sizes="32x32" type="image/png" />
+<link rel="icon" href="favicon-32.png?v=5" sizes="32x32" type="image/png" media="(prefers-color-scheme: light)" />
+<link rel="icon" href="favicon-32-dark.png?v=6" sizes="32x32" type="image/png" media="(prefers-color-scheme: dark)" />
+<link rel="icon" href="favicon.svg?v=5" sizes="any" type="image/svg+xml" id="favicon" />
+<!-- Chrome ignores a dark-mode rule inside an SVG favicon, so swap to the
+     white-on-black file in dark mode, and again if the mode changes. -->
+<script>(function(){var m=matchMedia('(prefers-color-scheme: dark)'),l=document.getElementById('favicon');function s(){l.href=m.matches?'favicon-dark.svg?v=6':'favicon.svg?v=5';}s();m.addEventListener('change',s);})();</script>
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=1" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link rel="stylesheet" href="case-study.css?v=126" />
-<link rel="stylesheet" href="transition.css?v=92" />
+<link rel="stylesheet" href="case-study-widget-builder.css?v=1" />
+<link rel="stylesheet" href="transition.css?v=97" />
+<style>/* Widget Builder page only */
+.cx{margin:24px 0 8px;border-top:1px solid rgba(0,0,0,.12)}.cx-row{display:grid;grid-template-columns:90px 80px minmax(0,1fr);gap:16px;padding:14px 0;border-bottom:1px solid rgba(0,0,0,.12);align-items:start}.cx-row p{margin:0}.cx-what{font-weight:700}.cx-tag{font-size:13px;font-weight:700;padding:3px 10px;border-radius:99px;justify-self:start}.cx-no{background:#f9dcdc}.cx-part{background:#fbeccc}.cx-yes{background:#d6efd6}@media(max-width:600px){.cx-row{grid-template-columns:auto minmax(0,1fr)}.cx-row p:last-child{grid-column:1/-1}}
+</style>
 </head>
 <body>
 <div class="page-transition" id="pageTransition" aria-hidden="true"></div>
@@ -30,216 +37,421 @@
   <nav class="cs-crumb" aria-label="Breadcrumb"><a href="index.html#work" class="cs-back"><svg width="29" height="16" viewBox="0 0 36 20" fill="none" aria-hidden="true"><path d="M32 10H4M9 5l-5 5 5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="cs-back-label">Work</span></a><span class="cs-crumb-sep" aria-hidden="true">/</span><span class="cs-crumb-here" aria-current="page">Widget Builder</span></nav>
 
   <nav class="cs-toc" id="csToc">
-    <a href="#overview" class="cs-toc-link" data-target="overview">Overview</a>
-    <a href="#problem" class="cs-toc-link" data-target="problem">Problem</a>
-    <a href="#challenges" class="cs-toc-link" data-target="challenges">Challenges</a>
-    <a href="#design-system" class="cs-toc-link" data-target="design-system">Design System</a>
-    <a href="#solution" class="cs-toc-link" data-target="solution">Solution</a>
-    <a href="#impact" class="cs-toc-link" data-target="impact">Impact &amp; Reflection</a>
+    <a href="#overview" class="cs-toc-link" data-target="overview">Context</a>
+    <a href="#user-problem" class="cs-toc-link" data-target="user-problem">Problem</a>
+    <a href="#research" class="cs-toc-link" data-target="research">Research</a>
+    <a href="#decisions" class="cs-toc-link" data-target="decisions">Decisions</a>
+    <a href="#final-design" class="cs-toc-link" data-target="final-design">Final design</a>
+    <a href="#impact" class="cs-toc-link" data-target="impact">Outcome &amp; impact</a>
+    <a href="#reflection" class="cs-toc-link" data-target="reflection">Reflection</a>
   </nav>
 
-  <main class="cs-content">
+  <main class="csx">
 
   <header class="cs-hero">
-    <h1 class="cs-title">Widget Builder: Cutting custom dashboard engineering requests through a no-code widget builder</h1>
-    <p class="cs-dek">A self-serve widget system that replaced Clevero’s request-a-developer workflow. Customers use it heavily day to day.</p>
+    <h1 class="cs-title">Widget Builder: Cutting dashboard dev requests by 75% with a configurable widget builder</h1>
+    <p class="cs-dek">A self-serve widget system that replaced Clevero&rsquo;s request-a-developer workflow. Customers use it heavily day to day.</p>
   </header>
 
   <figure class="cs-media cs-media--video cs-media--hero-video">
-    <video src="assets/clevero-widget-dashboard-ad.mp4" autoplay muted loop playsinline preload="auto" aria-label="The widget dashboard: build your own, one widget at a time, move and resize widgets, and run each on data already in Clevero"></video>
+    <video src="assets/clevero-line-chart-builder.mp4?v=3" autoplay muted loop playsinline preload="auto" aria-label="Building a line chart widget from the client's own Clevero records"></video>
   </figure>
 
-  <div class="cs-meta">
-    <div class="cs-meta-item">
-      <p class="cs-meta-label">Role</p>
-      <p class="cs-meta-value">Sole Product Designer</p>
-    </div>
-    <div class="cs-meta-item">
-      <p class="cs-meta-label">Duration</p>
-      <p class="cs-meta-value">5 Weeks</p>
-    </div>
-    <div class="cs-meta-item">
-      <p class="cs-meta-label">Team</p>
-      <p class="cs-meta-value">Riya<br />Jaemes (Product Manager)<br />Evan (Engineer)</p>
-    </div>
-    <div class="cs-meta-item">
-      <p class="cs-meta-label">Features</p>
-      <p class="cs-meta-value">Design Systems<br />B2B SaaS<br />Configuration UI<br />Progressive Disclosure<br />Low Code Solution</p>
-    </div>
-    <div class="cs-meta-item">
-      <p class="cs-meta-label">Impact</p>
-      <p class="cs-meta-value">Reduced Development Cost<br />Reduced Client Friction</p>
-    </div>
-  </div>
-
-  <section class="cs-section" id="overview">
-    <p class="cs-label">Overview</p>
-    <p>Clevero is an operations platform for service businesses managing complex client workflows. As clients’ needs got more specialized, customizing a dashboard meant asking a developer. I designed a configurable widget system that made it self-serve.</p>
-    <p>As the sole designer, I worked closely with the PM, who also handled customer support, and partnered with the engineer through implementation.</p>
-  </section>
-
-  <figure class="cs-media cs-compare">
-    <div class="cs-browser">
-      <div class="cs-browser-bar" aria-hidden="true">
-        <span class="cs-browser-lights"><i></i><i></i><i></i></span>
-      </div>
-      <div class="cs-compare-frame" style="--pos: 50%;">
-        <img class="cs-compare-img" src="assets/clevero-dashboard-after.jpg?v=2" alt="The new Clevero dashboard, built from configurable widgets" />
-        <img class="cs-compare-img cs-compare-before" src="assets/clevero-dashboard-before.jpg?v=2" alt="The old Clevero dashboard, built in code" />
-        <span class="cs-compare-tag cs-compare-tag--before" aria-hidden="true">Before</span>
-        <span class="cs-compare-tag cs-compare-tag--after" aria-hidden="true">After</span>
-        <div class="cs-compare-line" aria-hidden="true">
-          <span class="cs-compare-knob"><svg viewBox="0 0 24 24" width="18" height="18"><path d="m9 7-5 5 5 5M15 7l5 5-5 5" /></svg></span>
+  <div class="cs-roleblock">
+    <div class="cs-roleblock-role">
+      <p class="cs-roleblock-label">Role</p>
+      <div class="cs-roleblock-body">
+        <div class="cs-roleblock-text">
+          <p class="cs-roleblock-title">Senior Product Designer</p>
+          <p class="cs-roleblock-desc">I owned the design end to end, from the UX audit to the documented system. Jaemes (PM and support) was my link to clients, and Evan (engineer) built it.</p>
         </div>
-        <input class="cs-compare-range" type="range" min="0" max="100" step="0.1" value="50" aria-label="Drag to compare the old dashboard (left) with the new one (right)" />
+        <p class="cs-roleblock-pipes"><span>B2B SaaS</span><span>Complex Workflow</span></p>
       </div>
     </div>
-  </figure>
-
-  <section class="cs-section" id="problem">
-    <p class="cs-label">Problem</p>
-    <h2 class="cs-section-head">Clients still had to rely on a developer just to see their own data</h2>
-    <p>Clevero’s clients span education, health, finance and more. Each one tracks different business metrics, so each one needed a very specific dashboard. Despite the low-code platform, the dashboard page had to be built entirely in code (JSON).</p>
-    <h4 class="cs-minorhead">Business problem</h4>
-    <p>Every custom client dashboard became a request to engineering, passed along by customer support. It drained developer time, slowed clients down, and broke the low-code promise.</p>
-    <h4 class="cs-minorhead">User problem</h4>
-    <p>The operations teams using Clevero weren’t technical and couldn’t write the JSON a dashboard needed, so they had to wait on support and developers just to see their own numbers.</p>
-  </section>
-
-  <section class="cs-section" id="challenges">
-    <p class="cs-label">Challenges &amp; Thought Process</p>
-    <h2 class="cs-section-head">Figuring out the widgets, customization and scalability</h2>
-    <h3 class="cs-subhead">What widgets to even create?</h3>
-    <p>The existing dashboard was built on a few widgets users had requested over time. They were outdated in both design and functionality. Clevero had newer features users hadn’t really explored, like assigned chats, and other parts of the platform that would be more convenient if brought forward, like kanban boards.</p>
-    <p>So I created 16+ widget types, including redesigns of the old ones, in two groups: graphs and utilities.</p>
-    <p class="cs-note">Note: I designed the widgets with consistency in mind, since that would make configuration easier later on.</p>
-  </section>
-
-  <div class="cs-carousel">
-    <div class="cs-carousel-viewport">
-      <div class="cs-carousel-track">
-        <figure class="cs-carousel-slide">
-          <img src="assets/clevero-widget-types.jpg?v=2" alt="The two widget groups: utilities (quick links, a list widget, a summary number) and graphs (pie, bar and line charts)" />
-        </figure>
-        <figure class="cs-carousel-slide">
-          <img src="assets/clevero-widget-redesigns.jpg?v=2" alt="Old widgets beside their redesigns: quick links, the enrolments-pending number, the financial list and the monthly bar chart" />
-        </figure>
+    <dl class="cs-roleblock-facts">
+      <div class="cs-roleblock-row cs-roleblock-row--top">
+        <dt class="cs-roleblock-label">Timeline</dt>
+        <dd class="cs-roleblock-value cs-roleblock-pipes"><span>5 weeks</span><span>2025</span></dd>
       </div>
-    </div>
-    <button class="cs-carousel-arrow cs-carousel-prev" aria-label="Previous slide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg></button>
-    <button class="cs-carousel-arrow cs-carousel-next" aria-label="Next slide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg></button>
-    <div class="cs-carousel-dots">
-      <button class="cs-carousel-dot is-active" aria-label="Go to slide 1"></button>
-      <button class="cs-carousel-dot" aria-label="Go to slide 2"></button>
-    </div>
+      <div class="cs-roleblock-row">
+        <dt class="cs-roleblock-label">Team (3)</dt>
+        <dd class="cs-roleblock-value">Riya, Jaemes (PM/Support), Evan (Engineer)</dd>
+      </div>
+      <div class="cs-roleblock-row">
+        <dt class="cs-roleblock-label">Impact</dt>
+        <dd class="cs-roleblock-impact"><span class="cs-roleblock-num">75%</span><span class="cs-roleblock-numtext">fewer customization requests to engineering</span></dd>
+      </div>
+    </dl>
   </div>
 
-  <section class="cs-section cs-section--tight">
-    <h3 class="cs-subhead">How much customization is too much customization?</h3>
-    <p>On a low-code platform, it’s hard to tell how much customization to give the user. It can be as granular as font weights or as broad as the source of data.</p>
-    <p>I split customization into three parts: fonts, layouts, and data and filters. Here’s what we allowed, what we didn’t, and why.</p>
+  <hr class="csx-rule csx-rule--wide" />
 
-    <h4 class="cs-minorhead">Fonts (No)</h4>
-    <p>We could have gone as deep as fonts and font weights, and that’s where I started. But I quickly realized Clevero already lets users change fonts and colors from the main settings. Adding it here was unnecessary and risked inconsistent design across the system.</p>
-
-    <h4 class="cs-minorhead">Layouts (Partial)</h4>
-    <p>Letting users reorder content inside a widget made sense, but it wasn’t necessary for an MVP. The widgets are compact enough that users could get the information at a glance without it.</p>
-    <p>Reordering and resizing the widgets themselves was worth it, though. Some information needs to be accessed more often or viewed in more depth.</p>
-  </section>
-
-  <figure class="cs-media cs-media--video">
-    <video src="assets/clevero-dashboard-move-resize.mp4" autoplay muted loop playsinline preload="metadata" aria-label="Moving and resizing widgets on the dashboard"></video>
-  </figure>
-
-  <section class="cs-section cs-section--tight">
-    <h4 class="cs-minorhead">Data &amp; Filter (Yes and No)</h4>
-    <p>The dashboard is for the user, so it had to run on their data. Clevero already held that data, so connecting it was no problem. It was just a matter of which data.</p>
-    <p>Filtering was the harder part. For the source data, we let users filter directly with Clevero’s existing advanced filtering feature. That got them the right data from the root without much extra effort on our end.</p>
-    <p>Filtering for specific conditions inside the widget was different. The range of possibilities was more than we could afford for an MVP, but it was still useful to the user. So we compromised: predetermined filter options based on the widget.</p>
-  </section>
-
-  <figure class="cs-media cs-media--video">
-    <video src="assets/clevero-advanced-filter.mp4?v=2" autoplay muted loop playsinline preload="metadata" aria-label="Filtering a widget's source data with Clevero's advanced filters"></video>
-  </figure>
-
-  <section class="cs-section cs-section--tight">
-    <h3 class="cs-subhead">Scalability</h3>
-    <p>User needs change over time, and the current set of widgets might not be enough later. Designers change too, and someone new might have to build on top of the existing design. So it had to be scalable.</p>
-    <p>I created components and an information architecture dedicated to the dashboard, which made it scalable and easy to build on. It took a couple of iterations, but we got there.</p>
-  </section>
-
-  <figure class="cs-media cs-media--video">
-    <img src="assets/clevero-configuration.jpg" alt="The widget system documented for other designers: each widget type's settings and calculations on the left, the widgets and their edit panel on the right" />
-  </figure>
-
-
-  <section class="cs-section" id="design-system">
-    <p class="cs-label">Design System</p>
-    <h2 class="cs-section-head">Designing the widgets and the system at the same time</h2>
-    <p>While I was designing the widget builder, I was also building Porcelain, Clevero’s design system, in Figma. So the two kept shaping each other. When a widget needed something the system didn’t have yet, it became a reusable component the rest of Clevero could use too.</p>
-    <p>I kept Porcelain:</p>
-    <ul class="cs-list cs-list--bullets">
-      <li><strong>Minimal</strong>, so dashboards stayed calm even with 16+ widget types.</li>
-      <li><strong>Modular</strong>, so new widgets could be pieced together from what already existed.</li>
-      <li><strong>User centric</strong>, so accessibility was checked at the component level, not patched in later.</li>
-    </ul>
-    <p>A system only helps if people use it, so I kept it up to date and documented it for other designers and developers.</p>
-  </section>
-
-  <figure class="cs-media cs-media--video">
-    <img src="assets/clevero-porcelain.png" alt="Porcelain in Figma: Inter type scale, the color palette of text, brand and accent colors, the component library of widget options, layout controls, upload fields, steppers, buttons, checkboxes and pills, and spacing guidelines for the widget editor and key metric cards" loading="lazy" />
-  </figure>
-
-  <section class="cs-section" id="solution">
-    <p class="cs-label">Solution</p>
-    <h2 class="cs-section-head">A fully customizable dashboard that gives the power back to the user</h2>
-    <p><strong>Visualize:</strong> View data and access platform features through a gallery of 16+ widgets</p>
-  </section>
-
-  <figure class="cs-media cs-media--video">
-    <video src="assets/clevero-widgets-frame.mp4" autoplay muted loop playsinline preload="metadata" aria-label="The widget gallery — summary numbers, charts, testimonials, quick links and to-do lists — moving into frame"></video>
-  </figure>
-
-  <section class="cs-section cs-section--tight">
-    <p><strong>Configure:</strong> Create and customize views without touching code</p>
-  </section>
-
-  <figure class="cs-media cs-prototype">
-    <div class="cs-browser">
-      <div class="cs-browser-bar" aria-hidden="true">
-        <span class="cs-browser-lights"><i></i><i></i><i></i></span>
+  <section class="csx-section" id="overview">
+    <p class="csx-label">Context</p>
+    <div class="csx-text">
+      <h2 class="csx-head">Each Clevero client needed their version of dashboard</h2>
+      <p class="csx-body">Clevero is an operations platform for service businesses managing complex client workflows. They have clients from different industries and each have their own important data or feature they need.</p>
+    </div>
+    <div class="csx-thumbs">
+      <div class="csx-thumb">
+        <img src="assets/clevero-context-1-base.png" alt="" />
+        <img class="csx-note csx-note--bottom" src="assets/clevero-context-1-note.png" alt="A client: …dashboard where I can see the buyer trend…" />
       </div>
-      <iframe src="prototypes/widget-editor.html?v=6" title="Interactive prototype: editing a widget. Change its heading, controls, layout and elements, and the preview updates live." loading="lazy"></iframe>
+      <div class="csx-thumb">
+        <img src="assets/clevero-context-2-base.png" alt="" />
+        <img class="csx-note csx-note--top" src="assets/clevero-context-2-note.png" alt="A client: …dashboard where I can get quick access…" />
+      </div>
+      <div class="csx-thumb">
+        <img src="assets/clevero-context-3-base.png" alt="" />
+        <img class="csx-note csx-note--bottom" src="assets/clevero-context-3-note.png" alt="A client: …dashboard where I can see the products sold…" />
+      </div>
     </div>
-    <figcaption class="cs-media-caption">Interactive prototype: try the toggles, layouts and elements in the edit panel.</figcaption>
-  </figure>
 
-  <section class="cs-section cs-section--tight">
-    <p><strong>Connect:</strong> Pull data straight from the records already in the client’s Clevero system</p>
-  </section>
-
-  <figure class="cs-media cs-media--video">
-    <video src="assets/clevero-line-chart-builder.mp4?v=3" autoplay muted loop playsinline preload="metadata" aria-label="Building a line chart widget from the client's own Clevero records"></video>
-  </figure>
-
-  <section class="cs-section" id="impact">
-    <p class="cs-label">Impact &amp; Reflection</p>
-    <h2 class="cs-section-head">Two birds, one stone: happier clients and lower development cost</h2>
-    <p><strong>Customization requests to engineering dropped by 75%.</strong></p>
-    <figure class="cs-stat" role="img" aria-label="75% fewer customization requests to engineering">
-      <p class="cs-stat-num"><svg class="cs-stat-arrow" viewBox="0 0 40 72" aria-hidden="true"><path d="M20 0v66M3 48l17 18 17-18" fill="none" stroke="currentColor" stroke-width="9"/></svg>75%</p>
-      <figcaption>Fewer customization requests to engineering after the widget builder launched</figcaption>
+    <div class="csx-block csx-text">
+      <h2 class="csx-head">but each building block of dashboard: Widgets had to be coded from scratch every single time</h2>
+      <p class="csx-body">Clevero despite being a low code platform, after users chose the widget, the next step filling out the data was completely hand coding it, every single time.</p>
+    </div>
+    <figure class="csx-figure csx-window">
+      <img src="assets/clevero-json-dashboard.jpg" alt="" aria-hidden="true" />
+      <video class="csx-window-screen" src="assets/clevero-json-flow.mp4" poster="assets/clevero-json-flow-poster.jpg" autoplay muted loop playsinline aria-label="Adding a widget in the old Clevero dashboard: pick a widget type, then hand-write its data as JSON before it appears"></video>
     </figure>
-    <p>Clients could now configure their dashboards and create reports themselves, which gave them more control over how they viewed their operational data.</p>
-    <p>According to the PM, customers used it to put operational tasks in front of staff and create reports to support decisions.</p>
-    <div class="cs-quote">
-      <p>“It’s used heavily by customers now day to day”</p>
-      <cite>Jaemes McArthur, Product Manager, Clevero</cite>
-    </div>
-    <h3 class="cs-subhead">The widgets were the easy part</h3>
-    <p>Looking back, the hard part wasn’t designing the widgets. It was the decisions around them: what not to let users customize, and how to make the design reusable and modular enough that another designer could add new widgets without worrying about things breaking.</p>
   </section>
 
+  <hr class="csx-rule" />
+
+  <section class="csx-section" id="user-problem">
+    <p class="csx-label">Problem</p>
+    <div class="csx-text">
+      <h2 class="csx-head">According to the support this workflow was affecting both the clients and the business</h2>
+      <p class="csx-body">I did not have direct access to the clients so my only source of understanding the problem was interviewing the support team, and the support tickets</p>
+    </div>
+
+    <div class="csx-sub">
+      <p class="csx-label">User <svg viewBox="0 0 16 16" fill="none" stroke="#7d7d7d" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.75 5.5a2.75 2.75 0 1 1-5.5 0 2.75 2.75 0 0 1 5.5 0Z"/><path d="M2.75 14.25c.55-2.6 2.65-4.25 5.25-4.25s4.7 1.65 5.25 4.25"/></svg></p>
+      <div class="csx-callout">
+        <div class="csx-point">
+          <h3 class="csx-point-head">Users couldn&rsquo;t build dashboards, so they waited on developers leading to loss of time and overall bad experience</h3>
+          <figure class="csx-diagram csx-anim" style="aspect-ratio: 1376 / 600" aria-label="The client sends a dashboard request to Clevero support, support files a ticket for a developer, and it goes back and forth until the dashboard is right">
+            <svg class="csx-anim-arrows" viewBox="0 0 1376 600" aria-hidden="true"><defs><mask id="lm-a1" maskUnits="userSpaceOnUse" x="0" y="0" width="1376" height="600"><path class="csx-draw" style="--d:1.0s;--t:0.5s" d="M230.2 237.5 L236.6 238.8 L242.5 239.5 L248.5 240.0 L254.5 240.0 L260.3 239.8 L266.7 239.3 L272.6 238.4 L278.5 237.3 L284.6 235.8 L290.4 234.2 L296.4 232.3 L302.6 229.9 L308.6 227.3 L314.5 224.5 L320.4 221.4 L326.5 217.8 L332.5 214.0 L338.5 209.9 L344.5 205.5 L350.5 200.9 L356.4 196.9 L362.5 193.2 L368.4 189.8 L374.4 186.8 L380.5 184.2 L386.5 182.0 L392.6 179.9 L398.5 178.3 L404.5 177.0 L410.4 175.9 L416.6 175.1 L422.5 174.5 L428.5 174.5 L434.5 174.5 L440.5 174.5 L446.6 174.9 L452.6 175.6 L458.7 176.7 L464.6 177.8 L470.5 179.3 L476.6 182.2 L476.7 181.8 L472.9 174.0" pathLength="1" fill="none" stroke="#fff" stroke-width="56" stroke-linecap="round" stroke-linejoin="round"/></mask><mask id="lm-a2" maskUnits="userSpaceOnUse" x="0" y="0" width="1376" height="600"><path class="csx-draw" style="--d:1.5s;--t:0.55s" d="M835.0 185.8 L840.5 190.0 L846.4 193.9 L852.4 197.3 L858.4 199.9 L864.5 202.0 L870.5 203.7 L876.4 205.2 L882.4 206.2 L888.4 207.1 L894.6 207.6 L900.4 208.1 L906.5 208.5 L912.5 208.5 L918.5 208.5 L924.5 208.5 L930.5 208.5 L936.6 208.1 L942.5 208.0 L948.4 207.6 L954.5 207.5 L960.7 207.3 L966.5 207.0 L972.3 206.8 L978.5 206.5 L984.5 206.5 L990.5 206.5 L996.5 206.5 L1002.5 206.5 L1008.5 206.5 L1014.5 207.0 L1020.5 207.5 L1026.7 207.8 L1032.4 208.4 L1038.4 209.2 L1044.5 210.0 L1050.5 211.1 L1056.5 212.3 L1062.5 213.7 L1068.5 215.3 L1074.6 217.1 L1080.5 219.0 L1086.5 221.2 L1092.5 223.8 L1098.5 226.5 L1104.5 229.5 L1110.5 232.7 L1116.5 236.3 L1122.4 240.1 L1128.5 244.7 L1134.6 249.4 L1140.6 254.4 L1146.5 260.0 L1152.5 266.0 L1158.5 272.3 L1164.3 279.0 L1167.5 284.4 L1163.9 279.8 L1167.0 273.6" pathLength="1" fill="none" stroke="#fff" stroke-width="56" stroke-linecap="round" stroke-linejoin="round"/></mask><mask id="lm-a3" maskUnits="userSpaceOnUse" x="0" y="0" width="1376" height="600"><path class="csx-draw" style="--d:2.05s;--t:0.5s" d="M1189.3 392.5 L1175.7 388.7 L1174.5 384.8 L1174.8 389.3 L1174.0 395.5 L1173.0 401.5 L1171.7 407.5 L1170.3 413.5 L1168.4 419.4 L1166.5 425.5 L1164.2 431.5 L1161.8 437.5 L1159.0 443.5 L1155.8 449.5 L1152.4 455.5 L1148.5 461.7 L1143.8 468.3 L1138.4 475.1 L1132.5 481.6 L1126.5 487.4 L1120.6 492.7 L1114.5 497.5 L1108.5 502.0 L1102.6 505.9 L1096.5 509.5 L1090.4 512.8 L1084.4 515.8 L1078.5 518.4 L1072.5 521.0 L1066.5 523.1 L1060.4 525.2 L1054.6 526.9 L1048.5 528.5 L1042.5 530.0 L1036.6 531.4 L1030.6 532.4 L1024.5 533.5 L1018.7 534.3 L1012.6 535.1 L1006.4 535.6 L1000.6 536.1 L994.5 536.5 L988.4 536.6 L982.5 537.0 L976.5 537.0 L970.5 537.0 L964.7 536.8 L958.5 536.5 L952.4 536.4 L946.6 535.9 L940.5 535.5 L934.6 534.9 L928.4 534.4 L922.6 533.6 L916.6 532.8 L910.4 532.2 L904.4 531.2 L898.3 530.3 L892.4 529.2 L886.4 528.2 L880.5 527.1 L874.5 525.9 L868.5 524.7 L862.4 523.4 L856.5 522.1 L850.5 520.7 L844.5 519.3 L838.5 517.7 L832.5 516.3 L826.5 514.7 L820.5 513.0 L814.6 511.4 L808.4 509.6 L802.4 507.9 L796.6 506.2 L790.6 504.4 L784.6 502.4 L778.5 500.5 L772.4 498.6 L766.4 496.6" pathLength="1" fill="none" stroke="#fff" stroke-width="56" stroke-linecap="round" stroke-linejoin="round"/></mask><mask id="lm-a4" maskUnits="userSpaceOnUse" x="0" y="0" width="1376" height="600"><path class="csx-draw" style="--d:2.55s;--t:0.5s" d="M448.6 450.4 L442.5 450.5 L436.5 450.5 L430.5 450.5 L424.5 450.5 L418.5 450.5 L412.5 450.5 L406.5 450.5 L400.5 450.5 L394.3 450.3 L388.5 450.0 L382.6 449.6 L376.5 449.5 L370.4 449.1 L364.6 448.6 L358.3 448.3 L352.6 447.6 L346.4 447.1 L340.4 446.4 L334.6 445.6 L328.6 444.8 L322.6 443.8 L316.5 442.9 L310.6 441.8 L304.6 440.6 L298.5 439.3 L292.5 438.0 L286.6 436.4 L280.5 434.7 L274.4 432.9 L268.5 431.0 L262.5 429.0 L256.5 426.8 L250.4 424.3 L244.5 421.8 L238.5 419.0 L232.5 416.0 L226.5 412.7 L220.5 409.3 L214.5 405.5 L208.5 401.2 L202.4 396.8 L196.4 391.7 L190.5 386.6 L184.5 380.7 L178.7 374.3 L173.1 367.7 L168.0 360.8 L163.7 354.5 L160.2 348.5 L156.6 342.4 L153.5 336.5 L150.8 330.6 L148.1 324.6 L145.6 318.4 L143.5 312.5 L141.6 306.4 L139.7 300.5 L138.4 296.5 L139.6 301.4 L154.2 301.4" pathLength="1" fill="none" stroke="#fff" stroke-width="56" stroke-linecap="round" stroke-linejoin="round"/></mask></defs><image href="assets/clevero-loop-a1.png" x="224" y="161" width="264" height="85" mask="url(#lm-a1)"/><image href="assets/clevero-loop-a2.png" x="829" y="180" width="350" height="113" mask="url(#lm-a2)"/><image href="assets/clevero-loop-a3.png?v=2" x="762" y="407" width="414" height="135" mask="url(#lm-a3)"/><image href="assets/clevero-loop-a4.png?v=2" x="142" y="317" width="312" height="139" mask="url(#lm-a4)"/></svg>
+            <img class="csx-pop-item" src="assets/clevero-loop-client.png" alt="Client" style="left:5.087%;top:35.000%;width:10.465%;--d:0s" />
+            <img class="csx-pop-item" src="assets/clevero-loop-sends.png" alt="sends dashboard request" style="left:12.645%;top:14.667%;width:17.006%;--d:0.1s" />
+            <img class="csx-pop-item" src="assets/clevero-loop-support.png" alt="Clevero Support" style="left:36.483%;top:24.000%;width:22.747%;--d:0.2s" />
+            <img class="csx-pop-item" src="assets/clevero-loop-files.png" alt="Files a dashboard ticket" style="left:73.328%;top:20.000%;width:15.189%;--d:0.3s" />
+            <img class="csx-pop-item" src="assets/clevero-loop-dev.png" alt="Developer" style="left:77.762%;top:49.333%;width:15.843%;--d:0.4s" />
+            <img class="csx-pop-item" src="assets/clevero-loop-loop.png" alt="Back-and-forth until the dashboard was right" style="left:33.939%;top:71.000%;width:21.294%;--d:0.5s" />
+            <img class="csx-pop-item csx-pop-head" src="assets/clevero-loop-a3-head.png" alt="" style="left:84.230%;top:62.667%;width:2.471%;--d:3.1s" />
+            <img class="csx-pop-item csx-pop-head" src="assets/clevero-loop-a4-head.png" alt="" style="left:9.012%;top:48.000%;width:2.471%;--d:3.1s" />
+          </figure>
+        </div>
+      </div>
+    </div>
+
+    <div class="csx-sub">
+      <p class="csx-label">Business <svg viewBox="0 0 16 16" fill="none" stroke="#7d7d7d" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.25 2.25v10.5c0 .55.45 1 1 1h10.5"/><path d="M4.75 5l2.5 2.5L9 5.75l4.25 4.25"/><path d="M9.75 10h3.5V6.5"/></svg></p>
+      <div class="csx-callout">
+        <div class="csx-point">
+          <h3 class="csx-point-head">Developers built dashboards instead of the product, costing company cost, time and trust</h3>
+          <figure class="csx-diagram csx-anim" style="aspect-ratio: 1376 / 436">
+            <img class="csx-pop-item" src="assets/clevero-pile-prio.png" alt="Priority: a client's dashboard request" style="left:4.578%;top:11.239%;width:63.299%;--d:0s" />
+            <img class="csx-pop-item" src="assets/clevero-pile-pend1.png" alt="Pending: new feature launch" style="left:70.640%;top:17.661%;width:26.163%;--d:0.5s" />
+            <img class="csx-pop-item" src="assets/clevero-pile-pend2.png" alt="Pending: bug #22 fixes" style="left:70.640%;top:48.624%;width:26.163%;--d:0.66s" />
+            <img class="csx-pop-item" src="assets/clevero-pile-pend3.png" alt="Pending: new sign-up flow" style="left:73.401%;top:62.385%;width:23.401%;--d:0.82s" />
+          </figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <p class="csx-statement" id="goal"><span>So my goal became</span> take customization requests off engineering by letting clients build their own dashboards</p>
+
+  <section class="csx-section" id="research">
+    <p class="csx-label">Research</p>
+    <div class="csx-text">
+      <h2 class="csx-head">There was two ways to go about solving this&hellip;</h2>
+    </div>
+    <div class="csx-options">
+      <div class="csx-option">
+        <div class="csx-option-text">
+          <h3 class="csx-option-head">Ready-made Templates</h3>
+          <p class="csx-body">Pre-built dashboards users pick from. Quick to start, but every new type of user would need its own template.</p>
+        </div>
+        <div class="csx-option-media"><img src="assets/clevero-option-templates.png" alt="Ready-made dashboard templates: a line chart, a pie chart and a bar chart layout to pick from" /></div>
+      </div>
+      <p class="csx-or" aria-hidden="true">OR</p>
+      <div class="csx-option csx-option--pick">
+        <div class="csx-option-text">
+          <h3 class="csx-option-head">Buildable Dashboard</h3>
+          <p class="csx-body">Users build their own from scratch. One system works for any type of user, and devs don&rsquo;t have to ship a new template every time.</p>
+        </div>
+        <div class="csx-option-media"><img src="assets/clevero-option-buildable.png" alt="A buildable dashboard: a widget with its settings panel open, the heading being edited" /><span class="csx-pick">Went with this</span></div>
+      </div>
+    </div>
+
+    <div class="csx-block csx-text">
+      <h2 class="csx-head">Now how to design a full customization system with no direct access to end users? from everything around them</h2>
+      <p class="csx-body">With no client access, I worked with what I had: people who&rsquo;d worked with clients, the existing system, and companies already doing this well. That meant I wasn&rsquo;t starting from zero.</p>
+    </div>
+    <div class="csx-steps">
+      <ol>
+        <li>
+          <details open>
+            <summary><span class="csx-step-head">Engineering for <strong>customization</strong> and <strong>data limits</strong></span><svg class="csx-step-chev" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg></summary>
+            <div class="csx-step-body"><p class="csx-body">I worked with an engineer to learn how widgets were built in JSON, how they pulled data, and what each type could support. That <strong>showed me how much could be customized</strong> and <strong>shaped what data each widget needed</strong>.</p></div>
+          </details>
+        </li>
+        <li>
+          <details>
+            <summary><span class="csx-step-head">Competitive analysis for <strong>user flow</strong> and <strong>information architecture</strong></span><svg class="csx-step-chev" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg></summary>
+            <div class="csx-step-body"><p class="csx-body">I looked at tools like Google Analytics, HubSpot, and Figma to see how they organized information and built their creation flows. They all <strong>kept data setup separate from styling</strong>.</p></div>
+          </details>
+        </li>
+        <li>
+          <details>
+            <summary><span class="csx-step-head">Widget Structure for existing <strong>configuration</strong> and <strong>components</strong></span><svg class="csx-step-chev" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg></summary>
+            <div class="csx-step-body"><p class="csx-body">Since the widgets were built on the Porcelain design system, I could break them into <strong>shared components</strong> and <strong>simplify how they were configured</strong>.</p></div>
+          </details>
+        </li>
+      </ol>
+      <div class="csx-steps-media">
+        <div class="csx-step-pic is-on" style="aspect-ratio: 710 / 660">
+          <img src="assets/clevero-step-code.png" alt="A widget's JSON config in a code editor" style="left:0.000%;top:11.515%;width:90.986%" />
+          <img class="csx-step-pop" src="assets/clevero-step-arr.png" alt="The widget it builds: ARR, 28450, weekly updates" style="left:51.268%;top:0.000%;width:48.732%;--d:0.15s" />
+        </div>
+        <div class="csx-step-pic" style="aspect-ratio: 692 / 646">
+          <img src="assets/clevero-step-board.png" alt="Competitor analysis board with notes on Looker Studio's chart setup" style="left:6.647%;top:9.598%;width:93.353%" />
+          <img class="csx-step-pop" src="assets/clevero-step-logo-ga.png" alt="Google Analytics" style="left:61.850%;top:4.025%;width:21.532%;--d:0.15s" />
+          <img class="csx-step-pop" src="assets/clevero-step-logo-hubspot.png" alt="HubSpot" style="left:0.145%;top:58.669%;width:18.786%;--d:0.31s" />
+          <img class="csx-step-pop" src="assets/clevero-step-logo-figma.png" alt="Figma" style="left:64.884%;top:67.802%;width:27.023%;--d:0.47s" />
+        </div>
+        <!-- Window first, then each part's outline, arrow and card together. The outline and arrow grow from the outline's centre. -->
+        <div class="csx-step-pic" style="aspect-ratio: 724 / 646">
+          <img src="assets/clevero-step-ws-window.png" alt="An ARR widget in a window: 28450, weekly updates" style="left:6.215%;top:8.824%;width:85.635%" />
+          <img class="csx-step-pop" src="assets/clevero-step-ws-heading-mark.png" alt="" style="left:26.105%;top:16.718%;width:15.746%;--d:0.45s;transform-origin:46% 88%" />
+          <img class="csx-step-pop" src="assets/clevero-step-ws-heading.png" alt="Heading and Controls settings" style="left:40.470%;top:0.000%;width:57.182%;--d:0.45s" />
+          <img class="csx-step-pop" src="assets/clevero-step-ws-layout-mark.png" alt="" style="left:25.967%;top:42.415%;width:61.464%;--d:1.05s;transform-origin:40% 40%" />
+          <img class="csx-step-pop" src="assets/clevero-step-ws-layout.png" alt="Layout and Styling settings" style="left:59.461%;top:68.421%;width:53.315%;--d:1.05s" />
+          <img class="csx-step-pop" src="assets/clevero-step-ws-elements-mark.png" alt="" style="left:12.017%;top:44.427%;width:48.757%;--d:1.65s;transform-origin:65% 21%" />
+          <img class="csx-step-pop" src="assets/clevero-step-ws-elements.png" alt="Elements settings" style="left:-2.348%;top:69.814%;width:52.072%;--d:1.65s" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="csx-rule" />
+
+  <section class="csx-section" id="decisions">
+    <p class="csx-label">Decisions</p>
+    <div class="csx-text">
+      <h2 class="csx-head">What I learned shaped 3 decisions to make dashboards code-free</h2>
+    </div>
+
+    <div class="csx-decision">
+      <p class="csx-label">Decision #1</p>
+      <div class="csx-callout">
+        <div class="csx-point">
+          <h3 class="csx-point-head">Split the configuration panel into controls, layout, and content</h3>
+          <div class="csx-body">
+            <p>After breaking down how widgets were built and seeing how competitors structured their flows, I grouped every setting into three sections. Users could focus on one thing at a time and always knew where to go.</p>
+            <p class="csx-reason">Reason behind the decision:</p>
+            <ul>
+              <li><b>User:</b> Scattered settings meant remembering where everything lived and relearning it every time.</li>
+              <li><b>Business:</b> Every new configuration option meant reworking the panel, which slowed the team down.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="csx-decision-media csx-process" role="region" aria-roledescription="carousel" aria-label="Process">
+        <div class="csx-process-stage">
+          <div class="cs-browser">
+            <div class="cs-browser-bar" aria-hidden="true"><span class="cs-browser-lights"><i></i><i></i><i></i></span><span class="csx-process-address">Process</span></div>
+            <div class="cs-carousel-viewport">
+              <div class="cs-carousel-track">
+                <figure class="cs-carousel-slide" role="group" aria-label="1 of 4"><img src="assets/clevero-process-1.png?v=3" width="2784" height="1548" alt="Breaking down widget configurations: I categorized each widget into headings, graphs, calculations, and controls to understand its data sources, functionality, and display variations. An Assets widget is marked up beside the list of settings for its heading, graph and controls." loading="lazy" /></figure>
+                <figure class="cs-carousel-slide" role="group" aria-label="2 of 4"><img src="assets/clevero-process-2.png?v=3" width="2784" height="1548" alt="Progressive disclosure: I structured the configurations so relevant fields would only appear when their corresponding toggles were enabled. Lines connect the Label, Number calculation and Colors toggles to the fields they open." loading="lazy" /></figure>
+                <figure class="cs-carousel-slide" role="group" aria-label="3 of 4"><img src="assets/clevero-process-4.png?v=3" width="2784" height="1548" alt="Identifying patterns: as I worked through the widgets, I noticed recurring patterns and relationships between configuration settings. A board of widgets grouped into sections, each next to its settings." loading="lazy" /></figure>
+                <figure class="cs-carousel-slide" role="group" aria-label="4 of 4"><img class="csx-process-ia" src="assets/clevero-ia-slide.png?v=3" width="1392" height="774" alt="Information Architecture: based on the patterns I was able to create an IA. Dashboard Configuration splits into Widget Preview and Configuration Panel. The panel holds Heading &amp; Controls (heading, more options, date filter), Visualization (layout and styling) and Content. Content splits into Tabs, Elements and Record, each with Data and Style settings." loading="lazy" /></figure>
+              </div>
+            </div>
+            <div class="csx-process-nav">
+              <button class="csx-mac-btn cs-carousel-prev" type="button">Back</button>
+              <div class="cs-carousel-dots"><button class="cs-carousel-dot" type="button" aria-label="Slide 1"></button><button class="cs-carousel-dot" type="button" aria-label="Slide 2"></button><button class="cs-carousel-dot" type="button" aria-label="Slide 3"></button><button class="cs-carousel-dot" type="button" aria-label="Slide 4"></button></div>
+              <button class="csx-mac-btn csx-mac-btn--default cs-carousel-next" type="button">Next</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <figure class="csx-decision-media csx-figure csx-demo">
+        <figcaption class="csx-demo-label">Heading &amp; Controls</figcaption>
+        <video src="assets/clevero-heading-controls.mp4?v=3" poster="assets/clevero-heading-controls-poster.jpg?v=2" width="1840" height="1050" autoplay muted loop playsinline aria-label="Using Heading and Controls in the new Clevero widget builder: turning on the heading, typing a title and info text, turning on more options, and adding a View more link, with the widget updating each time"></video>
+      </figure>
+      <figure class="csx-decision-media csx-figure csx-demo">
+        <figcaption class="csx-demo-label">Layout &amp; Styling</figcaption>
+        <video src="assets/clevero-layout-styling.mp4?v=2" poster="assets/clevero-layout-styling-poster.jpg?v=2" width="1840" height="1050" autoplay muted loop playsinline aria-label="Using Layout and Styling in the new Clevero widget builder: picking each of the three layouts turns the widget from a progress bar into a small ring beside the number, then a large percentage ring with a title and description"></video>
+      </figure>
+      <figure class="csx-decision-media csx-figure csx-demo">
+        <figcaption class="csx-demo-label">Content</figcaption>
+        <video src="assets/clevero-content.mp4?v=3" poster="assets/clevero-content-poster.jpg" width="1840" height="1050" autoplay muted loop playsinline aria-label="Using the Data and Styling tabs in the new Clevero widget builder: changing the primary value from an average to a sum and renaming the comparison, then adding a rule that turns the bar green when the value is over 50,000"></video>
+      </figure>
+    </div>
+
+    <div class="csx-decision">
+      <p class="csx-label">Decision #2</p>
+      <div class="csx-callout">
+        <div class="csx-point">
+          <h3 class="csx-point-head">Limit customization to what helps users read their data</h3>
+          <div class="csx-body">
+            <p>How much customization is too much customization? Engineering could make almost anything configurable, but every option meant another decision for users and another way for dashboards to look inconsistent. I weighed each option against three questions:</p>
+            <ul class="csx-reason">
+              <li><b>Scannability:</b> Does it help users get to their information faster?</li>
+              <li><b>Consistency:</b> Does it keep dashboards looking clean?</li>
+              <li><b>Feasibility and scope:</b> Can we build it well for an MVP?</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="csx-decision-media csx-customs">
+        <div class="csx-custom">
+          <div class="csx-custom-art"><img src="assets/clevero-custom-fonts.png" width="1098" height="732" alt="A widget titled Daily Buyer Trend with a grayed-out text toolbar above it, marked with a lock." loading="lazy" /></div>
+          <div class="csx-custom-head"><h4>Fonts</h4><p class="csx-custom-tag is-no">No</p></div>
+          <p class="csx-custom-why">Clevero already lets users set fonts and colors in the main settings. Adding them here risked inconsistent design.</p>
+        </div>
+        <div class="csx-custom">
+          <div class="csx-custom-art csx-custom-art--video"><video src="assets/clevero-custom-layouts.mp4?v=2" poster="assets/clevero-custom-layouts-poster.jpg?v=2" width="1440" height="810" autoplay muted loop playsinline aria-label="Moving and resizing widgets on the dashboard."></video></div>
+          <div class="csx-custom-head"><h4>Layouts</h4><p class="csx-custom-tag is-part">Partial</p></div>
+          <p class="csx-custom-why">Moving and resizing widgets, yes, since some information needs more space or a higher spot. Reordering inside a widget, no. They&rsquo;re compact enough to read at a glance.</p>
+        </div>
+        <div class="csx-custom">
+          <div class="csx-custom-art csx-custom-art--video"><video src="assets/clevero-custom-data.mp4?v=5" poster="assets/clevero-custom-data-poster.jpg?v=5" width="1440" height="810" autoplay muted loop playsinline aria-label="A sales chart switches to online orders only, and its totals and lines update."></video></div>
+          <div class="csx-custom-head"><h4>Data</h4><p class="csx-custom-tag is-yes">Yes</p></div>
+          <p class="csx-custom-why">Dashboards had to run on each client&rsquo;s own data, and Clevero already held it.</p>
+        </div>
+        <div class="csx-custom">
+          <div class="csx-custom-art csx-custom-art--video"><video src="assets/clevero-custom-filters.mp4?v=3" poster="assets/clevero-custom-filters-poster.jpg?v=3" width="1440" height="810" autoplay muted loop playsinline aria-label="Choosing the Online orders filter for a widget&rsquo;s source data in Clevero&rsquo;s advanced filters."></video></div>
+          <div class="csx-custom-head"><h4>Filters</h4><p class="csx-custom-tag is-part">Partial</p></div>
+          <p class="csx-custom-why">Source data uses Clevero&rsquo;s existing advanced filters. Full filtering inside each widget was too big for the MVP, so each widget got preset filter options.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="csx-decision">
+      <p class="csx-label">Decision #3</p>
+      <div class="csx-callout">
+        <div class="csx-point">
+          <h3 class="csx-point-head">Redesign every widget and surface new features</h3>
+          <div class="csx-body">
+            <p>The old widgets looked dated and only covered early requests, not the features we&rsquo;d shipped since. Newer features like assigned chats weren&rsquo;t on the dashboard, so most users didn&rsquo;t know they existed. I redesigned the existing widgets to match Porcelain&rsquo;s clean, minimal style and added new ones, 16+ in all.</p>
+            <p class="csx-reason">Reason behind the decision:</p>
+            <ul>
+              <li><b>Users:</b> The UI felt clunky, the data was limited, and useful features were hidden from them.</li>
+              <li><b>Business:</b> The dated dashboard hurt the brand, and new features went unnoticed.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <figure class="csx-decision-media csx-figure csx-window">
+        <img src="assets/clevero-window.jpg" alt="" aria-hidden="true" />
+        <div class="csx-window-screen cs-compare-frame" style="--pos: 50%">
+          <!-- One scene per tile below: the new design, with the old one clipped on top. -->
+          <div class="csx-scene is-on" data-scene="dashboard">
+            <div class="csx-side csx-side--after"><img class="cs-compare-img" src="assets/clevero-compare-after.jpg" alt="The new Clevero dashboard, built from redesigned widgets" /></div>
+            <div class="csx-side csx-side--before"><img class="cs-compare-img" src="assets/clevero-compare-before.jpg" alt="The old Clevero dashboard, built in code" /></div>
+          </div>
+          <div class="csx-scene" data-scene="links">
+            <div class="csx-side csx-side--after"><img class="csx-pair" src="assets/clevero-pair-links-after.png" alt="New quick links: a tidy grid of cards" style="width:57.65%" /></div>
+            <div class="csx-side csx-side--before"><img class="csx-pair" src="assets/clevero-pair-links-before.png" alt="Old quick links: loose icons in mixed colors" style="width:46.18%" /></div>
+          </div>
+          <div class="csx-scene" data-scene="arr">
+            <div class="csx-side csx-side--after"><img class="csx-pair" src="assets/clevero-pair-arr-after.png" alt="New number widget: ARR, 18, weekly updates" style="width:67.95%" /></div>
+            <div class="csx-side csx-side--before"><img class="csx-pair" src="assets/clevero-pair-arr-before.png" alt="Old number widget: 207 enrolments pending payment, with a sad face" style="width:60.37%" /></div>
+          </div>
+          <div class="csx-scene" data-scene="financial">
+            <div class="csx-side csx-side--after"><img class="csx-pair" src="assets/clevero-pair-financial-after.png" alt="New financial widget: color-coded rows with a day filter" style="width:53.03%" /></div>
+            <div class="csx-side csx-side--before"><img class="csx-pair" src="assets/clevero-pair-financial-before.png" alt="Old financial widget: a plain text list" style="width:58.08%" /></div>
+          </div>
+          <div class="csx-scene" data-scene="sessions">
+            <div class="csx-side csx-side--after"><img class="csx-pair" src="assets/clevero-pair-sessions-after.png" alt="New monthly sessions chart, with the highest month called out" style="width:52.71%" /></div>
+            <div class="csx-side csx-side--before"><img class="csx-pair" src="assets/clevero-pair-sessions-before.png" alt="Old monthly enquiries chart" style="width:55.80%" /></div>
+          </div>
+          <div class="csx-scene" data-scene="new">
+            <div class="csx-side csx-side--after">
+              <img class="csx-pair csx-trio" src="assets/clevero-pair-chats-after.png" alt="New assigned chats widget: messages that mention you, each linked to its backlog item" style="left:4.84%;top:9.69%;width:27.98%;--d:0.15s" />
+              <img class="csx-pair csx-trio" src="assets/clevero-pair-backlog-after.png" alt="New backlog items widget: tasks grouped by status, with a menu to switch status" style="left:35.10%;top:9.59%;width:29.80%;--d:0.3s" />
+              <img class="csx-pair csx-trio" src="assets/clevero-pair-calendar-tall.png" alt="New calendar widget: the week above the day&rsquo;s schedule" style="left:67.18%;top:9.69%;width:27.98%;--d:0.45s" />
+            </div>
+          </div>
+          <span class="cs-compare-tag cs-compare-tag--before" aria-hidden="true">Before</span>
+          <span class="cs-compare-tag cs-compare-tag--after" aria-hidden="true">After</span>
+          <div class="cs-compare-line" aria-hidden="true"><span class="cs-compare-knob"><svg viewBox="0 0 24 24" width="18" height="18"><path d="m9 7-5 5 5 5M15 7l5 5-5 5" /></svg></span></div>
+          <input class="cs-compare-range" type="range" min="0" max="100" step="0.1" value="50" aria-label="Drag to compare the old design (left) with the new one (right)" />
+        </div>
+      </figure>
+      <div class="csx-decision-media csx-tiles" role="group" aria-label="Pick a widget to compare">
+        <button type="button" class="csx-tile" data-scene="dashboard" aria-pressed="true" aria-label="Whole dashboard"><img src="assets/clevero-pair-tile-dashboard.png" alt="" /></button>
+        <button type="button" class="csx-tile" data-scene="links" aria-pressed="false" aria-label="Quick links"><img src="assets/clevero-pair-tile-links.png" alt="" /></button>
+        <button type="button" class="csx-tile" data-scene="arr" aria-pressed="false" aria-label="ARR"><img src="assets/clevero-pair-tile-arr.png?v=2" alt="" /></button>
+        <button type="button" class="csx-tile" data-scene="financial" aria-pressed="false" aria-label="Financial"><img src="assets/clevero-pair-tile-financial.png" alt="" /></button>
+        <button type="button" class="csx-tile" data-scene="sessions" aria-pressed="false" aria-label="Monthly sessions"><img src="assets/clevero-pair-tile-sessions.png" alt="" /></button>
+        <button type="button" class="csx-tile csx-tile--pile" data-scene="new" aria-pressed="false" aria-label="New widgets: assigned chats, backlog items and calendar"><img src="assets/clevero-pair-tile-calendar.png?v=2" alt="" /><img src="assets/clevero-pair-tile-backlog.png" alt="" /><img src="assets/clevero-pair-tile-chats.png" alt="" /><span class="csx-tile-new">New</span></button>
+      </div>
+    </div>
+  </section>
+
+  <hr class="csx-rule" />
+
+  <section class="csx-section" id="final-design">
+    <p class="csx-label">Final design</p>
+    <div class="csx-text">
+      <h2 class="csx-head">Here is the final experience</h2>
+    </div>
+    <figure class="csx-figure csx-window">
+      <img src="assets/clevero-window.jpg" alt="" aria-hidden="true" />
+      <video class="csx-window-screen" src="assets/clevero-final-flow.mp4?v=3" poster="assets/clevero-final-flow-poster.jpg?v=3" autoplay muted loop playsinline aria-label="Adding a widget in the new Clevero dashboard: choose Grouped Count, name it Financial, turn on the date filter, create it, and it lands in the first spot on the dashboard, then drag it to where it belongs"></video>
+    </figure>
+    <div class="csx-final">
+      <figure class="cs-prototype">
+        <div class="cs-browser">
+          <div class="cs-browser-bar" aria-hidden="true"><span class="cs-browser-lights"><i></i><i></i><i></i></span><span class="csx-process-address">Prototype</span></div>
+          <iframe src="prototypes/widget-editor.html?v=6" title="Interactive prototype: editing a widget. Change its heading, controls, layout and elements, and the preview updates live." loading="lazy"></iframe>
+        </div>
+      </figure>
+    </div>
+  </section>
+
+  <hr class="csx-rule" />
+
+  <section class="csx-section csx-outcome" id="impact">
+    <p class="csx-label">Outcome &amp; impact</p>
+    <h2 class="csx-head">Fewer dev requests, dashboards clients use every day</h2>
+    <div class="csx-stat"><div class="csx-stat-num"><svg class="csx-stat-arrow" viewBox="0 0 24 30" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v25M2.5 17.5 12 27l9.5-9.5"/></svg><span><span class="csx-count" data-to="75">75</span>%</span></div><p>Fewer dashboard requests to engineering</p></div>
+    <div class="csx-plot">
+    <svg viewBox="0 0 765 250" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="csxPlotFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f0a052" stop-opacity=".2"/><stop offset="1" stop-color="#f0a052" stop-opacity="0"/></linearGradient></defs><path class="csx-plot-area" d="M0 50H230C350 50 380 200 500 200H765V250H0Z" fill="url(#csxPlotFill)"/><path class="csx-plot-line" pathLength="1" d="M0 50H230C350 50 380 200 500 200H765" fill="none" stroke="#f0a052" stroke-width="2.5" vector-effect="non-scaling-stroke"/></svg><i style="left:15%;top:20%"></i><span style="left:15%;top:20%">Before</span><i style="left:82%;top:80%"></i><span style="left:82%;top:80%">After</span></div>
+    <div class="csx-results">
+      <div><h3>Engineering</h3><div><p class="csx-result">75% fewer requests</p><p>Before: every dashboard change was a dev request</p></div></div>
+      <div><h3>Support</h3><div><p class="csx-result">Builds client dashboards themselves</p><p>Before: had to pass requests to engineering</p></div></div>
+      <div><h3>Clients</h3><div><p class="csx-result">Daily use for tasks and reporting</p><p>Before: dated dashboard, new features hidden</p>
+      <figure class="csx-quote">
+        <blockquote>&ldquo;It&rsquo;s used heavily by customers now day to day.&rdquo;</blockquote>
+        <figcaption>Jaemes McArthur, Product Manager at Clevero</figcaption>
+      </figure></div></div></div>
+  </section>
+
+  <section class="csx-section" id="reflection">
+    <p class="csx-label">Reflection</p>
+    <div class="csx-reflect">
+      <div class="csx-reflect-item is-open">
+        <h3><button type="button" id="reflect-b0" aria-expanded="true" aria-controls="reflect-p0"><span><small>Looking back</small>Involve clients earlier</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg></button></h3>
+        <div class="csx-reflect-body" id="reflect-p0" role="region" aria-labelledby="reflect-b0"><div><div class="csx-reflect-in"><p>I couldn&rsquo;t talk to clients directly, so I relied on support&rsquo;s feedback. If I did it again, I&rsquo;d push to understand clients&rsquo; goals and how they felt about the old dashboard. That might have helped clients adopt the builder themselves, not just support.</p></div></div></div>
+      </div>
+      <div class="csx-reflect-item">
+        <h3><button type="button" id="reflect-b1" aria-expanded="false" aria-controls="reflect-p1"><span><small>Looking back</small>Flexibility doesn&rsquo;t mean unlimited customization</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg></button></h3>
+        <div class="csx-reflect-body" id="reflect-p1" role="region" aria-labelledby="reflect-b1"><div><div class="csx-reflect-in"><p>More options aren&rsquo;t always better. The hard part was deciding what to leave out, and having clear questions to test each option against made those calls much easier.</p></div></div></div>
+      </div>
+      <div class="csx-reflect-item">
+        <h3><button type="button" id="reflect-b2" aria-expanded="false" aria-controls="reflect-p2"><span><small>Looking ahead</small>Next steps for growth</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg></button></h3>
+        <div class="csx-reflect-body" id="reflect-p2" role="region" aria-labelledby="reflect-b2"><div><div class="csx-reflect-in"><p>Templates didn&rsquo;t fit the MVP, but they&rsquo;d be a good next step. They&rsquo;d save users time, and support&rsquo;s builds already show which widgets clients ask for most, so templates could come from real demand.</p><p class="csx-reflect-ask">To see how people actually use the builder, I&rsquo;d look at:</p><dl class="csx-reflect-list"><div><dt>Usage</dt><dd>How many widgets get built, and which types</dd></div><div><dt>Session recordings</dt><dd>Where people slow down or get stuck while building</dd></div><div><dt>Support requests</dt><dd>Recurring questions or problems</dd></div><div><dt>User interviews</dt><dd>Why they build what they build, and what&rsquo;s missing</dd></div></dl></div></div></div>
+      </div>
+    </div>
+  </section>
 
   <footer class="cs-footer">
     <p class="cs-footer-label">Thanks for reading</p>
@@ -303,6 +515,87 @@
       io.observe(frame);
     })();
 
+    // Highlights the contents link for the last section whose top has
+    // passed 40% of the way down the window.
+    (function () {
+      var links = Array.prototype.slice.call(document.querySelectorAll('.cs-toc-link'));
+      var pairs = links.map(function (link) { return [link, document.getElementById(link.dataset.target)]; })
+        .filter(function (p) { return p[1]; });
+      if (!pairs.length) return;
+      function update() {
+        var line = innerHeight * 0.4, current = pairs[0][0];
+        pairs.forEach(function (p) { if (p[1].getBoundingClientRect().top <= line) current = p[0]; });
+        links.forEach(function (link) { link.classList.toggle('active', link === current); });
+      }
+      addEventListener('scroll', update, { passive: true });
+      addEventListener('resize', update);
+      update();
+    })();
+  </script>
+
+<div class="cs-bottom-blur" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+
+<script src="transition.js?v=84"></script>
+<script src="smear.js?v=55" data-smear=".nav-link" defer></script>
+<!-- Visitor stats (GoatCounter, no cookies): riya-portfolio.goatcounter.com -->
+<script data-goatcounter="https://riya-portfolio.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script>
+  /* Research sources: one open at a time, sliding open and shut. */
+  (function () {
+    var items = [].slice.call(document.querySelectorAll('.csx-steps details'));
+  // The picture beside the list follows the open item (the first one
+  // when they're all closed).
+  var pics = [].slice.call(document.querySelectorAll('.csx-steps-media .csx-step-pic'));
+  function showPic() {
+    var on = 0;
+    items.forEach(function (o, i) { if (o.classList.contains('is-open')) on = i; });
+    pics.forEach(function (p, i) { p.classList.toggle('is-on', i === on); });
+  }
+    var still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var ease = 'cubic-bezier(.2,.7,.2,1)';
+
+    function animate(d, opening) {
+      var body = d.querySelector('.csx-step-body');
+      if (d._anim) d._anim.cancel();
+      if (opening) d.open = true;
+      d.classList.toggle('is-open', opening);
+      if (still) { if (!opening) d.open = false; return; }
+      var h = body.scrollHeight;
+      var from = opening ? 0 : h, to = opening ? h : 0;
+      d._anim = body.animate(
+        [{ height: from + 'px', opacity: opening ? 0 : 1 }, { height: to + 'px', opacity: opening ? 1 : 0 }],
+        { duration: opening ? 360 : 280, easing: ease }
+      );
+      d._anim.onfinish = function () { d._anim = null; if (!opening) d.open = false; };
+    }
+
+    items.forEach(function (d) {
+      if (d.open) d.classList.add('is-open');
+      d.querySelector('summary').addEventListener('click', function (e) {
+        e.preventDefault();
+        var opening = !d.classList.contains('is-open');
+        if (opening) items.forEach(function (o) { if (o !== d && o.classList.contains('is-open')) animate(o, false); });
+        animate(d, opening);
+          showPic();
+      });
+    });
+  })();
+</script>
+<script>
+/* Context: the three client notes pop in, one after another, the first
+   time the row scrolls into view. */
+(function () {
+  var row = document.querySelector('.csx-thumbs');
+  if (!row) return;
+  if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) { row.classList.add('is-in'); return; }
+  row.classList.add('is-armed');
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) { if (e.isIntersecting) { row.classList.add('is-in'); io.disconnect(); } });
+  }, { threshold: 0.45 });
+  io.observe(row);
+})();
+</script>
+<script>
     // Before/after slider: dragging the line (or the arrow keys) reveals
     // more of the old dashboard on the left or the new one on the right.
     // The first time it scrolls into view, a hand drags the line a little
@@ -324,6 +617,7 @@
           set(v); range.value = v;
         }
         frame.addEventListener('pointerdown', function (e) {
+          if (frame.classList.contains('is-new')) return;
           grab(); dragging = true; at(e);
           try { frame.setPointerCapture(e.pointerId); } catch (err) {}
         });
@@ -337,6 +631,36 @@
         hint.innerHTML = '<svg viewBox="0 0 24 24" width="40" height="40"><path d="M18 11V9a2 2 0 0 0-4 0v1V8a2 2 0 0 0-4 0v1.5V4a2 2 0 0 0-4 0v10l-1.6-1.6a2 2 0 0 0-2.83 2.83l3.6 3.6C6.66 20.3 8.4 22 12 22h2a8 8 0 0 0 8-8v-3a2 2 0 0 0-4 0z" style="fill: #FFFFFF; stroke: #1F2937; stroke-width: 1.5; stroke-linejoin: round"></path><path d="M10 9.5V13M14 10v3M18 11v2" style="fill: none; stroke: #1F2937; stroke-width: 1.5; stroke-linecap: round"></path></svg>';
         frame.appendChild(hint);
         function hide() { hint.classList.remove('is-on'); }
+
+        // The tiles under the window swap what's inside it. A pick starts
+        // on the old design, wipes to the new one, then rests halfway. New widgets have no old
+        // design, so they show together without the slider.
+        var tiles = [].slice.call(document.querySelectorAll('.csx-tile'));
+        tiles.forEach(function (tile) {
+          tile.addEventListener('click', function () {
+            if (tile.getAttribute('aria-pressed') === 'true') return;
+            grab();
+            tiles.forEach(function (o) { o.setAttribute('aria-pressed', String(o === tile)); });
+            var isNew = false;
+            [].forEach.call(frame.querySelectorAll('.csx-scene'), function (sc) {
+              var on = sc.dataset.scene === tile.dataset.scene;
+              sc.classList.toggle('is-on', on);
+              if (on) isNew = !sc.querySelector('.csx-side--before');
+            });
+            frame.classList.toggle('is-new', isNew);
+            range.disabled = isNew;
+            range.value = 50;
+            if (isNew || matchMedia('(prefers-reduced-motion: reduce)').matches) { set(50); return; }
+            var t0 = performance.now() + 350;
+            set(100);
+            raf = requestAnimationFrame(function step(now) {
+              var t = Math.max(0, now - t0);
+              var ease = function (x) { x = Math.min(1, x); return x < 0.5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2; };
+              set(t < 1200 ? 100 - 92 * ease(t / 900) : 8 + 42 * ease((t - 1200) / 700));
+              if (t < 1900) raf = requestAnimationFrame(step);
+            });
+          });
+        });
 
         if (typeof IntersectionObserver === 'undefined' || (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) return;
         var io = new IntersectionObserver(function (entries) {
@@ -356,67 +680,173 @@
               if (t < seg * (keys.length - 1)) raf = requestAnimationFrame(step);
               else setTimeout(hide, 250);
             })(performance.now());
-          }, 400);
+          }, 1300); // after the picture has wiped in
         }, { threshold: 0.6 });
         io.observe(frame);
       });
     })();
-
-    // Image carousels: arrows and dots slide between images; the one in
-    // view is sharp and full size, its neighbours small and soft.
-    Array.prototype.slice.call(document.querySelectorAll('.cs-carousel')).forEach(function (carousel) {
-      var track = carousel.querySelector('.cs-carousel-track');
-      var slides = Array.prototype.slice.call(carousel.querySelectorAll('.cs-carousel-slide'));
-      var dots = Array.prototype.slice.call(carousel.querySelectorAll('.cs-carousel-dot'));
-      var prevBtn = carousel.querySelector('.cs-carousel-prev');
-      var nextBtn = carousel.querySelector('.cs-carousel-next');
-      var index = 0;
-
-      function goTo(i) {
-        index = Math.max(0, Math.min(slides.length - 1, i));
-        track.style.transform = 'translateX(calc(-' + (index * 100) + '% - ' + (index * 20) + 'px))';
-        dots.forEach(function (dot, d) { dot.classList.toggle('is-active', d === index); });
-        slides.forEach(function (slide, s) { slide.classList.toggle('is-active', s === index); });
-        prevBtn.style.display = index === 0 ? 'none' : 'flex';
-        nextBtn.style.display = index === slides.length - 1 ? 'none' : 'flex';
-      }
-
-      prevBtn.addEventListener('click', function () { goTo(index - 1); });
-      nextBtn.addEventListener('click', function () { goTo(index + 1); });
-      dots.forEach(function (dot, d) { dot.addEventListener('click', function () { goTo(d); }); });
-      goTo(0);
+</script>
+<script>
+/* Process carousel: the window stays put while arrows, dots or a swipe
+   push the next image in and the old one out. */
+(function () {
+  [].forEach.call(document.querySelectorAll('.csx-process'), function (box) {
+    var stage = box.querySelector('.csx-process-stage');
+    var track = box.querySelector('.cs-carousel-track');
+    var slides = [].slice.call(box.querySelectorAll('.cs-carousel-slide'));
+    var dots = [].slice.call(box.querySelectorAll('.cs-carousel-dot'));
+    var prev = box.querySelector('.cs-carousel-prev');
+    var next = box.querySelector('.cs-carousel-next');
+    var index = 0;
+    function goTo(i) {
+      index = Math.max(0, Math.min(slides.length - 1, i));
+      track.style.transform = 'translateX(-' + (index * 100) + '%)';
+      slides.forEach(function (s, n) {
+        s.classList.toggle('is-active', n === index);
+        s.setAttribute('aria-hidden', n === index ? 'false' : 'true');
+        // Have the neighbours ready, so no blank slide is pushed in.
+        if (Math.abs(n - index) < 2) s.querySelector('img').loading = 'eager';
+      });
+      dots.forEach(function (d, n) {
+        d.classList.toggle('is-active', n === index);
+        if (n === index) d.setAttribute('aria-current', 'true'); else d.removeAttribute('aria-current');
+      });
+      // Keep keyboard focus when the arrow in use runs out.
+      var had = document.activeElement;
+      prev.disabled = index === 0;
+      next.disabled = index === slides.length - 1;
+      if (had === prev && index === 0) next.focus({ preventScroll: true });
+      if (had === next && index === slides.length - 1) prev.focus({ preventScroll: true });
+    }
+    prev.addEventListener('click', function () { goTo(index - 1); });
+    next.addEventListener('click', function () { goTo(index + 1); });
+    dots.forEach(function (d, n) { d.addEventListener('click', function () { goTo(n); }); });
+    var x0 = null, y0 = 0;
+    stage.addEventListener('touchstart', function (e) {
+      x0 = e.touches.length === 1 ? e.touches[0].clientX : null; y0 = e.touches[0].clientY;
+    }, { passive: true });
+    stage.addEventListener('touchend', function (e) {
+      if (x0 === null) return;
+      var dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0;
+      x0 = null;
+      if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.5) goTo(index + (dx < 0 ? 1 : -1));
+    }, { passive: true });
+    goTo(0);
+  });
+})();
+</script>
+<script>
+/* Pictures, videos and placeholders wipe up and settle the first time
+   they scroll into view. Neighbours that arrive together follow 90ms apart. */
+(function () {
+  var sel = '.csx .csx-thumb, .csx .csx-figure, .csx .csx-option-media, .csx .csx-steps-media, .csx .csx-decision-media.csx-crop, .csx .csx-custom-art, .csx .csx-process-stage, .csx .csx-final > *';
+  var els = [].slice.call(document.querySelectorAll(sel));
+  if (!els.length || !('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var main = document.querySelector('.csx');
+  var dur = parseFloat(getComputedStyle(main).getPropertyValue('--rv')) || 0.9;
+  // The pictures inside that ease out of a zoom (placeholders, the table
+  // and the prototype only wipe).
+  function zoomTargets(el) {
+    if (el.matches('.csx-window')) return [].slice.call(el.querySelectorAll(':scope > img, :scope > .csx-window-screen'));
+    if (el.matches('.csx-thumb')) return [el.querySelector('img')];
+    if (el.matches('.csx-steps-media')) return [el.querySelector('.csx-step-pic')];
+    return [].slice.call(el.querySelectorAll(':scope > img, :scope > svg'));
+  }
+  els.forEach(function (el) {
+    el.classList.add('csx-reveal');
+    el._zoom = zoomTargets(el).filter(Boolean);
+    el._zoom.forEach(function (z) { z.classList.add('csx-rv-zoom'); });
+  });
+  // Checked on scroll rather than with IntersectionObserver: a piece that
+  // is fully clipped counts as invisible to the observer, so it never fires.
+  var pending = els.slice(), ticking = false;
+  function reveal(el, delay) {
+    el.style.transitionDelay = delay + 'ms';
+    el._zoom.forEach(function (z) { z.style.transitionDelay = delay + 'ms'; });
+    el.classList.add('is-in');
+    setTimeout(function () { el.classList.add('is-done'); }, delay + dur * (el._zoom.length ? 1400 : 1000) + 60);
+  }
+  function check() {
+    ticking = false;
+    var line = innerHeight - Math.min(120, innerHeight * 0.12), n = 0;
+    pending = pending.filter(function (el) {
+      var r = el.getBoundingClientRect();
+      if (r.top < line && r.bottom > 0) { reveal(el, n++ * 90); return false; }
+      return true;
     });
-
-    // Highlights the table-of-contents link for whichever section is
-    // currently most in view, matching the scrollspy behavior on the
-    // reference layout this page's TOC is modeled on.
-    (function () {
-      var links = Array.prototype.slice.call(document.querySelectorAll('.cs-toc-link'));
-      var sections = links
-        .map(function (link) { return document.getElementById(link.dataset.target); })
-        .filter(Boolean);
-      if (!links.length || !sections.length || typeof IntersectionObserver === 'undefined') return;
-
-      var observer = new IntersectionObserver(
-        function (entries) {
-          entries.forEach(function (entry) {
-            if (!entry.isIntersecting) return;
-            links.forEach(function (link) {
-              link.classList.toggle('active', link.dataset.target === entry.target.id);
-            });
-          });
-        },
-        { rootMargin: '-20% 0px -70% 0px' }
-      );
-      // Until a section scrolls into the band, the first one counts as in view.
-      links[0].classList.add('active');
-      sections.forEach(function (section) { observer.observe(section); });
-    })();
-  </script>
-
-<div class="cs-bottom-blur" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
-
-<script src="transition.js?v=84"></script>
-<script src="smear.js?v=55" data-smear=".nav-link" defer></script>
+    if (!pending.length) { removeEventListener('scroll', onScroll); removeEventListener('resize', onScroll); }
+  }
+  function onScroll() { if (!ticking) { ticking = true; requestAnimationFrame(check); } }
+  addEventListener('scroll', onScroll, { passive: true });
+  addEventListener('resize', onScroll);
+  // Let the hidden state paint once, then check what's already on screen.
+  requestAnimationFrame(function () { requestAnimationFrame(check); });
+})();
+</script>
+<script>
+/* Problem diagrams: the pieces pop in one by one, then (in the support
+   loop) the arrows draw from Client to Support to Developer and back. */
+(function () {
+  var figs = [].slice.call(document.querySelectorAll('.csx-anim'));
+  if (!figs.length || !('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  figs.forEach(function (f) { f.classList.add('is-armed'); });
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) {
+      if (!e.isIntersecting) return;
+      var f = e.target; io.unobserve(f);
+      f.classList.add('is-in');
+      // Once drawn, drop the masks so nothing can stay hidden behind one.
+      setTimeout(function () {
+        [].forEach.call(f.querySelectorAll('image[mask]'), function (im) { im.removeAttribute('mask'); });
+      }, 3800);
+    });
+  }, { threshold: 0.4 });
+  figs.forEach(function (f) { io.observe(f); });
+})();
+</script>
+<script>
+  // Outcome: the number counts up and the line draws in, once, on scroll.
+  (function () {
+    var plot = document.querySelector('.csx-plot'), num = document.querySelector('.csx-count');
+    if (!plot || !num) return;
+    if (typeof IntersectionObserver === 'undefined' || matchMedia('(prefers-reduced-motion: reduce)').matches) { plot.classList.add('is-drawn'); return; }
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        io.unobserve(e.target);
+        if (e.target === plot) { plot.classList.add('is-drawn'); return; }
+        var to = +num.dataset.to, t0 = performance.now();
+        (function f(n) {
+          var k = Math.max(0, Math.min(1, (n - t0) / 1200));
+          num.textContent = Math.round(to * (1 - Math.pow(1 - k, 3)));
+          if (k < 1) requestAnimationFrame(f);
+        })(t0);
+      });
+    }, { threshold: 0.35 });
+    io.observe(plot); io.observe(num);
+  })();
+</script>
+<script>
+  // Reflection: one takeaway open at a time. The orange line runs down to it.
+  (function () {
+    var box = document.querySelector('.csx-reflect');
+    if (!box) return;
+    var items = [].slice.call(box.querySelectorAll('.csx-reflect-item'));
+    function show(open) {
+      items.forEach(function (it, i) {
+        it.classList.toggle('is-open', i === open);
+        it.classList.toggle('is-past', i < open);
+        it.querySelector('button').setAttribute('aria-expanded', i === open);
+      });
+    }
+    items.forEach(function (it, i) {
+      it.querySelector('button').addEventListener('click', function () {
+        show(it.classList.contains('is-open') ? -1 : i);
+      });
+    });
+    box.classList.add('is-live');
+    show(0);
+  })();
+</script>
 </body>
 </html>
