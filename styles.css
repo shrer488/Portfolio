@@ -1966,6 +1966,11 @@ html.is-grid-leaving .work-grid {
 
 /* The video fades in over the still once it's playing. */
 .work-card-media video {
+  /* A pixel over each edge, so the still can't show as a hairline
+     under the playing video when the card lands on a half pixel. */
+  inset: -1px;
+  width: calc(100% + 2px);
+  height: calc(100% + 2px);
   opacity: 0;
   transition: opacity 0.7s ease;
 }

@@ -192,7 +192,8 @@
     var svg = "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='" + BW + "' height='" + BH + "'%3E%3Cpath d='" + d + "'/%3E%3C/svg%3E\")";
     var full = 'linear-gradient(#000,#000)';
     var img = svg + ',' + full + ',' + full;
-    var pos = '0 0,' + BW + 'px 0,0 ' + BH + 'px';
+    // The pieces overlap by 1px, so no seam shows on a dark picture.
+    var pos = '0 0,' + (BW - 1) + 'px 0,0 ' + (BH - 1) + 'px';
     var size = BW + 'px ' + BH + 'px,100% 100%,100% 100%';
     // The image's thin border (as in the case studies), drawn along the
     // cut too: the whole outline, 1px inside the shape.
