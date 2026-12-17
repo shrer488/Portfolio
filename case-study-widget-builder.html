@@ -31,6 +31,12 @@
 <link rel="stylesheet" href="case-study-widget-builder.css?v=1" />
 <link rel="stylesheet" href="transition.css?v=97" />
 <style>/* Widget Builder page only */
+/* Phones: each research picture sits inside its own section (script at the end). */
+.csx-steps-media.k-moved { display: none; }
+.csx-steps-media.k-inpic { aspect-ratio: auto; margin-top: 16px; }
+.k-inpic div.csx-step-pic { position: relative; inset: auto; opacity: 1; transition: none; }
+.k-inpic .csx-step-pop { animation: csx-pop 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) var(--d, 0s) both; }
+@media (prefers-reduced-motion: reduce) { .k-inpic .csx-step-pop { animation: none; } }
 .cx{margin:24px 0 8px;border-top:1px solid rgba(0,0,0,.12)}.cx-row{display:grid;grid-template-columns:90px 80px minmax(0,1fr);gap:16px;padding:14px 0;border-bottom:1px solid rgba(0,0,0,.12);align-items:start}.cx-row p{margin:0}.cx-what{font-weight:700}.cx-tag{font-size:13px;font-weight:700;padding:3px 10px;border-radius:99px;justify-self:start}.cx-no{background:#f9dcdc}.cx-part{background:#fbeccc}.cx-yes{background:#d6efd6}@media(max-width:600px){.cx-row{grid-template-columns:auto minmax(0,1fr)}.cx-row p:last-child{grid-column:1/-1}}
 </style>
 </head>
@@ -862,6 +868,56 @@
     box.classList.add('is-live');
     show(0);
   })();
+</script>
+<script>
+/* Research, on phones: each picture sits inside its own section, so it opens
+   and closes with it. Wider screens keep the one picture beside the list. */
+(function () {
+  var media = document.querySelector('.csx-steps-media');
+  if (!media) return;
+  var pics = [].slice.call(media.querySelectorAll('.csx-step-pic'));
+  var items = [].slice.call(document.querySelectorAll('.csx-steps details'));
+  var phone = matchMedia('(max-width: 780px)');
+  var boxes = items.map(function () {
+    var b = document.createElement('div');
+    b.className = 'csx-steps-media k-inpic';
+    return b;
+  });
+  function place() {
+    pics.forEach(function (p, i) {
+      if (phone.matches) { boxes[i].appendChild(p); items[i].querySelector('.csx-step-body').appendChild(boxes[i]); }
+      else { media.appendChild(p); boxes[i].remove(); }
+    });
+    media.classList.toggle('k-moved', phone.matches);
+  }
+  place();
+  phone.addEventListener('change', place);
+
+  /* Closing a tall section above would push the tapped heading off screen:
+     hold it where it was while the two slide, unless the reader scrolls. */
+  var stop = null;
+  items.forEach(function (d) {
+    var head = d.querySelector('summary');
+    head.addEventListener('click', function () {
+      if (!phone.matches) return;
+      if (stop) stop();
+      var top = head.getBoundingClientRect().top, t0 = performance.now(), on = true, last = 0;
+      function end() { on = false; stop = null; removeEventListener('touchmove', end); removeEventListener('wheel', end); }
+      stop = end;
+      addEventListener('touchmove', end, { passive: true });
+      addEventListener('wheel', end, { passive: true });
+      (function hold() {
+        if (!on) return;
+        var off = head.getBoundingClientRect().top - top;
+        if (Math.abs(off) >= 1) scrollBy({ top: off, behavior: 'instant' });
+        var ran = performance.now() - t0, moving = items.some(function (o) { return o._anim; });
+        if (ran < 450 || (moving && ran < 3000)) { last = 0; requestAnimationFrame(hold); }
+        else if (last++ < 3) requestAnimationFrame(hold);
+        else end();
+      })();
+    }, true);
+  });
+})();
 </script>
 </body>
 </html>

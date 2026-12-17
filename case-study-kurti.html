@@ -104,6 +104,9 @@
 .k-deckcell{flex:1;min-width:0}.k-deck{display:flex;align-items:center;gap:12px;padding:8px 14px 8px 8px;border-radius:12px;background:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.07),0 1px 3px rgba(0,0,0,.06);color:#000;text-decoration:none;transition:box-shadow .25s,transform .25s}.k-deck:hover{transform:translateY(-2px);box-shadow:0 0 0 1px rgba(0,0,0,.08),0 6px 16px rgba(0,0,0,.1)}.k-deck:focus-visible{outline:2px solid #000;outline-offset:3px}
 .k-deck-ic{flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:8px;background:var(--kw);color:#fff}.k-deck-t{flex:1;min-width:0;font-size:15px;line-height:1.35}.k-deck-t b{display:block;font-weight:500;white-space:nowrap}.k-deck-t span,.k-deck-go{color:rgba(0,0,0,.6)}.k-deck-go{flex:none;align-self:flex-end;font-size:15px;line-height:1.35;padding-bottom:2px}@media(prefers-reduced-motion:reduce){.k-deck{transition:none}.k-deck:hover{transform:none}}
 @media(max-width:1289px){.k-deckcell{align-self:stretch}}
+.csx-steps-media.k-moved{display:none}.csx-steps-media.k-inpic{margin-top:16px}.k-inpic .csx-step-pic{opacity:1;transition:none}.k-inpic .csx-step-pop{animation:csx-pop .55s cubic-bezier(.34,1.56,.64,1) var(--d,0s) both}@media(prefers-reduced-motion:reduce){.k-inpic .csx-step-pop{animation:none}}
+@media(max-width:600px){.k-inpic .k-swaps p:not(.k-zero){grid-template-columns:minmax(0,1fr) 16px 144px;gap:8px;font-size:15px}.k-inpic .k-swaps p:not(.k-zero) b{white-space:nowrap}}
+.csx-steps-media.k-inpic{aspect-ratio:auto}.csx-steps-media.k-inpic .k-pic.k-pic.k-pic{position:relative;inset:auto;height:auto!important;padding:24px 20px}
 </style>
 </head>
 <body>
@@ -788,6 +791,56 @@
     box.classList.add('is-live');
     show(0);
   })();
+</script>
+<script>
+/* Research, on phones: each picture sits inside its own section, so it opens
+   and closes with it. Wider screens keep the one picture beside the list. */
+(function () {
+  var media = document.querySelector('.csx-steps-media');
+  if (!media) return;
+  var pics = [].slice.call(media.querySelectorAll('.csx-step-pic'));
+  var items = [].slice.call(document.querySelectorAll('.csx-steps details'));
+  var phone = matchMedia('(max-width: 780px)');
+  var boxes = items.map(function () {
+    var b = document.createElement('div');
+    b.className = 'csx-steps-media k-inpic';
+    return b;
+  });
+  function place() {
+    pics.forEach(function (p, i) {
+      if (phone.matches) { boxes[i].appendChild(p); items[i].querySelector('.csx-step-body').appendChild(boxes[i]); }
+      else { media.appendChild(p); boxes[i].remove(); }
+    });
+    media.classList.toggle('k-moved', phone.matches);
+  }
+  place();
+  phone.addEventListener('change', place);
+
+  /* Closing a tall section above would push the tapped heading off screen:
+     hold it where it was while the two slide, unless the reader scrolls. */
+  var stop = null;
+  items.forEach(function (d) {
+    var head = d.querySelector('summary');
+    head.addEventListener('click', function () {
+      if (!phone.matches) return;
+      if (stop) stop();
+      var top = head.getBoundingClientRect().top, t0 = performance.now(), on = true, last = 0;
+      function end() { on = false; stop = null; removeEventListener('touchmove', end); removeEventListener('wheel', end); }
+      stop = end;
+      addEventListener('touchmove', end, { passive: true });
+      addEventListener('wheel', end, { passive: true });
+      (function hold() {
+        if (!on) return;
+        var off = head.getBoundingClientRect().top - top;
+        if (Math.abs(off) >= 1) scrollBy({ top: off, behavior: 'instant' });
+        var ran = performance.now() - t0, moving = items.some(function (o) { return o._anim; });
+        if (ran < 450 || (moving && ran < 3000)) { last = 0; requestAnimationFrame(hold); }
+        else if (last++ < 3) requestAnimationFrame(hold);
+        else end();
+      })();
+    }, true);
+  });
+})();
 </script>
 <script>
 /* Runs a looping scene only while it is on screen; still when motion is reduced. */
