@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400"><defs>
+<linearGradient id="gstrategist" x1="0.1" y1="0" x2="0.7" y2="1"><stop offset="0" stop-color="#aee3ff"/><stop offset="1" stop-color="#3d7ff0"/></linearGradient>
+<radialGradient id="rstrategist" cx="0.25" cy="0.75" r="0.6"><stop offset="0" stop-color="#5fe0c8" stop-opacity=".85"/><stop offset="1" stop-color="#5fe0c8" stop-opacity="0"/></radialGradient>
+<filter id="nstrategist" filterUnits="userSpaceOnUse" x="-50" y="-50" width="500" height="650">
+<feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="7" result="w"/>
+<feDisplacementMap in="SourceGraphic" in2="w" scale="7" xChannelSelector="R" yChannelSelector="G" result="d"/>
+<feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="1" seed="2" result="t"/>
+<feColorMatrix in="t" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -3 1.9" result="m"/>
+<feComposite in="d" in2="m" operator="in" result="s"/>
+<feColorMatrix in="d" type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 .5 0" result="soft"/>
+<feMerge><feMergeNode in="soft"/><feMergeNode in="s"/></feMerge>
+</filter></defs><rect x="-50" y="-50" width="500" height="650" fill="#e3f0fd"/><g filter="url(#nstrategist)"><g fill="url(#gstrategist)"><path d="M60 500V290a68 68 0 0 1 84-66 72 72 0 0 1 122-24 68 68 0 0 1 74 88V500z"/></g><g fill="url(#rstrategist)"><path d="M60 500V290a68 68 0 0 1 84-66 72 72 0 0 1 122-24 68 68 0 0 1 74 88V500z"/></g></g><path d="M90 400q40 10 76-40" fill="none" stroke="url(#gstrategist)" stroke-width="30" stroke-linecap="round" filter="url(#nstrategist)"/><circle cx="178" cy="330" r="17" fill="url(#gstrategist)" filter="url(#nstrategist)"/><path d="M172 322v9M180 321v10M188 324v8" stroke="#25265e" stroke-width="3" stroke-linecap="round" opacity=".55"/><path d="M330 380q30 30 26 80" fill="none" stroke="url(#gstrategist)" stroke-width="30" stroke-linecap="round" filter="url(#nstrategist)"/><circle cx="166" cy="268" r="7" fill="#25265e"/><circle cx="234" cy="268" r="7" fill="#25265e"/><path d="M182 300h36" fill="none" stroke="#25265e" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="320" cy="116" r="26" fill="#ffd36e"/><rect x="309" y="140" width="22" height="16" rx="4" fill="#9aa0b8"/><path d="M312 118q8 10 16 0" fill="none" stroke="#b07a12" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M276 84l-12-10M320 66v-16M364 84l12-10" fill="none" stroke="#e8a33c" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>

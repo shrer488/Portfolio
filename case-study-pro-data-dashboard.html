@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>PRO Data Dashboard — Case Study — Riya Shrestha</title>
 <!-- share preview -->
-<meta name="description" content="Replacing ad-hoc data pulls with self-serve analytics across Programiz. Cut analyst data requests by 50&ndash;75%." />
+<meta name="description" content="An internal dashboard that shows Programiz teams their sign-ups, sales, support issues and traffic, without asking the data analyst. Requests dropped by 50&ndash;75%." />
 <meta property="og:type" content="article" />
 <meta property="og:title" content="PRO Data Dashboard: case study by Riya Shrestha" />
-<meta property="og:description" content="Replacing ad-hoc data pulls with self-serve analytics across Programiz. Cut analyst data requests by 50&ndash;75%." />
+<meta property="og:description" content="An internal dashboard that shows Programiz teams their sign-ups, sales, support issues and traffic, without asking the data analyst. Requests dropped by 50&ndash;75%." />
 <meta property="og:url" content="https://riyashrestha.design/case-study-pro-data-dashboard.html" />
 <meta property="og:image" content="https://riyashrestha.design/assets/og-pro-data-dashboard.jpg" />
 <meta property="og:image:width" content="1200" />
@@ -16,16 +16,85 @@
 <meta property="og:image:alt" content="PRO Data Dashboard on a laptop" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="PRO Data Dashboard: case study by Riya Shrestha" />
-<meta name="twitter:description" content="Replacing ad-hoc data pulls with self-serve analytics across Programiz. Cut analyst data requests by 50&ndash;75%." />
+<meta name="twitter:description" content="An internal dashboard that shows Programiz teams their sign-ups, sales, support issues and traffic, without asking the data analyst. Requests dropped by 50&ndash;75%." />
 <meta name="twitter:image" content="https://riyashrestha.design/assets/og-pro-data-dashboard.jpg" />
 <!-- /share preview -->
-<link rel="icon" href="favicon.svg?v=1" type="image/svg+xml" />
-<link rel="icon" href="favicon-32.png?v=1" sizes="32x32" type="image/png" />
+<link rel="icon" href="favicon-32.png?v=5" sizes="32x32" type="image/png" media="(prefers-color-scheme: light)" />
+<link rel="icon" href="favicon-32-dark.png?v=6" sizes="32x32" type="image/png" media="(prefers-color-scheme: dark)" />
+<link rel="icon" href="favicon.svg?v=5" sizes="any" type="image/svg+xml" id="favicon" />
+<!-- Chrome ignores a dark-mode rule inside an SVG favicon, so swap to the
+     white-on-black file in dark mode, and again if the mode changes. -->
+<script>(function(){var m=matchMedia('(prefers-color-scheme: dark)'),l=document.getElementById('favicon');function s(){l.href=m.matches?'favicon-dark.svg?v=6':'favicon.svg?v=5';}s();m.addEventListener('change',s);})();</script>
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=1" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link rel="stylesheet" href="case-study.css?v=126" />
-<link rel="stylesheet" href="transition.css?v=92" />
+<link rel="stylesheet" href="case-study-widget-builder.css?v=1" />
+<link rel="stylesheet" href="transition.css?v=97" />
+<style>/* PRO Data Dashboard page only */
+
+:root{--pv:#6750f8;--pn:#25265e;--pl:#ebebf4}
+.csx-head,.csx-point-head{text-wrap:balance}
+.p-ask .csx-thumb img{aspect-ratio:3/4;object-fit:cover;border-radius:4px}
+.csx-thumbs.p-ask .csx-note{left:10px;right:10px;bottom:10px;padding:10px 12px 11px;border-radius:4px;background:#fff;color:#000;font-size:15px;font-weight:500;line-height:1.2}.p-ask .csx-note small{display:block;margin-bottom:3px;font-size:13px;font-weight:400;color:rgba(0,0,0,.6)}
+.csx .p-fan.csx-anim{position:relative;padding:28px;border-radius:4px;background:var(--pl)}.csx .p-fan .csx-pop-item{position:static}
+.p-who{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}.p-card{overflow:hidden;border-radius:4px;background:#fff;text-align:center;font-size:14px;font-weight:500;line-height:1.2;color:#000}.csx-figure .p-card img{width:100%;aspect-ratio:1.25;object-fit:cover}.p-card b{display:grid;place-items:center;min-height:38px;padding:4px 2px 5px;font-weight:500}
+.p-wire{display:block;width:100%;height:84px}.p-wire path{fill:none;stroke:var(--pv);stroke-width:2;vector-effect:non-scaling-stroke}.p-wire--one{height:44px}.p-fan.is-armed .p-wire{clip-path:inset(0 0 100% 0)}.p-fan.is-in .p-wire{clip-path:inset(0);transition:clip-path .6s cubic-bezier(.45,0,.55,1) .7s}.p-fan.is-in .p-wire--one{transition-delay:2.5s;transition-duration:.6s}
+.p-mid{display:block;width:178px;margin:0 auto;box-shadow:0 0 0 2px var(--pv),0 12px 34px rgba(103,80,248,.3)}.p-mid--ask{width:128px;box-shadow:none}
+.csx-figure .p-dash{width:min(100%,330px);margin:0 auto;border-radius:4px;box-shadow:0 0 0 2px var(--pv),0 12px 34px rgba(103,80,248,.3)}
+.p-two{display:grid;grid-template-columns:1fr 1fr;gap:24px;max-width:765px;margin-top:24px}.p-two .p-tile{aspect-ratio:4/3}
+.p-tile{display:grid;place-content:center;padding:20px;border-radius:4px;background:var(--pl);overflow:hidden}.csx .p-tile .csx-pop-item{position:static}
+.p-cap{margin:12px 0 0;font-size:16px;line-height:1.3;color:rgba(0,0,0,.6);text-wrap:pretty}.p-cap b{display:block;font-weight:500;font-size:18px;color:#000}
+.p-chat{grid-template-columns:100%;gap:8px}.p-chat span{padding:10px 14px 11px;border-radius:4px;background:#fff;color:#000;font-size:16px;line-height:1.25;justify-self:start;max-width:88%}.p-chat .me{justify-self:end;padding:6px 18px 10px;background:var(--pv);color:#fff;letter-spacing:2px}
+.p-mis{grid-template-columns:112px 48px 112px;align-items:center;gap:10px}.p-mis .p-card img{aspect-ratio:1}.csx .p-mis i.csx-pop-item{height:48px}.p-mis i{display:grid;place-items:center;width:48px;height:48px;border-radius:50%;background:#fff;font-style:normal;font-size:26px;color:var(--pv)}
+.csx-steps-media .p-kpi{height:100%!important;display:grid;place-items:center;padding:24px;background:var(--pl);border-radius:4px}.csx-steps-media .p-kpi img{position:static;width:auto;height:auto;max-width:100%;max-height:100%;min-height:0;border-radius:4px}
+.p-alt{display:grid;align-content:center;gap:10px;aspect-ratio:4/3;padding:20px;border-radius:4px;background:var(--pl)}.p-alt p{display:flex;align-items:center;gap:12px;margin:0;padding:8px 12px;border-radius:4px;background:#fff;font-size:16px;line-height:1.2;color:#000}.csx-option-media .p-alt img{width:34px;height:34px}
+.p-alt--pick{padding:16px}.csx-option-media .p-alt--pick img{width:100%;height:auto;border-radius:4px;box-shadow:0 6px 20px rgba(37,38,94,.16)}
+.p-ba{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start}.p-ba>div>div{height:500px;overflow:hidden;border-radius:4px;background:var(--pl);display:grid;place-items:center;padding:24px}.csx .p-ba img{width:auto;max-width:100%;height:auto;max-height:452px;border-radius:4px}
+.p-ba--three{grid-template-columns:repeat(3,1fr)}.p-ba--three>div>div{height:460px}.csx .p-ba--three img{max-height:412px}@media(max-width:700px){.p-ba--three{grid-template-columns:1fr}.p-ba--three>div>div{height:auto;max-height:520px}}.p-ba--flat>div>div{height:330px}.csx .p-ba--flat img{max-height:282px}.p-ba--short>div>div{height:auto;padding:16px}.csx .p-ba--short img{max-height:none;width:100%;aspect-ratio:1.875;object-fit:cover;object-position:50% 40%}
+.p-ba .p-cut{position:relative}.p-ba .p-cut img{opacity:.5}.p-ba .p-cut::after{content:"Dropped";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);padding:7px 14px 8px;border-radius:99px;background:#000;color:#fff;font-size:15px;font-weight:500;line-height:1.1}
+.csx-plot i{border-color:var(--pv)}
+.csx-final .p-two{margin-top:0;gap:24px}.csx-final figure{margin:0}.csx-final img,.csx-final video{display:block;width:100%;height:auto;border-radius:4px}.csx-final .p-two img{aspect-ratio:4/3;object-fit:cover}
+.csx-final figure>.csx-demo-label{margin-bottom:12px}
+@media(max-width:600px){.csx-thumbs.p-ask{gap:8px}.csx-thumbs.p-ask .csx-note{left:4px;right:4px;bottom:4px;padding:6px 6px 7px;font-size:12px}.p-ask .csx-note small{display:none}.p-ask .csx-thumb img{aspect-ratio:5/9}
+.csx .p-fan.csx-anim{padding:14px}.p-who{gap:4px}.p-card{font-size:10px;letter-spacing:-.01em}.csx-stat-num{font-size:72px;white-space:nowrap}.csx-plot span{white-space:nowrap}.csx-plot span:first-of-type{transform:translate(-18%,-100%) translateY(-12px)}.p-wire{height:60px}.p-mid{width:128px}.p-mid b{font-size:13px}.p-two{grid-template-columns:1fr}.p-ba{gap:10px}.p-ba>div>div{height:300px;padding:10px}.csx .p-ba img{max-height:280px}.p-ba--flat>div>div{height:190px}.csx .p-ba--flat img{max-height:170px}.p-ba--short>div>div{height:auto;padding:8px}.csx .p-ba--short img{max-height:none}.csx-final .p-two{grid-template-columns:1fr 1fr;gap:10px}}
+@media(max-width:780px){.csx-steps-media.k-inpic .p-kpi.p-kpi.p-kpi{position:relative;inset:auto;height:auto!important;padding:20px}.csx-steps-media.k-inpic .p-kpi img{max-height:420px}}
+.csx-steps-media.k-moved{display:none}.csx-steps-media.k-inpic{margin-top:16px}.k-inpic .csx-step-pic{opacity:1;transition:none}.k-inpic .csx-step-pop{animation:csx-pop .55s cubic-bezier(.34,1.56,.64,1) var(--d,0s) both}@media(prefers-reduced-motion:reduce){.k-inpic .csx-step-pop{animation:none}}
+.csx-steps-media.k-inpic{aspect-ratio:auto}.csx-steps-media.k-inpic .k-pic.k-pic.k-pic{position:relative;inset:auto;height:auto!important;padding:24px 20px}
+
+/* flow chart: tidy right-angle lines on a dotted canvas */
+.csx .p-fan.csx-anim{background-color:#f6f6fa;background-image:radial-gradient(#d6d4e6 1px,transparent 1.2px);background-size:16px 16px}
+.p-fan .p-card{border-radius:10px;box-shadow:0 0 0 1px #e8e6f4,0 8px 20px rgba(37,38,94,.07)}
+.p-fan .p-wire path{stroke:#9a8cff}
+.p-fan.is-armed .p-wire:not(.p-wire--one),.p-fan.is-in .p-wire:not(.p-wire--one){clip-path:none}
+.p-fan.is-armed .p-wire .ln{stroke-dasharray:var(--l);stroke-dashoffset:var(--l)}.p-fan.is-in .p-wire .ln{stroke-dashoffset:0;transition:stroke-dashoffset var(--s,.55s) cubic-bezier(.45,0,.3,1) var(--t)}
+.p-fan.is-armed .p-wire circle{opacity:0}.p-fan.is-in .p-wire circle{opacity:1;transition:opacity .25s ease var(--t)}.p-fan .p-wire circle{fill:#fff;stroke:#9a8cff;stroke-width:2}
+.p-fan .p-mid{box-shadow:0 0 0 1.5px #9a8cff,0 12px 30px rgba(103,80,248,.18)}.p-fan .p-mid--ask{box-shadow:0 0 0 1px #e8e6f4,0 8px 20px rgba(37,38,94,.07)}
+.p-fan .p-mid--ask small{display:block;margin-top:2px;font-size:12px;font-weight:400;color:rgba(0,0,0,.5)}
+.csx-figure .p-fan .p-dash{border-radius:6px;box-shadow:0 0 0 1.5px #9a8cff,0 12px 30px rgba(103,80,248,.18)}
+
+/* research: the four KPIs, all shown at once */
+.p-kgrid{display:grid;grid-template-columns:1fr 1fr;gap:0 64px;margin-top:56px}.p-kq:nth-child(n+3){margin-top:96px}
+.p-kq-pic{position:relative;background:var(--pl);border-radius:4px}
+.p-kq-card{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:4px}
+.p-kq-st{position:absolute;top:-14px;left:-12px;width:68px;height:68px;object-fit:cover;background:#fff;border:3px solid #fff;border-radius:12px;box-shadow:0 6px 16px rgba(37,38,94,.14);rotate:-7deg;z-index:1}
+.p-kq{display:grid;grid-template-rows:subgrid;grid-row:span 4;row-gap:0}.p-kq-lab{margin:22px 0 6px;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:rgba(0,0,0,.5)}
+.p-kq-head{margin:0 0 10px;font-size:24px;font-weight:400;line-height:1.2;letter-spacing:-.01em}.p-kq-head strong{font-weight:600}
+@media(max-width:700px){.p-kgrid{grid-template-columns:1fr}.p-kq:nth-child(n+2){margin-top:64px}.p-kq-st{width:60px;height:60px;top:-10px;left:-6px}}
+
+/* KPI tiles take the colour of the KPI's character */
+.p-ba--users,.p-ba--sales,.p-ba--traffic,.p-ba--support{--dot:#d2ccf1}
+.p-ba--users>div>div{background:#efedfc}.p-ba--sales>div>div{background-color:#e2f7e9;--dot:#bde3c9}.p-ba--traffic>div>div{background-color:#e3f0fd;--dot:#bfd6ef}.p-ba--support>div>div{background-color:#fdefdf;--dot:#efd0ae}
+.p-ba--users>div>div,.p-ba--sales>div>div,.p-ba--traffic>div>div,.p-ba--support>div>div{background-image:radial-gradient(var(--dot) 1px,transparent 1.2px);background-size:16px 16px}
+
+/* character sticker on each KPI's before/after row */
+.p-ba--users,.p-ba--sales,.p-ba--traffic,.p-ba--support{position:relative}
+.p-ba img.p-ba-st{position:absolute;top:-14px;right:-12px;width:68px;height:68px;object-fit:cover;max-width:none;max-height:none;background:#fff;border:3px solid #fff;border-radius:12px;box-shadow:0 6px 16px rgba(37,38,94,.14);rotate:7deg;z-index:1}
+@media(max-width:700px){.p-ba img.p-ba-st{width:56px;height:56px;right:-6px;top:-10px}}
+
+/* stickers wait for their tile's images, then pop in */
+.p-st{opacity:0;transform:translateY(10px) scale(.6)}.p-st.is-pop{animation:csx-pop .55s cubic-bezier(.34,1.56,.64,1) both}
+@media(prefers-reduced-motion:reduce){.p-st{opacity:1;transform:none}.p-st.is-pop{animation:none}}
+</style>
 </head>
 <body>
 <div class="page-transition" id="pageTransition" aria-hidden="true"></div>
@@ -45,294 +114,146 @@
   <nav class="cs-crumb" aria-label="Breadcrumb"><a href="index.html#work" class="cs-back"><svg width="29" height="16" viewBox="0 0 36 20" fill="none" aria-hidden="true"><path d="M32 10H4M9 5l-5 5 5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="cs-back-label">Work</span></a><span class="cs-crumb-sep" aria-hidden="true">/</span><span class="cs-crumb-here" aria-current="page">PRO Data Dashboard</span></nav>
 
   <nav class="cs-toc" id="csToc">
-    <a href="#overview" class="cs-toc-link" data-target="overview">Overview</a>
+    <a href="#overview" class="cs-toc-link" data-target="overview">Context</a>
     <a href="#problem" class="cs-toc-link" data-target="problem">Problem</a>
     <a href="#research" class="cs-toc-link" data-target="research">Research</a>
-    <a href="#ideation" class="cs-toc-link" data-target="ideation">Ideation</a>
-    <a href="#design" class="cs-toc-link" data-target="design">Design</a>
-    <a href="#finaldesign" class="cs-toc-link" data-target="finaldesign">Final Design</a>
-    <a href="#outcome" class="cs-toc-link" data-target="outcome">Outcome</a>
+    <a href="#decisions" class="cs-toc-link" data-target="decisions">Decisions</a>
+    <a href="#finaldesign" class="cs-toc-link" data-target="finaldesign">Final design</a>
+    <a href="#outcome" class="cs-toc-link" data-target="outcome">Outcome &amp; impact</a>
   </nav>
 
-  <main class="cs-content">
+  <main class="csx">
 
   <header class="cs-hero">
-    <p class="cs-eyebrow">Case Study — Product Design</p>
-    <h1 class="cs-title">PRO Data Dashboard: Replacing ad-hoc data pulls with self-serve analytics across Programiz</h1>
+    <h1 class="cs-title">PRO Data Dashboard: From 4 weekly analyst requests to live, company-wide KPI tracking</h1>
     <p class="cs-dek">Cut analyst data requests by 50&ndash;75%, letting teams check user growth, sales, support, and traffic themselves.</p>
   </header>
 
-  <figure class="cs-media cs-media--hero">
+  <figure class="cs-media cs-media--video cs-media--hero-video">
     <video src="assets/pdd-hero-video.mp4?v=3" autoplay muted loop playsinline aria-label="PRO Data Dashboard shown on a laptop, displaying KPI cards for users, sales, support and traffic"></video>
   </figure>
 
-  <div class="cs-meta">
-    <div class="cs-meta-item">
-      <p class="cs-meta-label">Role</p>
-      <p class="cs-meta-value">Lead Designer<br />Project Manager</p>
-    </div>
-    <div class="cs-meta-item">
-      <p class="cs-meta-label">Duration</p>
-      <p class="cs-meta-value">3 months (2023)</p>
-    </div>
-    <div class="cs-meta-item">
-      <p class="cs-meta-label">Team</p>
-      <p class="cs-meta-value">Riya<br />Saurav<br />Shirish<br />Arjun<br />Udayan</p>
-    </div>
-    <div class="cs-meta-item">
-      <p class="cs-meta-label">Impact</p>
-      <p class="cs-meta-value">50&ndash;75% fewer analyst requests</p>
-    </div>
-  </div>
-
-  <section class="cs-section" id="overview">
-    <p class="cs-label">Overview</p>
-    <h2 class="cs-section-head">What is PRO Data Dashboard?</h2>
-    <p>The PRO Data Dashboard is an internal tool that gives Programiz teams a quick view of the company's most important KPIs: user growth, sales, support issues, and traffic sources.</p>
-    <p>It helped reduce analyst data requests by 50&ndash;75%, giving stakeholders and employees direct access to how the platform is performing day-to-day and making faster decisions.</p>
-  </section>
-
-  <figure class="cs-media cs-media--inline">
-    <img src="assets/pdd-tv-mockup.jpg?v=2" alt="The PRO Data Dashboard shown on a wall-mounted screen, used as the company's live KPI display" />
-  </figure>
-
-  <section class="cs-section" id="problem">
-    <p class="cs-label">Background &amp; problem</p>
-    <h2 class="cs-section-head">Why did Programiz need a Data Dashboard?</h2>
-    <p>Programiz is an edtech platform that helps beginners learn programming through tutorials and tools. Programiz PRO is their paid product with structured, hands-on coding courses.</p>
-    <p>As Programiz PRO grew, access to performance data became a bottleneck across teams. The company relied on a single data analyst to handle all data requests, which created several challenges. The data analyst received on average 4 requests per week from the team.</p>
-  </section>
-
-  <figure class="cs-media cs-media--inline">
-    <img src="assets/pdd-personas.png?v=2" alt="Research map connecting five roles: stakeholder, product designer, strategist, sales, and support, to the data analyst and their most common questions" style="background: #f4f4f5;" />
-  </figure>
-
-  <section class="cs-section">
-    <p>This led to problems like&hellip;</p>
-  </section>
-
-  <div class="cs-media-grid" style="grid-template-columns: repeat(3, 1fr);">
-    <figure class="cs-media">
-      <img src="assets/pdd-problem-bottleneck.jpg" alt="The data analyst receiving requests radiating in from every team" style="aspect-ratio: 966 / 924; object-fit: cover; border: 1px solid rgba(0, 0, 0, 0.1);" />
-      <p class="cs-media-caption"><strong>Data bottleneck</strong> Reliance on one analyst put load on the analyst as well as affected the workflow.</p>
-    </figure>
-    <figure class="cs-media">
-      <img src="assets/pdd-problem-slow-decisions.jpg" alt="Chat messages showing a stakeholder waiting a week for requested data" style="aspect-ratio: 966 / 924; object-fit: cover; border: 1px solid rgba(0, 0, 0, 0.1);" />
-      <p class="cs-media-caption"><strong>Slow decisions</strong> Limited access to timely data delayed important discussions.</p>
-    </figure>
-    <figure class="cs-media">
-      <img src="assets/pdd-problem-misalignment.jpg" alt="A strategist and stakeholder disconnected, each holding a different sport icon" style="aspect-ratio: 966 / 924; object-fit: cover; border: 1px solid rgba(0, 0, 0, 0.1);" />
-      <p class="cs-media-caption"><strong>Misalignment</strong> No shared visibility, leaving employees without context.</p>
-    </figure>
-  </div>
-
-  <section class="cs-section">
-    <p>So the harder question became:</p>
-
-    <div class="cs-quote cs-quote--question">
-      <p>How might we give teams direct access to performance data without relying on a single analyst?</p>
-    </div>
-  </section>
-
-  <section class="cs-section" id="research">
-    <p class="cs-label">Research &amp; synthesis</p>
-    <h2 class="cs-section-head">User interviews to identify data needs</h2>
-    <p>The main answers I was trying to find were: what kind of data the users need and why they needed it, where the data was coming from, and whether it was possible to get the data users needed.</p>
-  </section>
-
-  <figure class="cs-media cs-media--inline">
-    <img src="assets/pdd-persona-grid.jpg" alt="Six personas: Data Analyst, Strategist, Stakeholder, Sales, Product Designer, and Support, each with the question they needed the dashboard to answer" />
-  </figure>
-
-  <section class="cs-section">
-    <p>After gathering all the data needs, they were categorized into 4 main KPIs:</p>
-    <ul class="cs-list">
-      <li><strong>1. User Acquisition.</strong> How many users were actually signing up to PRO?</li>
-      <li><strong>2. Sales.</strong> How many and what type of PRO subscriptions were being sold and recurring?</li>
-      <li><strong>3. Traffic.</strong> Where are the users coming from?</li>
-      <li><strong>4. Support.</strong> What was being reported the most?</li>
-    </ul>
-  </section>
-
-  <section class="cs-section" id="ideation">
-    <p class="cs-label">Ideation</p>
-    <h2 class="cs-section-head">Why a dashboard, not something else</h2>
-    <p>Since this was an internal company product, the stakeholders had predetermined it was going to be a Dashboard: a bird's-eye view of Programiz PRO's performance in the market. Other options were considered and set aside.</p>
-  </section>
-
-  <figure class="cs-media cs-media--inline">
-    <img src="assets/pdd-ideation-options.jpg?v=2" alt="The Dashboard concept next to the other options considered and set aside: a newsletter, a Microsoft Teams integration, and a daily standup presentation" />
-  </figure>
-
-  <section class="cs-section" id="design">
-    <p class="cs-label">Design &amp; iteration</p>
-    <h3 class="cs-subhead">Phase 1/2: low-fi wireframe aimed to visualize the data for each of the KPIs</h3>
-    <p>The design followed two main ideas:</p>
-    <ul class="cs-list">
-      <li><strong>1.</strong> Each KPI would be shown through its own individual chart, which could be expanded to have a bigger view, so it was easier to get information at a glance.</li>
-      <li><strong>2.</strong> Scrolling further in the page would reveal data specific to the teams of Programiz, like marketing, content, etc., so everyone could benefit from the dashboard.</li>
-    </ul>
-  </section>
-
-  <div class="cs-carousel">
-    <div class="cs-carousel-viewport">
-      <div class="cs-carousel-track">
-        <figure class="cs-carousel-slide">
-          <img src="assets/pdd-annotated-kpi-grid.jpg" alt="Annotated KPI overview showing search, date filters, and one major chart per KPI" />
-        </figure>
-        <figure class="cs-carousel-slide">
-          <img src="assets/pdd-annotated-kpi-expanded.jpg" alt="A KPI chart expanded to a larger view" />
-        </figure>
-        <figure class="cs-carousel-slide">
-          <img src="assets/pdd-annotated-department.jpg" alt="Scrolling further reveals department-specific data, like content performance by language" />
-        </figure>
-      </div>
-    </div>
-    <button class="cs-carousel-arrow cs-carousel-prev" aria-label="Previous slide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg></button>
-    <button class="cs-carousel-arrow cs-carousel-next" aria-label="Next slide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg></button>
-    <div class="cs-carousel-dots">
-      <button class="cs-carousel-dot is-active" aria-label="Go to slide 1"></button>
-      <button class="cs-carousel-dot" aria-label="Go to slide 2"></button>
-      <button class="cs-carousel-dot" aria-label="Go to slide 3"></button>
-    </div>
-  </div>
-
-  <section class="cs-section">
-    <p>Some feedback later, it was revealed that:</p>
-  </section>
-
-  <div class="cs-carousel">
-    <div class="cs-carousel-viewport">
-      <div class="cs-carousel-track">
-        <figure class="cs-carousel-slide">
-          <img src="assets/pdd-feedback-1.jpg" alt="Annotated feedback: a double date filter can be confusing and too much for an MVP" />
-        </figure>
-        <figure class="cs-carousel-slide">
-          <img src="assets/pdd-feedback-2.jpg" alt="Annotated feedback: the dashboard would be used as a screensaver for the company display, so it had to be single page" />
-        </figure>
-      </div>
-    </div>
-    <button class="cs-carousel-arrow cs-carousel-prev" aria-label="Previous slide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg></button>
-    <button class="cs-carousel-arrow cs-carousel-next" aria-label="Next slide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg></button>
-    <div class="cs-carousel-dots">
-      <button class="cs-carousel-dot is-active" aria-label="Go to slide 1"></button>
-      <button class="cs-carousel-dot" aria-label="Go to slide 2"></button>
-    </div>
-  </div>
-
-  <section class="cs-section">
-    <h3 class="cs-subhead">Phase 2/2: high-fi wireframes with feedback implementation and visual language</h3>
-    <p>As it was a Programiz product, it made sense to use the company's design system, which is modern and approachable with fun accent colors on the charts.</p>
-    <p>The new wireframes had 2 major changes based on the feedback we received in Phase 1:</p>
-    <ul class="cs-list">
-      <li><strong>1.</strong> More context to KPI charts so users could understand where the data was coming from and compare it to other metrics.</li>
-      <li><strong>2.</strong> Since this was now going to be used as a screensaver in the company's display instead of a scroll view, it was turned into a single-screen layout.</li>
-    </ul>
-  </section>
-
-  <figure class="cs-media cs-media--wide">
-    <img src="assets/pdd-hifi-final.png" alt="Final high-fidelity PRO Data Dashboard showing Users Acquired, Sales, Traffic Source, and Customer Support with full context on each card" />
-  </figure>
-
-  <section class="cs-section">
-    <h3 class="cs-subhead">Adding context to KPIs</h3>
-  </section>
-
-  <div class="cs-carousel">
-    <div class="cs-carousel-viewport">
-      <div class="cs-carousel-track">
-        <figure class="cs-carousel-slide">
-          <img src="assets/pdd-kpi-context-1.jpg" alt="Users Acquired card annotated with lifetime user count, visits, registrations, sign-up rate, and week-over-week comparison" />
-        </figure>
-        <figure class="cs-carousel-slide">
-          <img src="assets/pdd-kpi-context-2.jpg" alt="Sales card annotated with total sales breakdown by direct vs. recurring, and trial-to-payment rate" />
-        </figure>
-        <figure class="cs-carousel-slide">
-          <img src="assets/pdd-kpi-context-3.jpg" alt="Traffic Source and Customer Support cards annotated with top source, top country, and highest issue category" />
-        </figure>
-        <figure class="cs-carousel-slide">
-          <img src="assets/pdd-kpi-context-4.jpg" alt="Status bar and single date filter annotated as additional context for the screensaver display" />
-        </figure>
-      </div>
-    </div>
-    <button class="cs-carousel-arrow cs-carousel-prev" aria-label="Previous slide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg></button>
-    <button class="cs-carousel-arrow cs-carousel-next" aria-label="Next slide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg></button>
-    <div class="cs-carousel-dots">
-      <button class="cs-carousel-dot is-active" aria-label="Go to slide 1"></button>
-      <button class="cs-carousel-dot" aria-label="Go to slide 2"></button>
-      <button class="cs-carousel-dot" aria-label="Go to slide 3"></button>
-      <button class="cs-carousel-dot" aria-label="Go to slide 4"></button>
-    </div>
-  </div>
-
-  <section class="cs-section" id="finaldesign">
-    <p class="cs-label">Final design</p>
-    <h2 class="cs-section-head">The final, screensaver-ready dashboard</h2>
-    <p>Installed on a wall-mounted display at the Programiz office, the dashboard runs as a live screensaver, always showing the team's most current KPIs at a glance. It's also fully responsive, so anyone can pull up the same view on their own phone.</p>
-  </section>
-
-  <figure class="cs-media cs-media--wide">
-    <img src="assets/pdd-final-tv.jpg" alt="The final PRO Data Dashboard running as a screensaver on a wall-mounted display" />
-  </figure>
-
-  <div class="cs-media-grid" style="grid-template-columns: repeat(2, 1fr);">
-    <figure class="cs-media">
-      <img src="assets/pdd-final-login.jpg" alt="Login screen for the PRO Data Dashboard, with Google sign-in and email/password fields" style="aspect-ratio: 4 / 3; width: 100%; height: 100%; object-fit: cover;" />
-    </figure>
-    <figure class="cs-media">
-      <img src="assets/pdd-final-laptop.jpg" alt="The final PRO Data Dashboard shown on a laptop, displaying KPI cards for users, sales, support and traffic" style="aspect-ratio: 4 / 3; width: 100%; height: 100%; object-fit: cover;" />
-    </figure>
-  </div>
-
-  <figure class="cs-media cs-media--wide">
-    <img src="assets/pdd-final-phones-still.jpg" alt="The PRO Data Dashboard's responsive mobile view shown across three phones" />
-  </figure>
-
-  <figure class="cs-media">
-    <img src="assets/pdd-design-system.png" alt="The dashboard's design system: Euclid Circular A type weights, a color palette of text, status and chart colors with contrast ratios, and components including the header and status bar, KPI and highlight cards, metric trends, split bars, bar, line and donut charts, and the date filter" loading="lazy" />
-  </figure>
-
-  <section class="cs-section" id="outcome">
-    <p class="cs-label">Outcome</p>
-    <h2 class="cs-section-head">Cut analyst data requests by 50&ndash;75%</h2>
-    <p>Teams now access data independently, looping in the analyst only when deeper investigation is needed.</p>
-    <div class="cs-bar-chart">
-      <div class="cs-bar-chart-bars">
-        <div class="cs-bar cs-bar--before" style="height: 210px;">
-          <span class="cs-bar-value">4</span>
-          <span class="cs-bar-caption">requests per week</span>
+  <div class="cs-roleblock">
+    <div class="cs-roleblock-role">
+      <p class="cs-roleblock-label">Role</p>
+      <div class="cs-roleblock-body">
+        <div class="cs-roleblock-text">
+          <p class="cs-roleblock-title">Lead Designer &amp; Project Manager</p>
+          <p class="cs-roleblock-desc">I led the design and managed the project, giving Programiz teams direct access to user growth, sales, support and traffic data.</p>
         </div>
-        <div class="cs-bar cs-bar--after" style="height: 130px;">
-          <span class="cs-bar-value">1&ndash;2</span>
-          <span class="cs-bar-caption">requests per week</span>
-        </div>
-      </div>
-      <div class="cs-bar-chart-labels">
-        <span>Before</span>
-        <span>After</span>
+        <p class="cs-roleblock-pipes"><span>Internal Tool</span><span>Data Viz</span></p>
       </div>
     </div>
-  </section>
-
-  <section class="cs-section">
-    <h3 class="cs-subhead">Shifted the workflow</h3>
-    <p>Decision makers now check the dashboard first and only loop in the analyst when deeper data is needed.</p>
-  </section>
-
-  <div class="cs-media-grid" style="grid-template-columns: repeat(2, 1fr);">
-    <figure class="cs-media cs-workflow-card">
-      <p class="cs-workflow-label" style="color: #b5453f;">Before: Ask analyst &rarr; Wait &rarr; Get data &rarr; Decide</p>
-      <img src="assets/pdd-workflow-before.jpg?v=4" alt="Before: each team individually asking the data analyst for answers" style="aspect-ratio: auto; width: 100%; height: auto;" />
-    </figure>
-    <figure class="cs-media cs-workflow-card">
-      <p class="cs-workflow-label" style="color: #3f8a54;">After: Check dashboard &rarr; Decide &rarr; Ask analyst if needed</p>
-      <img src="assets/pdd-workflow-after.jpg?v=3" alt="After: every team checking the PRO Data Dashboard directly" style="aspect-ratio: auto; width: 100%; height: auto;" />
-    </figure>
+    <dl class="cs-roleblock-facts">
+      <div class="cs-roleblock-row cs-roleblock-row--top">
+        <dt class="cs-roleblock-label">Timeline</dt>
+        <dd class="cs-roleblock-value cs-roleblock-pipes"><span>3 months</span><span>2023</span></dd>
+      </div>
+      <div class="cs-roleblock-row">
+        <dt class="cs-roleblock-label">Team (5)</dt>
+        <dd class="cs-roleblock-value">Riya, Saurav, Shirish, Arjun, Udayan</dd>
+      </div>
+      <div class="cs-roleblock-row">
+        <dt class="cs-roleblock-label">Impact</dt>
+        <dd class="cs-roleblock-impact"><span class="cs-roleblock-num">50&ndash;75%</span><span class="cs-roleblock-numtext">fewer data requests<br />to analysts</span></dd>
+      </div>
+    </dl>
   </div>
+
+  
+  <hr class="csx-rule csx-rule--wide" />
+
+  <section class="csx-section" id="overview"><p class="csx-label">Context</p>
+    <div class="csx-text"><h2 class="csx-head">Programiz PRO was growing, and every team had questions about how it was doing</h2>
+    <p class="csx-body">Programiz helps beginners learn to code. Programiz PRO is its paid product, with structured, hands-on courses. As it grew, more people across the company needed its numbers to do their jobs.</p></div>
+    <div class="csx-thumbs p-ask"><div class="csx-thumb"><img src="assets/pdd-char-stakeholder-tall.svg?v=4" alt="" /><span class="csx-note"><small>Stakeholder</small>How many users signed up today?</span></div><div class="csx-thumb"><img src="assets/pdd-char-strategist-tall.svg?v=4" alt="" /><span class="csx-note"><small>Strategist</small>Which is bought more, monthly or yearly?</span></div><div class="csx-thumb"><img src="assets/pdd-char-support-tall.svg?v=4" alt="" /><span class="csx-note"><small>Support</small>What issues were reported the most?</span></div></div></section>
+
+  <hr class="csx-rule" />
+
+  <section class="csx-section" id="problem"><p class="csx-label">Problem</p>
+    <div class="csx-text"><h2 class="csx-head">But only one person could answer them</h2>
+    <p class="csx-body">The company relied on a single data analyst for every request, about 4 a week. That slowed down the analyst and everyone waiting on them.</p></div>
+    <figure class="csx-figure" style="margin-top:40px"><div class="p-fan csx-anim" role="img" aria-label="Five roles, stakeholder, product designer, strategist, sales and support, all sending requests to one data analyst"><div class="p-who"><div class="p-card csx-pop-item" style="--d:0.0s"><img src="assets/pdd-char-stakeholder.svg?v=4" alt="" /><b>Stakeholder</b></div><div class="p-card csx-pop-item" style="--d:0.1s"><img src="assets/pdd-char-product-designer.svg?v=4" alt="" /><b>Product Designer</b></div><div class="p-card csx-pop-item" style="--d:0.2s"><img src="assets/pdd-char-strategist.svg?v=4" alt="" /><b>Strategist</b></div><div class="p-card csx-pop-item" style="--d:0.3s"><img src="assets/pdd-char-sales.svg?v=4" alt="" /><b>Sales</b></div><div class="p-card csx-pop-item" style="--d:0.4s"><img src="assets/pdd-char-support.svg?v=4" alt="" /><b>Support</b></div></div><svg class="p-wire" viewBox="0 0 100 84" preserveAspectRatio="none" aria-hidden="true"><path d="M9.2 0C9.2 46 50 38 50 84"/><path d="M29.6 0C29.6 46 50 38 50 84"/><path d="M50 0C50 46 50 38 50 84"/><path d="M70.4 0C70.4 46 50 38 50 84"/><path d="M90.8 0C90.8 46 50 38 50 84"/></svg><div class="p-card p-mid  csx-pop-item" style="--d:2s"><img src="assets/pdd-char-data-analyst.svg?v=4" alt="" /><b>Data Analyst</b></div></div><figcaption class="p-cap"><b>Data bottleneck</b>Every team&rsquo;s work depended on one person&rsquo;s time</figcaption></figure>
+    <div class="p-two">
+      <figure class="csx-figure" style="margin:0"><div class="p-tile p-chat csx-anim" role="img" aria-label="A chat: hey, I need stats about how many users subscribed to PRO last month. I asked for it a week ago. The analyst is still typing."><span class="csx-pop-item" style="--d:.1s">hey, I need stats about how many users subscribed to PRO last month</span><span class="csx-pop-item" style="--d:.5s">I asked for it a week ago</span><span class="me csx-pop-item" style="--d:1s">&bull;&bull;&bull;</span></div><figcaption class="p-cap"><b>Slow decisions</b>Important discussions waited for the data</figcaption></figure>
+      <figure class="csx-figure" style="margin:0"><div class="p-tile p-mis csx-anim" role="img" aria-label="A strategist and a stakeholder who don&rsquo;t share the same picture"><div class="p-card csx-pop-item" style="--d:.1s"><img src="assets/pdd-char-strategist.svg?v=4" alt="" /><b>Strategist</b></div><i class="csx-pop-item" style="--d:.7s">&ne;</i><div class="p-card csx-pop-item" style="--d:.3s"><img src="assets/pdd-char-stakeholder.svg?v=4" alt="" /><b>Stakeholder</b></div></div><figcaption class="p-cap"><b>Misalignment</b>No shared view, so people worked without context</figcaption></figure>
+    </div></section>
+
+  <p class="csx-statement" id="goal"><span>So the question became</span> how might we give teams direct access to performance data, without relying on a single analyst?</p>
+
+  <section class="csx-section" id="research"><p class="csx-label">Research</p>
+    <div class="csx-text"><h2 class="csx-head">I interviewed the teams, and their questions fell into 4 KPIs</h2>
+    <p class="csx-body">I wanted to know what data each team needed and why, where that data came from, and whether we could actually get it.</p></div>
+    <div class="p-kgrid"><div class="p-kq"><div class="p-kq-pic csx-anim"><img class="p-kq-st p-st" src="assets/pdd-char-stakeholder.svg?v=4" alt="" /><img class="p-kq-card" src="assets/pdd-ill-users.jpg?v=5" alt="Illustration: sign-ups with a trend line against the period before" /></div><p class="p-kq-lab">User acquisition</p><h3 class="p-kq-head">How many people are <strong>signing up</strong>?</h3><p class="csx-body">Stakeholders wanted one view of the key numbers, so they could tell if the product was on track <strong>without asking the analyst every time</strong>.</p></div><div class="p-kq"><div class="p-kq-pic csx-anim"><img class="p-kq-st p-st" src="assets/pdd-char-sales.svg?v=4" alt="" /><img class="p-kq-card" src="assets/pdd-ill-sales.jpg?v=5" alt="Illustration: units sold as bars, and direct versus recurring sales" /></div><p class="p-kq-lab">Sales</p><h3 class="p-kq-head">What is being <strong>sold, and what renews</strong>?</h3><p class="csx-body">Sales needed revenue and conversion broken down, to see <strong>where deals drop off</strong> and which plans people choose.</p></div><div class="p-kq"><div class="p-kq-pic csx-anim"><img class="p-kq-st p-st" src="assets/pdd-char-strategist.svg?v=4" alt="" /><img class="p-kq-card" src="assets/pdd-ill-traffic.jpg?v=5" alt="Illustration: a donut chart of traffic sources and the best source" /></div><p class="p-kq-lab">Traffic</p><h3 class="p-kq-head"><strong>Where do users come from</strong>?</h3><p class="csx-body">Strategists wanted to see KPIs and traffic together, to <strong>spot what drives growth</strong> and decide faster.</p></div><div class="p-kq"><div class="p-kq-pic csx-anim"><img class="p-kq-st p-st" src="assets/pdd-char-support.svg?v=4" alt="" /><img class="p-kq-card" src="assets/pdd-ill-support.jpg?v=5" alt="Illustration: unresolved issues split by type" /></div><p class="p-kq-lab">Support</p><h3 class="p-kq-head">What gets <strong>reported the most</strong>?</h3><p class="csx-body">Support needed the volume and type of issues, to <strong>fix the right things first</strong>, before they affect retention.</p></div></div>
+
+    <div class="csx-block csx-text"><h2 class="csx-head">Stakeholders already wanted a dashboard. I still looked at the other ways to share data</h2></div>
+    <div class="csx-options" style="margin-top:40px">
+      <div class="csx-option"><div class="csx-option-text"><h3 class="csx-option-head">Send the data out</h3><p class="csx-body">A weekly newsletter, a daily update in Microsoft Teams, or a slot in the daily standup.</p></div><div class="csx-option-media"><div class="p-alt"><p><img src="assets/pdd-cs-i-news.png" alt="" />Newsletter</p><p><img src="assets/pdd-cs-i-teams.png" alt="" />Microsoft Teams</p><p><img src="assets/pdd-cs-i-stand.png" alt="" />Daily standup</p></div></div></div>
+      <p class="csx-or" aria-hidden="true">OR</p>
+      <div class="csx-option csx-option--pick"><div class="csx-option-text"><h3 class="csx-option-head">Put it all in one place</h3><p class="csx-body">A dashboard with a bird&rsquo;s-eye view of how Programiz PRO is doing, there whenever someone needs it.</p></div><div class="csx-option-media"><div class="p-alt p-alt--pick"><img src="assets/pdd-cs-screen.jpg" alt="The PRO Data Dashboard" /></div><span class="csx-pick">Went with this</span></div></div>
+    </div></section>
+
+  <hr class="csx-rule" />
+
+  <section class="csx-section" id="decisions"><p class="csx-label">Decisions</p>
+    <div class="csx-text"><h2 class="csx-head">My first wireframe gave each KPI one chart. Feedback showed a chart alone didn&rsquo;t explain the number</h2>
+    <p class="csx-body">You could expand a chart to see it bigger, and scroll down for data on each team, like content or marketing. But a team couldn&rsquo;t tell from a chart what the number meant, or whether it was good.</p></div>
+    <figure class="csx-figure" style="margin-top:40px"><video src="assets/pdd-lofi-flow.mp4?v=1" poster="assets/pdd-lofi-flow-poster.jpg?v=1" autoplay muted loop playsinline aria-label="The first wireframe: Sales, Users Acquired, Traffic and Support, each with a single chart. The date filter changes to the last 3 months, then the page scrolls down to data for each team, Content and Marketing/Sales, and back to the top" style="display:block;width:100%;height:auto;border-radius:4px;box-shadow:0 0 0 1px rgba(0,0,0,.1)"></video></figure>
+
+    <div class="csx-block csx-text"><h2 class="csx-head">So I redesigned each KPI around the question its team asked</h2>
+    <p class="csx-body">I added the breakdown each team needed, worked out the rates so nobody had to, and compared each number to the period before.</p></div>
+
+    <div class="csx-decision"><p class="csx-label">KPI 1 &middot; Users Acquired</p><div class="csx-callout"><div class="csx-point"><h3 class="csx-point-head">How many people are signing up?</h3><div class="csx-body"><p>The first chart was a pie of who signed up and who didn&rsquo;t. Its numbers only showed on hover, which doesn&rsquo;t work on a wall display, and nothing said whether 59 sign-ups was good or bad.</p><p>Now visits and sign-ups sit side by side, the rate between them is worked out, and a line compares the last 30 days with the period before.</p></div></div></div>
+      <div class="csx-figure p-ba p-ba--three p-ba--users" style="margin-top:40px"><img class="p-ba-st p-st" src="assets/pdd-char-stakeholder.svg?v=4" alt="" /><div><div><img src="assets/pdd-kpi-users-v1.jpg" alt="The Users Acquired card, first wireframe: pie chart, numbers on hover" loading="lazy" /></div><p class="p-cap"><b>First wireframe</b>Pie chart, numbers on hover</p></div><div><div><img src="assets/pdd-kpi-users-v2.jpg" alt="The Users Acquired card, second version: rate worked out, vs last month" loading="lazy" /></div><p class="p-cap"><b>Second version</b>Rate worked out, vs last month</p></div><div><div><img src="assets/pdd-cs-users.jpg" alt="The Users Acquired card, final: vs the period before" loading="lazy" /></div><p class="p-cap"><b>Final</b>Vs the period before</p></div></div></div>
+
+    <div class="csx-decision"><p class="csx-label">KPI 2 &middot; Sales</p><div class="csx-callout"><div class="csx-point"><h3 class="csx-point-head">What is being sold, and what renews?</h3><div class="csx-body"><p>&ldquo;15 units sold&rdquo; and a line didn&rsquo;t say what type of subscription was sold, or on which plan.</p><p>Now total sales show how they add up, direct plus recurring, each split by plan, with the trial-to-payment rate below and a line of sales over time.</p></div></div></div>
+      <div class="csx-figure p-ba p-ba--three p-ba--sales" style="margin-top:40px"><img class="p-ba-st p-st" src="assets/pdd-char-sales.svg?v=4" alt="" /><div><div><img src="assets/pdd-kpi-sales-v1.jpg" alt="The Sales card, first wireframe: 15 units sold, of what?" loading="lazy" /></div><p class="p-cap"><b>First wireframe</b>15 units sold, of what?</p></div><div><div><img src="assets/pdd-kpi-sales-v2.jpg" alt="The Sales card, second version: how it adds up, split by plan" loading="lazy" /></div><p class="p-cap"><b>Second version</b>How it adds up, split by plan</p></div><div><div><img src="assets/pdd-cs-sales.jpg" alt="The Sales card, final: sales over time" loading="lazy" /></div><p class="p-cap"><b>Final</b>Sales over time</p></div></div></div>
+
+    <div class="csx-decision"><p class="csx-label">KPI 3 &middot; Traffic</p><div class="csx-callout"><div class="csx-point"><h3 class="csx-point-head">Where do users come from?</h3><div class="csx-body"><p>A polar chart compared eight sources at once. It was hard to read without context, and would only get harder as sources were added.</p><p>Now the best source comes first, with the metric it&rsquo;s ranked by, and a donut with the values listed beside it has room for more sources.</p></div></div></div>
+      <div class="csx-figure p-ba p-ba--three p-ba--traffic" style="margin-top:40px"><img class="p-ba-st p-st" src="assets/pdd-char-strategist.svg?v=4" alt="" /><div><div><img src="assets/pdd-kpi-traffic-v1.jpg?v=2" alt="The Traffic card, first wireframe: eight sources in one chart" loading="lazy" /></div><p class="p-cap"><b>First wireframe</b>Eight sources in one chart</p></div><div><div><img src="assets/pdd-kpi-traffic-v2.jpg" alt="The Traffic card, second version: top sources named" loading="lazy" /></div><p class="p-cap"><b>Second version</b>Top sources named</p></div><div><div><img src="assets/pdd-cs-traffic.jpg" alt="The Traffic card, final: best source first, values listed" loading="lazy" /></div><p class="p-cap"><b>Final</b>Best source first, values listed</p></div></div></div>
+
+    <div class="csx-decision"><p class="csx-label">KPI 4 &middot; Support</p><div class="csx-callout"><div class="csx-point"><h3 class="csx-point-head">What gets reported the most?</h3><div class="csx-body"><p>A pie of resolved and unresolved issues, with numbers on hover, said nothing about what the issues were.</p><p>Now the unresolved count leads, a bar shows how much is resolved, and another splits issues by type, so each team sees what&rsquo;s reported to them.</p></div></div></div>
+      <div class="csx-figure p-ba p-ba--three p-ba--support" style="margin-top:40px"><img class="p-ba-st p-st" src="assets/pdd-char-support.svg?v=4" alt="" /><div><div><img src="assets/pdd-kpi-support-v1.jpg?v=2" alt="The Support card, first wireframe: resolved or not, on hover" loading="lazy" /></div><p class="p-cap"><b>First wireframe</b>Resolved or not, on hover</p></div><div><div><img src="assets/pdd-kpi-support-v2.jpg" alt="The Support card, second version: top issue named" loading="lazy" /></div><p class="p-cap"><b>Second version</b>Top issue named</p></div><div><div><img src="assets/pdd-cs-support.jpg" alt="The Support card, final: unresolved count, issues by type" loading="lazy" /></div><p class="p-cap"><b>Final</b>Unresolved count, issues by type</p></div></div></div>
+
+    <div class="csx-block csx-text"><h2 class="csx-head">Two more changes came from where the dashboard would run</h2></div>
+
+    <div class="csx-decision"><p class="csx-label">Layout</p><div class="csx-callout"><div class="csx-point"><h3 class="csx-point-head">Fit everything on one screen</h3><div class="csx-body"><p>Then a new requirement came in: the dashboard would also run as a screensaver on the office display. Nobody can scroll or hover on a wall, so I dropped the team pages and made every number visible without touching anything.</p><p class="csx-reason">Reason behind the decision:</p><ul><li><b>Teams:</b> The numbers are there when you walk past. You don&rsquo;t have to go looking.</li><li><b>Company:</b> Everyone sees the same numbers, which was the missing shared view.</li></ul></div></div></div>
+      <div class="csx-figure p-ba p-ba--short" style="margin-top:40px"><div><div class="p-cut"><img src="assets/pdd-cs-dept.jpg" alt="The scroll-down page with content data by programming language" /></div><p class="p-cap"><b>Before</b>More data by team, further down</p></div><div><div><img src="assets/pdd-cs-screen.jpg" alt="The single-screen dashboard" /></div><p class="p-cap"><b>After</b>Four KPIs, one screen</p></div></div></div>
+
+    <div class="csx-decision"><p class="csx-label">Date filter</p><div class="csx-callout"><div class="csx-point"><h3 class="csx-point-head">Keep one date filter</h3><div class="csx-body"><p>The wireframe had a date filter for the page and another on every card. That was confusing, and too much for a first version. I kept one for the whole page.</p><p class="csx-reason">Reason behind the decision:</p><ul><li><b>Teams:</b> Every number covers the same dates, so you can compare them.</li><li><b>Display:</b> It stays on the last 30 days on the wall. On the website, you can change it.</li></ul></div></div></div>
+      <div class="csx-figure p-ba p-ba--flat" style="margin-top:40px"><div><div class=""><img src="assets/pdd-cs-filter-v1.jpg?v=6" alt="The wireframe, with one date filter on the page and another on the card" /></div><p class="p-cap"><b>Before</b>A filter for the page and for each card</p></div><div><div><img src="assets/pdd-cs-filter.jpg?v=3" alt="The final design, with a single Last 30 days filter" /></div><p class="p-cap"><b>After</b>One filter for everything</p></div></div>
+      <figure class="csx-figure" style="margin-top:32px"><video src="assets/pdd-final-filter.mp4?v=2" poster="assets/pdd-final-filter-poster.jpg?v=2" autoplay muted loop playsinline aria-label="The final dashboard. The date filter changes from the last 30 days to the last 7 days, then the last 3 months, and every card updates" style="display:block;width:100%;height:auto;border-radius:4px;box-shadow:0 0 0 1px rgba(0,0,0,.08)"></video><p class="p-cap"><b>One filter, every card</b>Change the dates and every number updates together</p></figure></div>
+
+  </section>
+
+  <hr class="csx-rule" />
+
+  <section class="csx-section" id="finaldesign"><p class="csx-label">Final design</p>
+    <div class="csx-text"><h2 class="csx-head">Always on at the office, and on every phone and laptop</h2>
+    <p class="csx-body">It runs live on a wall-mounted display at the Programiz office. It&rsquo;s also responsive, so anyone can open the same view on their own screen.</p></div>
+    <div class="csx-final">
+      <figure class="csx-figure"><img src="assets/pdd-final-office.jpg" alt="The final dashboard on a wall-mounted display in an office" /></figure>
+      <figure class="csx-figure"><video src="assets/pdd-final-phones.mp4?v=6" poster="assets/pdd-final-phones-poster.jpg?v=6" autoplay muted loop playsinline aria-label="The dashboard on three phones; the first scrolls through users, sales, support and traffic"></video></figure>
+      <div class="p-two"><figure class="csx-figure"><img src="assets/pdd-final-login-v2.jpg?v=2" alt="The login screen, with Google sign-in and email" /></figure><figure class="csx-figure"><img src="assets/pdd-final-laptop-v2.jpg" alt="The final dashboard on a laptop" /></figure></div>
+      <figure class="csx-figure"><figcaption class="csx-demo-label">Built with Programiz&rsquo;s own design system</figcaption><img src="assets/pdd-design-system.png" alt="Type, colors and components used in the dashboard" loading="lazy" /></figure>
+    </div></section>
+
+  <hr class="csx-rule" />
+
+  <section class="csx-section csx-outcome" id="outcome"><p class="csx-label">Outcome &amp; impact</p>
+    <h2 class="csx-head">Teams check the dashboard first, and ask the analyst second</h2>
+    <div class="csx-stat"><div class="csx-stat-num"><svg class="csx-stat-arrow" style="color:var(--pv)" viewBox="0 0 24 30" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v25M2.5 17.5 12 27l9.5-9.5"/></svg><span>50&ndash;<span class="csx-count" data-to="75">75</span>%</span></div><p>fewer data requests to the analyst</p></div>
+    <div class="csx-plot"><svg viewBox="0 0 765 250" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="csxPlotFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6750f8" stop-opacity=".22"/><stop offset="1" stop-color="#6750f8" stop-opacity="0"/></linearGradient></defs><path class="csx-plot-area" d="M0 50H230C350 50 380 175 500 175H765V250H0Z" fill="url(#csxPlotFill)"/><path class="csx-plot-line" pathLength="1" d="M0 50H230C350 50 380 175 500 175H765" fill="none" stroke="#6750f8" stroke-width="3" vector-effect="non-scaling-stroke"/></svg><i style="left:15%;top:20%"></i><span style="left:15%;top:20%">4 requests a week</span><i style="left:82%;top:70%"></i><span style="left:82%;top:70%">1&ndash;2 a week</span></div>
+    <div class="csx-results">
+      <div><h3>Teams</h3><div><p class="csx-result">Check, then decide</p><p>Before: ask the analyst, wait, get the data, decide</p></div></div>
+      <div><h3>Analyst</h3><div><p class="csx-result">Asked only when it goes deeper</p><p>Before: every question, from every team</p></div></div>
+    </div>
+    <figure class="csx-figure" style="margin-top:48px"><div class="p-fan csx-anim" role="img" aria-label="The same five roles now go to the PRO Data Dashboard first, and to the data analyst only if needed"><div class="p-who"><div class="p-card csx-pop-item" style="--d:0.0s"><img src="assets/pdd-char-stakeholder.svg?v=4" alt="" /><b>Stakeholder</b></div><div class="p-card csx-pop-item" style="--d:0.1s"><img src="assets/pdd-char-product-designer.svg?v=4" alt="" /><b>Product Designer</b></div><div class="p-card csx-pop-item" style="--d:0.2s"><img src="assets/pdd-char-strategist.svg?v=4" alt="" /><b>Strategist</b></div><div class="p-card csx-pop-item" style="--d:0.3s"><img src="assets/pdd-char-sales.svg?v=4" alt="" /><b>Sales</b></div><div class="p-card csx-pop-item" style="--d:0.4s"><img src="assets/pdd-char-support.svg?v=4" alt="" /><b>Support</b></div></div><svg class="p-wire" viewBox="0 0 100 84" preserveAspectRatio="none" aria-hidden="true"><path d="M9.2 0C9.2 46 50 38 50 84"/><path d="M29.6 0C29.6 46 50 38 50 84"/><path d="M50 0C50 46 50 38 50 84"/><path d="M70.4 0C70.4 46 50 38 50 84"/><path d="M90.8 0C90.8 46 50 38 50 84"/></svg><img class="p-dash csx-pop-item" style="--d:2s" src="assets/pdd-cs-screen.jpg" alt="" /><svg class="p-wire p-wire--one" viewBox="0 0 100 44" preserveAspectRatio="none" aria-hidden="true"><path style="stroke-dasharray:5 5" d="M50 0V44"/></svg><div class="p-card p-mid p-mid--ask csx-pop-item" style="--d:3s"><img src="assets/pdd-char-data-analyst.svg?v=4" alt="" /><b>Data analyst<small>if needed</small></b></div></div><figcaption class="p-cap"><b>New workflow</b>Every team checks the dashboard first, and asks the analyst only if needed</figcaption></figure>
+  </section>
 
   <footer class="cs-footer">
     <p class="cs-footer-label">Thanks for reading</p>
-    <a href="case-study-pinterest-basket.html" class="cs-footer-title" data-preview="assets/pin-hero.png">Go to Next Project: Pinterest Basket &rarr;</a>
+    <a href="https://found-marketing.vercel.app/" class="cs-footer-title" data-preview="assets/found-hero.png" target="_blank" rel="noopener">Go to Next Project: FOUND. &#8599;</a>
   </footer>
 
   <div class="cs-contact" id="contact">
@@ -347,59 +268,383 @@
   </main>
 
   <script>
-    // Highlights the table-of-contents link for whichever section is
-    // currently most in view, matching the scrollspy behavior on the
-    // reference layout this page's TOC is modeled on.
+    // The first time the prototype scrolls well into view, a hand taps the
+    // widget's "Day" dropdown to show it can be clicked, then fades away.
+    // Skipped if the reader has already reached into the prototype.
     (function () {
-      var links = Array.prototype.slice.call(document.querySelectorAll('.cs-toc-link'));
-      var sections = links
-        .map(function (link) { return document.getElementById(link.dataset.target); })
-        .filter(Boolean);
-      if (!links.length || !sections.length || typeof IntersectionObserver === 'undefined') return;
-
-      var observer = new IntersectionObserver(
-        function (entries) {
-          entries.forEach(function (entry) {
-            if (!entry.isIntersecting) return;
-            links.forEach(function (link) {
-              link.classList.toggle('active', link.dataset.target === entry.target.id);
-            });
+      var fig = document.querySelector('.cs-prototype');
+      var frame = fig && fig.querySelector('iframe');
+      if (!frame || typeof IntersectionObserver === 'undefined') return;
+      var used = false;
+      frame.addEventListener('mouseenter', function () { used = true; });
+      frame.addEventListener('focus', function () { used = true; });
+      var hint = document.createElement('span');
+      hint.className = 'cs-tap-hint';
+      hint.setAttribute('aria-hidden', 'true');
+      hint.innerHTML = '<svg viewBox="0 0 24 24" width="40" height="40"><path d="M18 11V9a2 2 0 0 0-4 0v1V8a2 2 0 0 0-4 0v1.5V4a2 2 0 0 0-4 0v10l-1.6-1.6a2 2 0 0 0-2.83 2.83l3.6 3.6C6.66 20.3 8.4 22 12 22h2a8 8 0 0 0 8-8v-3a2 2 0 0 0-4 0z" style="fill: #FFFFFF; stroke: #1F2937; stroke-width: 1.5; stroke-linejoin: round"></path><path d="M10 9.5V13M14 10v3M18 11v2" style="fill: none; stroke: #1F2937; stroke-width: 1.5; stroke-linecap: round"></path></svg>';
+      fig.appendChild(hint);
+      function place() {
+        // Over the dropdown inside the frame; the frame's middle if it can't be found.
+        var x = frame.offsetWidth * 0.3, y = frame.offsetHeight * 0.45;
+        try {
+          var t = frame.contentDocument.querySelector('[data-act="toggleRange"]');
+          if (t) {
+            var r = t.getBoundingClientRect();
+            x = r.left + r.width / 2;
+            y = r.top + r.height / 2;
+          }
+        } catch (e) {}
+        hint.style.left = (frame.offsetLeft + x) + 'px';
+        hint.style.top = (frame.offsetTop + y) + 'px';
+      }
+      var io = new IntersectionObserver(function (entries) {
+        if (!entries[0].isIntersecting) return;
+        io.disconnect();
+        if (used) return;
+        setTimeout(function () {
+          if (used) return;
+          place();
+          hint.classList.add('is-on');
+          hint.addEventListener('animationend', function (e) {
+            if (e.animationName === 'tap-hint-fade') hint.remove();
           });
-        },
-        { rootMargin: '-20% 0px -70% 0px' }
-      );
-      // Until a section scrolls into the band, the first one counts as in view.
-      links[0].classList.add('active');
-      sections.forEach(function (section) { observer.observe(section); });
+        }, 500);
+      }, { threshold: 0.6 });
+      io.observe(frame);
     })();
 
-    Array.prototype.slice.call(document.querySelectorAll('.cs-carousel')).forEach(function (carousel) {
-      var track = carousel.querySelector('.cs-carousel-track');
-      var slides = Array.prototype.slice.call(carousel.querySelectorAll('.cs-carousel-slide'));
-      var dots = Array.prototype.slice.call(carousel.querySelectorAll('.cs-carousel-dot'));
-      var prevBtn = carousel.querySelector('.cs-carousel-prev');
-      var nextBtn = carousel.querySelector('.cs-carousel-next');
-      var index = 0;
-
-      function goTo(i) {
-        index = Math.max(0, Math.min(slides.length - 1, i));
-        track.style.transform = 'translateX(calc(-' + (index * 100) + '% - ' + (index * 20) + 'px))';
-        dots.forEach(function (dot, d) { dot.classList.toggle('is-active', d === index); });
-        slides.forEach(function (slide, s) { slide.classList.toggle('is-active', s === index); });
-        prevBtn.style.display = index === 0 ? 'none' : 'flex';
-        nextBtn.style.display = index === slides.length - 1 ? 'none' : 'flex';
+    // Highlights the contents link for the last section whose top has
+    // passed 40% of the way down the window.
+    (function () {
+      var links = Array.prototype.slice.call(document.querySelectorAll('.cs-toc-link'));
+      var pairs = links.map(function (link) { return [link, document.getElementById(link.dataset.target)]; })
+        .filter(function (p) { return p[1]; });
+      if (!pairs.length) return;
+      function update() {
+        var line = innerHeight * 0.4, current = pairs[0][0];
+        pairs.forEach(function (p) { if (p[1].getBoundingClientRect().top <= line) current = p[0]; });
+        links.forEach(function (link) { link.classList.toggle('active', link === current); });
       }
-
-      prevBtn.addEventListener('click', function () { goTo(index - 1); });
-      nextBtn.addEventListener('click', function () { goTo(index + 1); });
-      dots.forEach(function (dot, d) { dot.addEventListener('click', function () { goTo(d); }); });
-      goTo(0);
-    });
+      addEventListener('scroll', update, { passive: true });
+      addEventListener('resize', update);
+      update();
+    })();
   </script>
 
 <div class="cs-bottom-blur" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
 
 <script src="transition.js?v=84"></script>
 <script src="smear.js?v=55" data-smear=".nav-link" defer></script>
+<!-- Visitor stats (GoatCounter, no cookies): riya-portfolio.goatcounter.com -->
+<script data-goatcounter="https://riya-portfolio.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script>
+  /* Research sources: one open at a time, sliding open and shut. */
+  (function () {
+    var items = [].slice.call(document.querySelectorAll('.csx-steps details'));
+  // The picture beside the list follows the open item (the first one
+  // when they're all closed).
+  var pics = [].slice.call(document.querySelectorAll('.csx-steps-media .csx-step-pic'));
+  function showPic() {
+    var on = 0;
+    items.forEach(function (o, i) { if (o.classList.contains('is-open')) on = i; });
+    pics.forEach(function (p, i) { p.classList.toggle('is-on', i === on); });
+  }
+    var still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var ease = 'cubic-bezier(.2,.7,.2,1)';
+
+    function animate(d, opening) {
+      var body = d.querySelector('.csx-step-body');
+      if (d._anim) d._anim.cancel();
+      if (opening) d.open = true;
+      d.classList.toggle('is-open', opening);
+      if (still) { if (!opening) d.open = false; return; }
+      var h = body.scrollHeight;
+      var from = opening ? 0 : h, to = opening ? h : 0;
+      d._anim = body.animate(
+        [{ height: from + 'px', opacity: opening ? 0 : 1 }, { height: to + 'px', opacity: opening ? 1 : 0 }],
+        { duration: opening ? 360 : 280, easing: ease }
+      );
+      d._anim.onfinish = function () { d._anim = null; if (!opening) d.open = false; };
+    }
+
+    items.forEach(function (d) {
+      if (d.open) d.classList.add('is-open');
+      d.querySelector('summary').addEventListener('click', function (e) {
+        e.preventDefault();
+        var opening = !d.classList.contains('is-open');
+        if (opening) items.forEach(function (o) { if (o !== d && o.classList.contains('is-open')) animate(o, false); });
+        animate(d, opening);
+          showPic();
+      });
+    });
+  })();
+</script>
+<script>
+/* Context: the three client notes pop in, one after another, the first
+   time the row scrolls into view. */
+(function () {
+  var row = document.querySelector('.csx-thumbs');
+  if (!row) return;
+  if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) { row.classList.add('is-in'); return; }
+  row.classList.add('is-armed');
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) { if (e.isIntersecting) { row.classList.add('is-in'); io.disconnect(); } });
+  }, { threshold: 0.45 });
+  io.observe(row);
+})();
+</script>
+<script>
+/* Process carousel: the window stays put while arrows, dots or a swipe
+   push the next image in and the old one out. */
+(function () {
+  [].forEach.call(document.querySelectorAll('.csx-process'), function (box) {
+    var stage = box.querySelector('.csx-process-stage');
+    var track = box.querySelector('.cs-carousel-track');
+    var slides = [].slice.call(box.querySelectorAll('.cs-carousel-slide'));
+    var dots = [].slice.call(box.querySelectorAll('.cs-carousel-dot'));
+    var prev = box.querySelector('.cs-carousel-prev');
+    var next = box.querySelector('.cs-carousel-next');
+    var index = 0;
+    function goTo(i) {
+      index = Math.max(0, Math.min(slides.length - 1, i));
+      track.style.transform = 'translateX(-' + (index * 100) + '%)';
+      slides.forEach(function (s, n) {
+        s.classList.toggle('is-active', n === index);
+        s.setAttribute('aria-hidden', n === index ? 'false' : 'true');
+        // Have the neighbours ready, so no blank slide is pushed in.
+        if (Math.abs(n - index) < 2) s.querySelector('img').loading = 'eager';
+      });
+      dots.forEach(function (d, n) {
+        d.classList.toggle('is-active', n === index);
+        if (n === index) d.setAttribute('aria-current', 'true'); else d.removeAttribute('aria-current');
+      });
+      // Keep keyboard focus when the arrow in use runs out.
+      var had = document.activeElement;
+      prev.disabled = index === 0;
+      next.disabled = index === slides.length - 1;
+      if (had === prev && index === 0) next.focus({ preventScroll: true });
+      if (had === next && index === slides.length - 1) prev.focus({ preventScroll: true });
+    }
+    prev.addEventListener('click', function () { goTo(index - 1); });
+    next.addEventListener('click', function () { goTo(index + 1); });
+    dots.forEach(function (d, n) { d.addEventListener('click', function () { goTo(n); }); });
+    var x0 = null, y0 = 0;
+    stage.addEventListener('touchstart', function (e) {
+      x0 = e.touches.length === 1 ? e.touches[0].clientX : null; y0 = e.touches[0].clientY;
+    }, { passive: true });
+    stage.addEventListener('touchend', function (e) {
+      if (x0 === null) return;
+      var dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0;
+      x0 = null;
+      if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.5) goTo(index + (dx < 0 ? 1 : -1));
+    }, { passive: true });
+    goTo(0);
+  });
+})();
+</script>
+<script>
+/* Pictures, videos and placeholders wipe up and settle the first time
+   they scroll into view. Neighbours that arrive together follow 90ms apart. */
+(function () {
+  var sel = '.csx .csx-thumb, .csx .csx-figure, .csx .csx-option-media, .csx .csx-steps-media, .csx .csx-decision-media.csx-crop, .csx .csx-custom-art, .csx .csx-process-stage, .csx .csx-final > *';
+  var els = [].slice.call(document.querySelectorAll(sel));
+  if (!els.length || !('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var main = document.querySelector('.csx');
+  var dur = parseFloat(getComputedStyle(main).getPropertyValue('--rv')) || 0.9;
+  // The pictures inside that ease out of a zoom (placeholders, the table
+  // and the prototype only wipe).
+  function zoomTargets(el) {
+    if (el.matches('.csx-window')) return [].slice.call(el.querySelectorAll(':scope > img, :scope > .csx-window-screen'));
+    if (el.matches('.csx-thumb')) return [el.querySelector('img')];
+    if (el.matches('.csx-steps-media')) return [el.querySelector('.csx-step-pic')];
+    return [].slice.call(el.querySelectorAll(':scope > img, :scope > svg'));
+  }
+  els.forEach(function (el) {
+    el.classList.add('csx-reveal');
+    el._zoom = zoomTargets(el).filter(Boolean);
+    el._zoom.forEach(function (z) { z.classList.add('csx-rv-zoom'); });
+  });
+  // Checked on scroll rather than with IntersectionObserver: a piece that
+  // is fully clipped counts as invisible to the observer, so it never fires.
+  var pending = els.slice(), ticking = false;
+  function reveal(el, delay) {
+    el.style.transitionDelay = delay + 'ms';
+    el._zoom.forEach(function (z) { z.style.transitionDelay = delay + 'ms'; });
+    el.classList.add('is-in');
+    setTimeout(function () { el.classList.add('is-done'); }, delay + dur * (el._zoom.length ? 1400 : 1000) + 60);
+  }
+  function check() {
+    ticking = false;
+    var line = innerHeight - Math.min(120, innerHeight * 0.12), n = 0;
+    pending = pending.filter(function (el) {
+      var r = el.getBoundingClientRect();
+      if (r.top < line && r.bottom > 0) { reveal(el, n++ * 90); return false; }
+      return true;
+    });
+    if (!pending.length) { removeEventListener('scroll', onScroll); removeEventListener('resize', onScroll); }
+  }
+  function onScroll() { if (!ticking) { ticking = true; requestAnimationFrame(check); } }
+  addEventListener('scroll', onScroll, { passive: true });
+  addEventListener('resize', onScroll);
+  // Let the hidden state paint once, then check what's already on screen.
+  requestAnimationFrame(function () { requestAnimationFrame(check); });
+})();
+</script>
+<script>
+/* Problem diagrams: the pieces pop in one by one, then (in the support
+   loop) the arrows draw from Client to Support to Developer and back. */
+(function () {
+  var figs = [].slice.call(document.querySelectorAll('.csx-anim'));
+  if (!figs.length || !('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  figs.forEach(function (f) { f.classList.add('is-armed'); });
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) {
+      if (!e.isIntersecting) return;
+      var f = e.target; io.unobserve(f);
+      f.classList.add('is-in');
+      // Once drawn, drop the masks so nothing can stay hidden behind one.
+      setTimeout(function () {
+        [].forEach.call(f.querySelectorAll('image[mask]'), function (im) { im.removeAttribute('mask'); });
+      }, 3800);
+    });
+  }, { threshold: 0.4 });
+  figs.forEach(function (f) { io.observe(f); });
+})();
+</script>
+<script>
+  // Outcome: the number counts up and the line draws in, once, on scroll.
+  (function () {
+    var plot = document.querySelector('.csx-plot'), num = document.querySelector('.csx-count');
+    if (!plot || !num) return;
+    if (typeof IntersectionObserver === 'undefined' || matchMedia('(prefers-reduced-motion: reduce)').matches) { plot.classList.add('is-drawn'); return; }
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        io.unobserve(e.target);
+        if (e.target === plot) { plot.classList.add('is-drawn'); return; }
+        var to = +num.dataset.to, t0 = performance.now();
+        (function f(n) {
+          var k = Math.max(0, Math.min(1, (n - t0) / 1200));
+          num.textContent = Math.round(to * (1 - Math.pow(1 - k, 3)));
+          if (k < 1) requestAnimationFrame(f);
+        })(t0);
+      });
+    }, { threshold: 0.35 });
+    io.observe(plot); io.observe(num);
+  })();
+</script>
+<script>
+  // Reflection: one takeaway open at a time. The orange line runs down to it.
+  (function () {
+    var box = document.querySelector('.csx-reflect');
+    if (!box) return;
+    var items = [].slice.call(box.querySelectorAll('.csx-reflect-item'));
+    function show(open) {
+      items.forEach(function (it, i) {
+        it.classList.toggle('is-open', i === open);
+        it.classList.toggle('is-past', i < open);
+        it.querySelector('button').setAttribute('aria-expanded', i === open);
+      });
+    }
+    items.forEach(function (it, i) {
+      it.querySelector('button').addEventListener('click', function () {
+        show(it.classList.contains('is-open') ? -1 : i);
+      });
+    });
+    box.classList.add('is-live');
+    show(0);
+  })();
+</script>
+<script>
+/* Research, on phones: each picture sits inside its own section, so it opens
+   and closes with it. Wider screens keep the one picture beside the list. */
+(function () {
+  var media = document.querySelector('.csx-steps-media');
+  if (!media) return;
+  var pics = [].slice.call(media.querySelectorAll('.csx-step-pic'));
+  var items = [].slice.call(document.querySelectorAll('.csx-steps details'));
+  var phone = matchMedia('(max-width: 780px)');
+  var boxes = items.map(function () {
+    var b = document.createElement('div');
+    b.className = 'csx-steps-media k-inpic';
+    return b;
+  });
+  function place() {
+    pics.forEach(function (p, i) {
+      if (phone.matches) { boxes[i].appendChild(p); items[i].querySelector('.csx-step-body').appendChild(boxes[i]); }
+      else { media.appendChild(p); boxes[i].remove(); }
+    });
+    media.classList.toggle('k-moved', phone.matches);
+  }
+  place();
+  phone.addEventListener('change', place);
+
+  /* Closing a tall section above would push the tapped heading off screen:
+     hold it where it was while the two slide, unless the reader scrolls. */
+  var stop = null;
+  items.forEach(function (d) {
+    var head = d.querySelector('summary');
+    head.addEventListener('click', function () {
+      if (!phone.matches) return;
+      if (stop) stop();
+      var top = head.getBoundingClientRect().top, t0 = performance.now(), on = true, last = 0;
+      function end() { on = false; stop = null; removeEventListener('touchmove', end); removeEventListener('wheel', end); }
+      stop = end;
+      addEventListener('touchmove', end, { passive: true });
+      addEventListener('wheel', end, { passive: true });
+      (function hold() {
+        if (!on) return;
+        var off = head.getBoundingClientRect().top - top;
+        if (Math.abs(off) >= 1) scrollBy({ top: off, behavior: 'instant' });
+        var ran = performance.now() - t0, moving = items.some(function (o) { return o._anim; });
+        if (ran < 450 || (moving && ran < 3000)) { last = 0; requestAnimationFrame(hold); }
+        else if (last++ < 3) requestAnimationFrame(hold);
+        else end();
+      })();
+    }, true);
+  });
+})();
+</script>
+
+<script>
+/* flow chart lines: each role drops into one trunk, with rounded corners and a ring at each end */
+(function(){
+  var NS='http://www.w3.org/2000/svg';
+  function el(t,a){var e=document.createElementNS(NS,t);for(var k in a)e.setAttribute(k,a[k]);return e}
+  function line(svg,d,t,dur){var p=el('path',{d:d,'class':'ln'});svg.appendChild(p);var l=Math.ceil(p.getTotalLength())+1;p.style.cssText='--l:'+l+';--t:'+t+';--s:'+dur}
+  function draw(){
+    [].forEach.call(document.querySelectorAll('.p-fan'),function(f){
+      var w=f.querySelectorAll('.p-wire'),many=w[0],one=w[1];
+      if(many){
+        var b=many.getBoundingClientRect(),W=b.width,H=b.height,M=W/2,T=Math.round(H*.45),r=Math.min(12,T-8);
+        many.setAttribute('viewBox','0 0 '+W+' '+H);many.setAttribute('preserveAspectRatio','none');many.innerHTML='';
+        [].forEach.call(f.querySelectorAll('.p-who .p-card'),function(c){
+          var cb=c.getBoundingClientRect(),x=cb.left+cb.width/2-b.left,d=x<M-1?1:x>M+1?-1:0;
+          line(many,d?'M'+x+' 5V'+(T-r)+'q0 '+r+' '+d*r+' '+r+'H'+M:'M'+x+' 5V'+T,'.6s','1s');
+          many.appendChild(el('circle',{cx:x,cy:5,r:4.5,style:'--t:.5s'}));
+        });
+        line(many,'M'+M+' '+T+'V'+(H-5),'1.6s','.5s');many.appendChild(el('circle',{cx:M,cy:H-5,r:4.5,style:'--t:2.05s'}));
+      }
+      if(one){
+        var o=one.getBoundingClientRect(),m=o.width/2;
+        one.setAttribute('viewBox','0 0 '+o.width+' '+o.height);one.innerHTML='';
+        one.appendChild(el('path',{d:'M'+m+' 5V'+(o.height-5),style:'stroke-dasharray:5 5'}));
+        one.appendChild(el('circle',{cx:m,cy:5,r:4.5}));one.appendChild(el('circle',{cx:m,cy:o.height-5,r:4.5}));
+      }
+    });
+  }
+  draw();addEventListener('load',draw);addEventListener('resize',draw);
+})();
+</script>
+<script>
+/* pop each sticker only after the images in its tile have loaded */
+(function(){
+  var st=document.querySelectorAll('.p-st');if(!st.length)return;
+  function ready(img){return (img.complete&&img.naturalWidth?Promise.resolve():new Promise(function(r){img.addEventListener('load',r,{once:true});img.addEventListener('error',r,{once:true})})).then(function(){return img.decode?img.decode().catch(function(){}):0})}
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;io.unobserve(e.target);var s=e.target,box=s.parentElement;
+    Promise.all([].map.call(box.querySelectorAll('img'),ready)).then(function(){setTimeout(function(){s.classList.add('is-pop')},250)})})},{threshold:.3});
+  [].forEach.call(st,function(s){io.observe(s)});
+})();
+</script>
 </body>
 </html>

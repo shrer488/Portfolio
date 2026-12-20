@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="40 40 360 480"><defs>
+<linearGradient id="gstakeholder" x1="0.1" y1="0" x2="0.7" y2="1"><stop offset="0" stop-color="#c3a6ff"/><stop offset="1" stop-color="#6750f8"/></linearGradient>
+<radialGradient id="rstakeholder" cx="0.25" cy="0.75" r="0.6"><stop offset="0" stop-color="#ff8fd0" stop-opacity=".85"/><stop offset="1" stop-color="#ff8fd0" stop-opacity="0"/></radialGradient>
+<filter id="nstakeholder" filterUnits="userSpaceOnUse" x="-50" y="-50" width="500" height="650">
+<feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="7" result="w"/>
+<feDisplacementMap in="SourceGraphic" in2="w" scale="7" xChannelSelector="R" yChannelSelector="G" result="d"/>
+<feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="1" seed="2" result="t"/>
+<feColorMatrix in="t" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -3 1.9" result="m"/>
+<feComposite in="d" in2="m" operator="in" result="s"/>
+<feColorMatrix in="d" type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 .5 0" result="soft"/>
+<feMerge><feMergeNode in="soft"/><feMergeNode in="s"/></feMerge>
+</filter></defs><rect x="-50" y="-50" width="500" height="650" fill="#efedfc"/><g filter="url(#nstakeholder)"><g fill="url(#gstakeholder)"><circle cx="190" cy="330" r="150"/></g><g fill="url(#rstakeholder)"><circle cx="190" cy="330" r="150"/></g></g><path d="M70 360q-30 30-24 70" fill="none" stroke="url(#gstakeholder)" stroke-width="30" stroke-linecap="round" filter="url(#nstakeholder)"/><path d="M300 350q40-10 50-50" fill="none" stroke="url(#gstakeholder)" stroke-width="30" stroke-linecap="round" filter="url(#nstakeholder)"/><rect x="318" y="238" width="58" height="66" rx="10" fill="#fff"/><path d="M376 252q22 4 18 24t-18 14" fill="none" stroke="#fff" stroke-width="9"/><ellipse cx="347" cy="242" rx="25" ry="6" fill="#d9d4f5"/><circle cx="345" cy="300" r="19" fill="url(#gstakeholder)" filter="url(#nstakeholder)"/><path d="M339 292v9M347 291v10M355 294v8" stroke="#25265e" stroke-width="3" stroke-linecap="round" opacity=".55"/><circle cx="160" cy="262" r="7" fill="#25265e"/><circle cx="220" cy="262" r="7" fill="#25265e"/><circle cx="190" cy="298" r="10" fill="none" stroke="#25265e" stroke-width="5"/><path d="M64 92q0-28 26-28t26 24q0 16-22 26v14" fill="none" stroke="#8a8a99" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="94" cy="160" r="4.5" fill="#8a8a99"/></svg>

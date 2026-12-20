@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400"><defs>
+<linearGradient id="gdata-analyst" x1="0.1" y1="0" x2="0.7" y2="1"><stop offset="0" stop-color="#9cf0dc"/><stop offset="1" stop-color="#1a9fc0"/></linearGradient>
+<radialGradient id="rdata-analyst" cx="0.25" cy="0.75" r="0.6"><stop offset="0" stop-color="#7b8cff" stop-opacity=".85"/><stop offset="1" stop-color="#7b8cff" stop-opacity="0"/></radialGradient>
+<filter id="ndata-analyst" filterUnits="userSpaceOnUse" x="-50" y="-50" width="500" height="650">
+<feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="7" result="w"/>
+<feDisplacementMap in="SourceGraphic" in2="w" scale="7" xChannelSelector="R" yChannelSelector="G" result="d"/>
+<feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="1" seed="2" result="t"/>
+<feColorMatrix in="t" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -3 1.9" result="m"/>
+<feComposite in="d" in2="m" operator="in" result="s"/>
+<feColorMatrix in="d" type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 .5 0" result="soft"/>
+<feMerge><feMergeNode in="soft"/><feMergeNode in="s"/></feMerge>
+</filter></defs><rect x="-50" y="-50" width="500" height="650" fill="#dff4f3"/><g filter="url(#ndata-analyst)"><g fill="url(#gdata-analyst)"><path d="M40 500V310q0-130 160-130t160 130V500z"/></g><g fill="url(#rdata-analyst)"><path d="M40 500V310q0-130 160-130t160 130V500z"/></g></g><path d="M122 270a34 34 0 1 0 68 0a34 34 0 1 0 -68 0M210 270a34 34 0 1 0 68 0a34 34 0 1 0 -68 0M190 270h20" fill="none" stroke="#25265e" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="160" cy="272" r="6" fill="#25265e"/><circle cx="240" cy="272" r="6" fill="#25265e"/><path d="M184 306q16 8 32 0" fill="none" stroke="#25265e" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M116 330h168l18 52H98z" fill="#25265e"/><circle cx="200" cy="356" r="7" fill="#6fdde0"/><rect x="80" y="380" width="240" height="12" rx="5" fill="#16173d"/><circle cx="108" cy="376" r="17" fill="url(#gdata-analyst)" filter="url(#ndata-analyst)"/><path d="M102 368v9M110 367v10M118 370v8" stroke="#25265e" stroke-width="3" stroke-linecap="round" opacity=".55"/><circle cx="292" cy="376" r="17" fill="url(#gdata-analyst)" filter="url(#ndata-analyst)"/><path d="M286 368v9M294 367v10M302 370v8" stroke="#25265e" stroke-width="3" stroke-linecap="round" opacity=".55"/></svg>
