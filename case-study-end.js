@@ -25,6 +25,27 @@
     });
   }
 
+  // Over a card's picture, the homepage's "Read case study" pill stands in
+  // for the dot cursor (transition.js hides the dot while it's visible).
+  if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    var pill = document.createElement('div');
+    pill.className = 'view-cursor';
+    pill.setAttribute('aria-hidden', 'true');
+    pill.innerHTML = '<span>Read case study</span>';
+    document.body.appendChild(pill);
+    var follow = function (e) {
+      pill.style.left = e.clientX + 'px';
+      pill.style.top = e.clientY + 'px';
+    };
+    [].forEach.call(document.querySelectorAll('.cs-end-media'), function (media) {
+      media.addEventListener('mouseenter', function (e) { follow(e); pill.classList.add('visible'); });
+      media.addEventListener('mousemove', follow);
+      media.addEventListener('mouseleave', function () { pill.classList.remove('visible'); });
+    });
+    // Coming back with the browser's back button: start without it.
+    addEventListener('pageshow', function (e) { if (e.persisted) pill.classList.remove('visible'); });
+  }
+
   // The homepage's stronger glow rises behind the page with the footer
   // (as grid.js does there).
   var glow = document.createElement('div');

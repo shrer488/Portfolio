@@ -137,6 +137,32 @@
   outline-offset: 4px;
 }
 
+/* The pill that follows the pointer over a card's picture, as on the
+   homepage (styles.css, .view-cursor). */
+.view-cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 20;
+  padding: 11px 16px 9px;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--bg);
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: 13px;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(0.92);
+  transition: opacity 0.2s ease, transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.view-cursor.visible {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1);
+}
+
 /* The contents list belongs to the case study: it follows down the page
    as far as the case study's last line, then stays there and scrolls away
    with it (case-study-end.js sets its top). */
