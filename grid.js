@@ -375,6 +375,46 @@
     if (!queued) { queued = true; requestAnimationFrame(place); }
   }, { passive: true });
   window.addEventListener('resize', place);
+
+  // Between the phone layout and 1440px the page is a fixed 1440 x 838
+  // canvas scaled to the window's width (script.js), which on a taller
+  // window ends partway down. Make it run on to the bottom of the window.
+  function fill() {
+    var scaled = window.innerWidth > 780 && window.innerWidth < 1440;
+    page.style.height = scaled ? Math.max(838, window.innerHeight * 1440 / window.innerWidth) + 'px' : '';
+  }
+  window.addEventListener('resize', fill);
+  fill();
+
+  // The footer closes the grid and scrolls with it. As it comes into view
+  // a stronger glow rises behind the page (styles.css, .footer-glow).
+  var footer = document.querySelector('.home-footer');
+  if (footer) {
+    grid.appendChild(footer);
+    var glow = document.createElement('div');
+    glow.className = 'footer-glow';
+    glow.setAttribute('aria-hidden', 'true');
+    document.body.insertBefore(glow, document.body.firstChild);
+    var glowQueued = false;
+    var lift = function () {
+      glowQueued = false;
+      var r = footer.getBoundingClientRect();
+      var p = r.height ? (window.innerHeight - r.top) / r.height : 0;
+      glow.style.opacity = Math.max(0, Math.min(1, p)).toFixed(3);
+    };
+    var queueLift = function () {
+      if (!glowQueued) { glowQueued = true; requestAnimationFrame(lift); }
+    };
+    grid.addEventListener('scroll', queueLift, { passive: true });
+    window.addEventListener('scroll', queueLift, { passive: true });   // phones scroll the page itself
+    window.addEventListener('resize', queueLift);
+    lift();
+    footer.querySelector('.home-footer-top').addEventListener('click', function () {
+      var calm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+      (root.classList.contains('is-grid') ? grid : window).scrollTo({ top: 0, behavior: calm ? 'auto' : 'smooth' });
+    });
+  }
+
   window.addEventListener('wheel', function (e) {
     if (!root.classList.contains('is-grid') || grid.contains(e.target)) return;
     grid.scrollTop += e.deltaY;

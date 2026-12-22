@@ -22,7 +22,7 @@
   // list via the script tag's data-smear attribute.
   var me = document.currentScript;
   var SEL = (me && me.dataset.smear) ||
-    '.nav-link, .profile-name, .profile-role, .profile-bio, .profile-statement, .project-title, ' +
+    '.nav-link, .profile-name, .profile-role, .profile-bio, .profile-statement, .home-footer-say, .project-title, ' +
     '.project-desc, .meta-label, .meta-list p, .meta-value, .meta-stat, .meta-caption, .cursor-label';
   // The nav links never take the trail; they have their own hover state
   // (transition.css). Dropped here so pages that still list them in
@@ -108,19 +108,25 @@
         '<feColorMatrix in="SourceGraphic" type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 10 -3.8"/>' +
         '<feComponentTransfer><feFuncA type="linear" slope="' + col.a + '" intercept="0"/></feComponentTransfer>' +
         '</filter>');
-      s = { el: b, id: id, wet: 0, color: col };
+      s = { el: b, id: id, wet: 0, color: col, tint: tintOf(b) };
       blocks.set(b, s);
     }
     return s;
   }
 
-  // Wet letters take on a turquoise tint, strongest at their wettest.
+  // Wet letters take on a turquoise tint, strongest at their wettest. A
+  // block can ask for its own (data-smear-tint="r,g,b"), as the homepage
+  // footer does: turquoise would vanish into its turquoise glow.
   var TINT = { r: 64, g: 224, b: 208 };
-  function tint(col, t) {
+  function tintOf(b) {
+    var p = (b.getAttribute('data-smear-tint') || '').split(',').map(Number);
+    return p.length === 3 ? { r: p[0], g: p[1], b: p[2] } : TINT;
+  }
+  function tint(col, t, to) {
     var k = Math.min(1, t * 1.8) * 0.9;
-    return 'rgb(' + Math.round(col.r + (TINT.r - col.r) * k) + ', ' +
-      Math.round(col.g + (TINT.g - col.g) * k) + ', ' +
-      Math.round(col.b + (TINT.b - col.b) * k) + ')';
+    return 'rgb(' + Math.round(col.r + (to.r - col.r) * k) + ', ' +
+      Math.round(col.g + (to.g - col.g) * k) + ', ' +
+      Math.round(col.b + (to.b - col.b) * k) + ')';
   }
 
   // ---- wetness simulation ------------------------------------------------
@@ -173,7 +179,7 @@
         return;
       }
       el.style.filter = 'blur(' + (s.fs * BLUR * s.t).toFixed(2) + 'px)';
-      el.style.color = tint(s.block.color, s.t);
+      el.style.color = tint(s.block.color, s.t, s.block.tint);
     });
     if (active.size) requestAnimationFrame(frame);
     else { running = false; last = 0; }
