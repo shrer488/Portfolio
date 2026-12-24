@@ -2565,6 +2565,12 @@ img {
   border-radius: 8px;
   opacity: 0;
   pointer-events: none;
+  transition: opacity 0.2s ease;
+}
+
+/* Hovering a tile previews the outline it gets when picked. */
+@media (hover: hover) {
+  .csx-tile:hover::before { opacity: 1; }
 }
 
 .csx-tile[aria-pressed="true"]::before {
