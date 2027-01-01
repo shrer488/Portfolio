@@ -2970,7 +2970,7 @@ html body .work-card-media {
   justify-content: space-between;
   align-items: flex-start;
   gap: 48px;
-  margin-bottom: max(390px, 27vw);   /* room for the hills below */
+  margin-bottom: max(250px, 20.2vw - 40px);   /* room for the hills below */
 }
 
 .home-footer-links {
@@ -3030,7 +3030,7 @@ html body .work-card-media {
 
 .home-footer-say {
   margin: 0;
-  font-size: clamp(40px, 4.8vw, 80px);   /* as the introduction */
+  font-size: clamp(36px, 4.2vw, 70px);   /* a little under the introduction */
   font-weight: 700;
   line-height: 0.96;
   letter-spacing: -0.04em;
@@ -3128,7 +3128,7 @@ html body .work-card-media {
 
   .home-footer-main {
     display: block;
-    margin-bottom: 58vw;
+    margin-bottom: calc(39vw - 24px);
   }
 
   .home-footer-links {
@@ -3141,7 +3141,7 @@ html body .work-card-media {
   }
 
   .home-footer-say {
-    font-size: min(12vw, 60px);
+    font-size: min(10.8vw, 54px);
   }
 
   .home-footer-solve {
