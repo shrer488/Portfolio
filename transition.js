@@ -299,13 +299,21 @@
    anything clickable or over plain text it becomes a lens that shows what's
    inside it in turquoise. Mouse/trackpad only — touch devices keep
    their native behavior. Steps aside for the homepage's "View" pill (which
-   draws its own). */
+   draws its own). The homepage nav's switch turns it off along with the
+   text trail (html.trail-off, set by smear.js), and the normal cursor
+   comes back on every page. */
 (function () {
   if (!window.matchMedia || !window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
 
+  // Set here too, before the page draws, so the dot never flashes up first.
+  try {
+    if (localStorage.getItem('trail') === 'off') document.documentElement.classList.add('trail-off');
+  } catch (err) {}
+
   var style = document.createElement('style');
   style.textContent =
-    'html.has-dot-cursor, html.has-dot-cursor * { cursor: none !important; }' +
+    'html.has-dot-cursor:not(.trail-off), html.has-dot-cursor:not(.trail-off) * { cursor: none !important; }' +
+    'html.trail-off .dot-cursor, html.trail-off .dot-lens { display: none; }' +
     '.dot-cursor { position: fixed; top: 0; left: 0; width: 16px; height: 16px; margin: -8px 0 0 -8px; will-change: transform;' +
     ' border-radius: 50%; background: #000; pointer-events: none; z-index: 10000;' +
     ' opacity: 0; transition: opacity 0.2s ease, background-color 0.2s ease; }' +
