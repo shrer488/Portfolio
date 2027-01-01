@@ -2996,6 +2996,38 @@ html body .work-card-media {
   color: rgba(0, 0, 0, 0.62);
 }
 
+/* Hovering does what it does in the nav (transition.css, .nav-link): the
+   word goes bold between square brackets, and nothing moves. */
+.home-footer-links a,
+.home-footer .home-footer-top {
+  position: relative;
+  -webkit-text-stroke: 0 transparent;
+  transition: -webkit-text-stroke-width 0.15s ease;
+}
+
+.home-footer-links a::before,
+.home-footer-links a::after,
+.home-footer-top::before,
+.home-footer-top::after {
+  position: absolute;
+  top: 0;
+  opacity: 0;
+  transition: opacity 0.15s ease;
+  pointer-events: none;
+}
+
+.home-footer-links a::before,
+.home-footer-top::before {
+  content: '[';
+  right: calc(100% + 0.25em);
+}
+
+.home-footer-links a::after,
+.home-footer-top::after {
+  content: ']';
+  left: calc(100% + 0.25em);
+}
+
 .home-footer-say {
   margin: 0;
   font-size: clamp(40px, 4.8vw, 80px);   /* as the introduction */
@@ -3065,9 +3097,15 @@ html body .work-card-media {
 
   .home-footer-links a:hover,
   .home-footer-top:hover {
-    text-decoration: underline;
-    text-decoration-thickness: 1px;
-    text-underline-offset: 4px;
+    -webkit-text-stroke: 1.2px currentColor;
+  }
+
+  .home-footer-links a:hover::before,
+  .home-footer-links a:hover::after,
+  .home-footer-top:hover::before,
+  .home-footer-top:hover::after {
+    -webkit-text-stroke: 0.9px currentColor;
+    opacity: 1;
   }
 }
 
