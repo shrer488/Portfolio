@@ -409,10 +409,14 @@
     window.addEventListener('scroll', queueLift, { passive: true });   // phones scroll the page itself
     window.addEventListener('resize', queueLift);
     lift();
-    footer.querySelector('.home-footer-top').addEventListener('click', function () {
+    var toTop = function (e) {
+      if (e.metaKey || e.ctrlKey || e.shiftKey) return;   // still opens in a new tab
+      e.preventDefault();
       var calm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
       (root.classList.contains('is-grid') ? grid : window).scrollTo({ top: 0, behavior: calm ? 'auto' : 'smooth' });
-    });
+    };
+    footer.querySelector('.home-footer-top').addEventListener('click', toTop);
+    footer.querySelector('.home-footer-work').addEventListener('click', toTop);   // already on the work page
   }
 
   window.addEventListener('wheel', function (e) {
